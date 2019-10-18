@@ -20,7 +20,8 @@ namespace LogViewer
                 axis?.Children.Clear();
             }
 
-            public void Add(Geometry line) {
+            public void Add(Geometry line)
+            {
                 axis?.Children.Add(line);
             }
         }
@@ -35,7 +36,8 @@ namespace LogViewer
             public double yMin;
             public double yMax;
 
-            public void Clear() {
+            public void Clear()
+            {
                 canvas?.Children.Clear();
             }
 
@@ -191,20 +193,23 @@ namespace LogViewer
             // use checks to ensure it is for spectra
             // first line is 100,Spec Info,Version=REL_4_00_00
             // This will read all lines ignoring the last empty line
-            string fileLocation = System.IO.Path.Combine(Environment.CurrentDirectory, "dummySpectraPartial.csv");
-            var rawData = System.IO.File.ReadAllLines(fileLocation);
+            string rawData = Properties.Resources.dummySpectraPartial;
+            var rawDataLines = rawData.Split(new string[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
+
+            //string fileLocation = System.IO.Path.Combine(Environment.CurrentDirectory, "dummySpectraPartial.csv");
+            //var rawData = System.IO.File.ReadAllLines(fileLocation);
 
             DateTime dateTime;
             string units;
-            
+
             // logs are taken in as string, need to take values and convert to float with 2DP?
             var points = new PointCollection();
 
             // Print wavelength and reading which is line 6 onwards
-            for (int i = 5; i < rawData.Length; i++)
+            for (int i = 5; i < rawDataLines.Length; i++)
             {
                 //Console.WriteLine(rawData[i]);
-                var splitData = rawData[i].Split(',');
+                var splitData = rawDataLines[i].Split(',');
                 points.Add(
                     new Point(double.Parse(splitData[0]),
                               double.Parse(splitData[1]))

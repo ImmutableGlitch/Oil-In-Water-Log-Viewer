@@ -8,10 +8,10 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LogViewer.Properties
-{
-
-
+namespace LogViewer.Properties {
+    using System;
+    
+    
     /// <summary>
     ///   A strongly-typed resource class, for looking up localized strings, etc.
     /// </summary>
@@ -19,52 +19,90 @@ namespace LogViewer.Properties
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Resources
-    {
-
+    public class Resources {
+        
         private static global::System.Resources.ResourceManager resourceMan;
-
+        
         private static global::System.Globalization.CultureInfo resourceCulture;
-
+        
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal Resources()
-        {
+        internal Resources() {
         }
-
+        
         /// <summary>
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager
-        {
-            get
-            {
-                if ((resourceMan == null))
-                {
+        public static global::System.Resources.ResourceManager ResourceManager {
+            get {
+                if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("LogViewer.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
             }
         }
-
+        
         /// <summary>
         ///   Overrides the current thread's CurrentUICulture property for all
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture
-        {
-            get
-            {
+        public static global::System.Globalization.CultureInfo Culture {
+            get {
                 return resourceCulture;
             }
-            set
-            {
+            set {
                 resourceCulture = value;
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 100,Spec Info,Version=REL_4_00_00
+        ///130,Spec Creation Data,Date=01 Jul 19,Time=00:08:39,Reading=27.1,Units=ppm
+        ///131,Spec Creation Data,Smoothing=3,Averaging=3,Int=34
+        ///--
+        ///Wavelength,Reading
+        ///370.00,0
+        ///370.33,0
+        ///370.66,0
+        ///371.00,0
+        ///371.33,0
+        ///371.66,0
+        ///371.99,0
+        ///372.33,0
+        ///372.66,0
+        ///372.99,0
+        ///373.32,0
+        ///373.65,0
+        ///373.99,0
+        ///374.32,0
+        ///374.65,0
+        ///374.98,0
+        ///375.32,0
+        ///375.65,0
+        ///375.98,0
+        ///376.31,0
+        ///376.64,0
+        ///376.98,0
+        ///377.31,0
+        ///377.64,0
+        ///377.97,0
+        ///378.31,0
+        ///378.64,0
+        ///378.97,0
+        ///379.30,0
+        ///379.63,0
+        ///379.97,0
+        ///380.30,0
+        ///38 [rest of string was truncated]&quot;;.
+        /// </summary>
+        public static string dummySpectraPartial {
+            get {
+                return ResourceManager.GetString("dummySpectraPartial", resourceCulture);
             }
         }
     }
