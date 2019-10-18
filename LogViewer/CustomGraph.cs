@@ -194,7 +194,7 @@ namespace LogViewer
             // first line is 100,Spec Info,Version=REL_4_00_00
             // This will read all lines ignoring the last empty line
             string rawData = Properties.Resources.dummySpectraPartial;
-            var rawDataLines = rawData.Split(new string[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
+            var rawDataLines = rawData.Split(new string[] { "\n" }, StringSplitOptions.RemoveEmptyEntries);
 
             //string fileLocation = System.IO.Path.Combine(Environment.CurrentDirectory, "dummySpectraPartial.csv");
             //var rawData = System.IO.File.ReadAllLines(fileLocation);
