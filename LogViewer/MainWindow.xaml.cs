@@ -16,6 +16,8 @@ namespace LogViewer
         public MainWindow()
         {
             InitializeComponent();
+            spectraViewer.Width = 480;
+            spectraViewer.Height = spectraViewer.Width / 1.67;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)

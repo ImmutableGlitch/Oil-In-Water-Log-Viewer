@@ -23,7 +23,7 @@
                 <Button Grid.Column="4" Content="Clear Data"     x:Name="clearData"   Click="clearData_Click"/>
             </Grid>
 
-            <Grid>
+            <Grid HorizontalAlignment="Center">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition MaxWidth="30" />
                     <ColumnDefinition Width="Auto" />
@@ -35,10 +35,10 @@
                 </Grid.RowDefinitions>
 
                 <CheckBox Grid.Row="0" Grid.Column="0" Background="DimGray" VerticalAlignment="Center" Margin="5,0"/>
-                <Canvas Grid.Row="0" Grid.Column="1" x:Name="spectraViewer" Height="400" Width="900" Background="WhiteSmoke" Margin="2" />
+                <Canvas Grid.Row="0" Grid.Column="1" x:Name="spectraViewer"  Height="100" Width="200" Background="WhiteSmoke" Margin="2" HorizontalAlignment="Center" />
 
                 <CheckBox Grid.Row="1" Grid.Column="0" Background="DimGray" VerticalAlignment="Center" Margin="5,0"/>
-                <Canvas Grid.Row="1" Grid.Column="1" x:Name="microViewer"   Height="400" Width="900" Background="Beige"      Margin="2" />
+                <Canvas Grid.Row="1" Grid.Column="1" x:Name="microViewer"   Height="100" Width="200" Background="Beige"      Margin="2" />
             </Grid>
             
         </StackPanel>
