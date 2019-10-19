@@ -211,7 +211,7 @@ namespace LogViewer
             // use checks to ensure it is for spectra
             // first line is 100,Spec Info,Version=REL_4_00_00
             // This will read all lines ignoring the last empty line
-            string rawData = Properties.Resources.dummySpectraPartial;
+            string rawData = Properties.Resources.SpectraSampleFull;
             var rawDataLines = rawData.Split(new string[] { "\n" }, StringSplitOptions.RemoveEmptyEntries);
 
             //DateTime dateTime;
