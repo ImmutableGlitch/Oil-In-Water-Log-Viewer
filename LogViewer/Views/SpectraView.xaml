@@ -4,10 +4,15 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
-             xmlns:LogViewer="clr-namespace:LogViewer"
-             xmlns:LiveCharts="clr-namespace:LiveCharts;assembly=LiveCharts" x:Class="LogViewer.ChartSpectra"
+             xmlns:LogViewer="clr-namespace:LogViewer.ViewModels"
+             x:Class="LogViewer.Views.SpectraView"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800" d:DataContext="{d:DesignInstance {x:Type LogViewer:ChartSpectra}}">
+             d:DesignHeight="450" d:DesignWidth="800">
+    
+    <UserControl.DataContext>
+        <LogViewer:SpectraVM />
+    </UserControl.DataContext>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -19,7 +24,7 @@
         <lvc:CartesianChart x:Name="Chart" Grid.Row="0" Series="{Binding SeriesCollection}" LegendLocation="None" Foreground="#FF007EB9" DisableAnimations="True" DataTooltip="{x:Null}" Hoverable="False" Zoom="Xy" ScrollMode="X"  Pan="Xy" >
 
             <lvc:CartesianChart.AxisX>
-                <lvc:Axis Name="X" IsMerged="True" Title="Wavelength (nm)">
+                <lvc:Axis Name="X" IsMerged="True">
                     <lvc:Axis.Separator>
                         <lvc:Separator StrokeThickness="1" StrokeDashArray="2" Stroke="#666"/>
                     </lvc:Axis.Separator>
@@ -46,7 +51,7 @@
             <Button Click="ResetZoom" Content="Reset Zoom" Margin="0 5 0 0"/>
         </StackPanel>
 
-        <Slider x:Name="SliderX" Grid.Row="3" Margin="0 5" ValueChanged="SliderX_ValueChanged" SmallChange="1" />
+        <Slider x:Name="SliderX" Grid.Row="3" Margin="0 5" ValueChanged="SliderX_ValueChanged" SmallChange="1" Value="300" Maximum="500" Minimum="300" />
 
     </Grid>
 </UserControl>

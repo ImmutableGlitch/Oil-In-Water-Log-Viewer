@@ -1,41 +1,43 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.ComponentModel;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Media;
 using LiveCharts;
 using LiveCharts.Configurations;
-using LiveCharts.Defaults;
 using LiveCharts.Helpers;
 using LiveCharts.Wpf;
+using LogViewer.Models;
 
-namespace LogViewer
+namespace LogViewer.ViewModels
 {
-    /// <summary>
-    /// Interaction logic for ChartSpectra.xaml
-    /// </summary>
-    public partial class ChartSpectra : UserControl
+    class SpectraVM : INotifyPropertyChanged
     {
+        Spectra spectra;
+
+
         bool SampleDataVisible = false;
 
+        // (Slider) min ------------------------------random pos ------------ max
+        // random pos value will set actual min
+
         public SeriesCollection SeriesCollection { get; set; }
-        public LineSeries       Series;
-        public PointCollection  listOfPoints;
+        public LineSeries Series;
+        public PointCollection listOfPoints;
 
-        public ChartSpectra()
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        public SpectraVM()
         {
-            InitializeComponent();
-
             var mapper = Mappers.Xy<Point>() //in this case value is of type <ObservablePoint>
                         .X(value => value.X) //use the X property as X
                         .Y(value => value.Y); //use the Y property as Y
 
             SeriesCollection = new SeriesCollection(mapper);
-            listOfPoints     = new PointCollection();
-            DataContext      = this;
+            listOfPoints = new PointCollection();
         }
 
-        private void AddRandom(object sender, RoutedEventArgs e)
+        public void AddRandom()
         {
             listOfPoints.Clear();
             Random r = new Random(DateTime.Now.Millisecond);
@@ -55,7 +57,7 @@ namespace LogViewer
                     previousY = 2500;
                 }
 
-                listOfPoints.Add(new Point(i+370, previousY));
+                listOfPoints.Add(new Point(i + 370, previousY));
             }
 
             CreateSeriesData();
@@ -70,7 +72,7 @@ namespace LogViewer
             // This will read all lines ignoring the last empty line
             string rawData = Properties.Resources.SpectraSampleFull;
             var rawDataLines = rawData.Split(new string[] { "\n" }, StringSplitOptions.RemoveEmptyEntries);
-            
+
             listOfPoints.Clear();
 
             //DateTime dateTime;
@@ -84,9 +86,9 @@ namespace LogViewer
 
         }
 
-        private void PlotSampleData(object sender, RoutedEventArgs e)
+        public void PlotSampleData()
         {
-            if(!SampleDataVisible) // Plot sample data once only
+            if (!SampleDataVisible) // Plot sample data once only
             {
                 ParseSpectraFile();
                 CreateSeriesData();
@@ -104,25 +106,10 @@ namespace LogViewer
             DataLabels = false
         };
 
-        private void ClearAll(object sender, RoutedEventArgs e)
+        public void ClearAll()
         {
             SeriesCollection.Clear();
             SampleDataVisible = false;
-        }
-
-        private void SliderX_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
-        {
-            //Console.WriteLine("Slider X value: {0} \nActualMin:{1} \nActualMax:{2} \nMin:{3} \nMax:{4}", SliderX.Value, X.ActualMinValue, X.ActualMaxValue, X.MinValue, X.MaxValue);
-            //X.MinValue = SliderX.Value;
-            //X.MinRange = 50;
-        }
-
-        private void ResetZoom(object sender, RoutedEventArgs e)
-        {
-            X.MinValue = double.NaN;
-            X.MaxValue = double.NaN;
-            Y.MinValue = double.NaN;
-            Y.MaxValue = double.NaN;
         }
     }
 }

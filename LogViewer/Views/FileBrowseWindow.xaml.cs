@@ -10,17 +10,16 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace LogViewer
+namespace LogViewer.Views
 {
     /// <summary>
-    /// Interaction logic for FileBrowseView.xaml
+    /// Interaction logic for FileBrowseWindow.xaml
     /// </summary>
-    public partial class FileBrowseView : Page
+    public partial class FileBrowseWindow : Window
     {
-        public FileBrowseView()
+        public FileBrowseWindow()
         {
             InitializeComponent();
         }

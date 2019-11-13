@@ -61,14 +61,19 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="ChartSpectra.xaml.cs">
-      <DependentUpon>ChartSpectra.xaml</DependentUpon>
+    <Compile Include="Models\Spectra.cs" />
+    <Compile Include="ViewModels\SpectraVM.cs" />
+    <Compile Include="Views\FileBrowseWindow.xaml.cs">
+      <DependentUpon>FileBrowseWindow.xaml</DependentUpon>
     </Compile>
-    <Page Include="ChartSpectra.xaml">
+    <Compile Include="Views\SpectraView.xaml.cs">
+      <DependentUpon>SpectraView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Views\FileBrowseWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="FileBrowseView.xaml">
+    <Page Include="Views\SpectraView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -79,9 +84,6 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="FileBrowseView.xaml.cs">
-      <DependentUpon>FileBrowseView.xaml</DependentUpon>
     </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -118,5 +120,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
