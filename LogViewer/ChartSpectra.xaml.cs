@@ -1,9 +1,12 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using LiveCharts;
+using LiveCharts.Configurations;
 using LiveCharts.Defaults;
+using LiveCharts.Helpers;
 using LiveCharts.Wpf;
 
 namespace LogViewer
@@ -13,56 +16,50 @@ namespace LogViewer
     /// </summary>
     public partial class ChartSpectra : UserControl
     {
+        bool SampleDataVisible = false;
 
-        public ChartValues<ObservablePoint> DataPoints { get; set; }
         public SeriesCollection SeriesCollection { get; set; }
-
-        // TODO: Make use of Series.Visibility property to hide a series of data based on check box
-
-        // This single chart will need to parse all spectra files selected by user
-        // A spectra file represents a single point in time
-        // The chart could plot a single file which would show 1 curved line
-        // Another approach is to plot multiple files to show a 3D stack in an isometric view?
+        public LineSeries       Series;
+        public PointCollection  listOfPoints;
 
         public ChartSpectra()
         {
             InitializeComponent();
 
-            DataPoints = new ChartValues<ObservablePoint>();
+            var mapper = Mappers.Xy<Point>() //in this case value is of type <ObservablePoint>
+                        .X(value => value.X) //use the X property as X
+                        .Y(value => value.Y); //use the Y property as Y
 
-            var lineSeries = new LineSeries
+            SeriesCollection = new SeriesCollection(mapper);
+            listOfPoints     = new PointCollection();
+            DataContext      = this;
+        }
+
+        private void AddRandom(object sender, RoutedEventArgs e)
+        {
+            listOfPoints.Clear();
+            Random r = new Random(DateTime.Now.Millisecond);
+
+            int previousY = r.Next(0, 2500);
+
+            for (int i = 0; i < 680; i++)
             {
-                Values = DataPoints,
-                StrokeThickness = 1,
-                Fill = Brushes.Transparent,
-                PointGeometrySize = 0,
-                DataLabels = false
-            };
+                previousY = r.Next(previousY - 50, previousY + 50);
 
-            SeriesCollection = new SeriesCollection { lineSeries };
+                if (previousY < 0)
+                {
+                    previousY = 0;
+                }
+                else if (previousY > 2500)
+                {
+                    previousY = 2500;
+                }
 
-            DataContext = this;
-        }
-
-        private void AddPoint(object sender, RoutedEventArgs e)
-        {
-            var r = new Random();
-            DataPoints.Add(new ObservablePoint(DataPoints.Count, r.Next(0, 100)));
-        }
-
-        private void RemovePoint(object sender, RoutedEventArgs e)
-        {
-            DataPoints.RemoveAt(0);
-        }
-
-        private void RandomisePoints(object sender, RoutedEventArgs e)
-        {
-            var r = new Random();
-
-            foreach (var observable in DataPoints)
-            {
-                observable.Y = r.Next(0, 100);
+                listOfPoints.Add(new Point(i+370, previousY));
             }
+
+            CreateSeriesData();
+            SeriesCollection.Add(Series);
         }
 
         private void ParseSpectraFile()
@@ -73,6 +70,8 @@ namespace LogViewer
             // This will read all lines ignoring the last empty line
             string rawData = Properties.Resources.SpectraSampleFull;
             var rawDataLines = rawData.Split(new string[] { "\n" }, StringSplitOptions.RemoveEmptyEntries);
+            
+            listOfPoints.Clear();
 
             //DateTime dateTime;
             //string units;
@@ -80,24 +79,50 @@ namespace LogViewer
             // Extract wavelength and reading which is line 6 onwards
             for (int i = 5; i < rawDataLines.Length; i++)
             {
-                //Console.WriteLine(rawData[i]);
-                var splitData = rawDataLines[i].Split(',');
-                DataPoints.Add(
-                    new ObservablePoint(double.Parse(splitData[0]),
-                                        double.Parse(splitData[1]))
-                );
+                listOfPoints.Add(Point.Parse(rawDataLines[i]));
             }
+
         }
 
         private void PlotSampleData(object sender, RoutedEventArgs e)
         {
-            DataPoints.Clear();
-            ParseSpectraFile();
+            if(!SampleDataVisible) // Plot sample data once only
+            {
+                ParseSpectraFile();
+                CreateSeriesData();
+                SeriesCollection.Add(Series);
+                SampleDataVisible = true;
+            }
         }
+
+        private void CreateSeriesData() => Series = new LineSeries
+        {
+            Values = listOfPoints.AsChartValues(),
+            StrokeThickness = 1,
+            Fill = Brushes.Transparent,
+            PointGeometrySize = 0,
+            DataLabels = false
+        };
 
         private void ClearAll(object sender, RoutedEventArgs e)
         {
-            DataPoints.Clear();
+            SeriesCollection.Clear();
+            SampleDataVisible = false;
+        }
+
+        private void SliderX_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            //Console.WriteLine("Slider X value: {0} \nActualMin:{1} \nActualMax:{2} \nMin:{3} \nMax:{4}", SliderX.Value, X.ActualMinValue, X.ActualMaxValue, X.MinValue, X.MaxValue);
+            //X.MinValue = SliderX.Value;
+            //X.MinRange = 50;
+        }
+
+        private void ResetZoom(object sender, RoutedEventArgs e)
+        {
+            X.MinValue = double.NaN;
+            X.MaxValue = double.NaN;
+            Y.MinValue = double.NaN;
+            Y.MaxValue = double.NaN;
         }
     }
 }
