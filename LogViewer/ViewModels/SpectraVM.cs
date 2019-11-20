@@ -30,12 +30,13 @@ namespace LogViewer.ViewModels
             SeriesCollection = new SeriesCollection(mapper);
             listOfPoints = new PointCollection();
 
-            spectra = new Spectra[2];
-            spectra[0] = new Spectra(@"E:\Spec_Logs\SN01019-01_Jul_19-00_25_37_Mon_OIW_Spectra_DATA_42.4ppm.csv");
-            spectra[1] = new Spectra(@"E:\Spec_Logs\SN01019-01_Jul_19-08_30_42_Mon_OIW_Spectra_DATA_6.30ppm.csv");
+            spectra = App.spectras;
+            //spectra = new Spectra[2];
+            //spectra[0] = new Spectra(@"E:\Spec_Logs\SN01019-01_Jul_19-00_25_37_Mon_OIW_Spectra_DATA_42.4ppm.csv");
+            //spectra[1] = new Spectra(@"E:\Spec_Logs\SN01019-01_Jul_19-08_30_42_Mon_OIW_Spectra_DATA_6.30ppm.csv");
 
-            spectra[0].ParseSpectraFile();
-            spectra[1].ParseSpectraFile();
+            //spectra[0].ParseSpectraFile();
+            //spectra[1].ParseSpectraFile();
         }
 
         private void CreateSeriesData() => DataSeries = new LineSeries

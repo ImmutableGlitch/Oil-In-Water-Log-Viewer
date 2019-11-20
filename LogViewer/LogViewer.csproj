@@ -64,13 +64,13 @@
     <Compile Include="Models\Spectra.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
     <Compile Include="ViewModels\SpectraVM.cs" />
-    <Compile Include="Views\FileBrowseWindow.xaml.cs">
-      <DependentUpon>FileBrowseWindow.xaml</DependentUpon>
+    <Compile Include="Views\FileBrowseView.xaml.cs">
+      <DependentUpon>FileBrowseView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\SpectraView.xaml.cs">
       <DependentUpon>SpectraView.xaml</DependentUpon>
     </Compile>
-    <Page Include="Views\FileBrowseWindow.xaml">
+    <Page Include="Views\FileBrowseView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -108,11 +108,11 @@
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <None Include="bin\Debug\dummySpectraPartial.csv" />
     <None Include="packages.config" />
     <None Include="SpectraSampleFull.csv" />
-    <None Include="SpectraSamplePartial.csv" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -121,6 +121,14 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Images\Data.png" />
+    <Resource Include="Images\Micro.png" />
+    <Resource Include="Images\Spec.png" />
+    <Resource Include="Images\US.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\AS.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

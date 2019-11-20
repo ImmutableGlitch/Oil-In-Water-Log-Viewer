@@ -105,51 +105,5 @@ namespace LogViewer.Properties {
                 return ResourceManager.GetString("SpectraSampleFull", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 100,Spec Info,Version=REL_4_00_00
-        ///130,Spec Creation Data,Date=01 Jul 19,Time=00:08:39,Reading=27.1,Units=ppm
-        ///131,Spec Creation Data,Smoothing=3,Averaging=3,Int=34
-        ///--
-        ///Wavelength,Reading
-        ///370.00,0
-        ///370.33,0
-        ///370.66,0
-        ///371.00,0
-        ///371.33,0
-        ///371.66,0
-        ///371.99,0
-        ///372.33,0
-        ///372.66,0
-        ///372.99,0
-        ///373.32,0
-        ///373.65,0
-        ///373.99,0
-        ///374.32,0
-        ///374.65,0
-        ///374.98,0
-        ///375.32,0
-        ///375.65,0
-        ///375.98,0
-        ///376.31,0
-        ///376.64,0
-        ///376.98,0
-        ///377.31,0
-        ///377.64,0
-        ///377.97,0
-        ///378.31,0
-        ///378.64,0
-        ///378.97,0
-        ///379.30,0
-        ///379.63,0
-        ///379.97,0
-        ///380.30,0
-        ///38 [rest of string was truncated]&quot;;.
-        /// </summary>
-        public static string SpectraSamplePartial {
-            get {
-                return ResourceManager.GetString("SpectraSamplePartial", resourceCulture);
-            }
-        }
     }
 }

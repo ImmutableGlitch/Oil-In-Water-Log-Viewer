@@ -5,7 +5,7 @@ using System.Windows;
 
 namespace LogViewer.Models
 {
-    class Spectra
+    public class Spectra
     {
         #region Members
         string _FilePath;
