@@ -18,26 +18,11 @@ namespace LogViewer.Views
             _viewModel = (SpectraVM)DataContext;
         }
 
-        private void AddRandom(object sender, RoutedEventArgs e)
-        {
-            // Call Command
-        }
-
-
-        private void PlotSampleData(object sender, RoutedEventArgs e)
-        {
-            // Call Command
-            _viewModel.PlotSampleData();
-        }
-
-
-        private void ClearAll(object sender, RoutedEventArgs e)
-        {
-            // Call Command
-        }
-
         private void SliderX_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
+            // (Slider) min ------------------------------random pos ------------ max
+            // random pos value will set actual min
+
             //Console.WriteLine("Slider X value: {0} \nActualMin:{1} \nActualMax:{2} \nMin:{3} \nMax:{4}", SliderX.Value, X.ActualMinValue, X.ActualMaxValue, X.MinValue, X.MaxValue);
             //X.MinValue = SliderX.Value;
             //X.MinRange = 50;

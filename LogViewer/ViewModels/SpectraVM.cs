@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
 using LiveCharts;
 using LiveCharts.Configurations;
@@ -12,20 +13,13 @@ namespace LogViewer.ViewModels
 {
     class SpectraVM : INotifyPropertyChanged
     {
-        Spectra spectra;
-
+        Spectra[] spectra;
 
         bool SampleDataVisible = false;
 
-        // (Slider) min ------------------------------random pos ------------ max
-        // random pos value will set actual min
-
         public SeriesCollection SeriesCollection { get; set; }
-        public LineSeries Series;
+        public LineSeries DataSeries;
         public PointCollection listOfPoints;
-
-
-        public event PropertyChangedEventHandler PropertyChanged;
 
         public SpectraVM()
         {
@@ -35,9 +29,31 @@ namespace LogViewer.ViewModels
 
             SeriesCollection = new SeriesCollection(mapper);
             listOfPoints = new PointCollection();
+
+            spectra = new Spectra[2];
+            spectra[0] = new Spectra(@"E:\Spec_Logs\SN01019-01_Jul_19-00_25_37_Mon_OIW_Spectra_DATA_42.4ppm.csv");
+            spectra[1] = new Spectra(@"E:\Spec_Logs\SN01019-01_Jul_19-08_30_42_Mon_OIW_Spectra_DATA_6.30ppm.csv");
+
+            spectra[0].ParseSpectraFile();
+            spectra[1].ParseSpectraFile();
         }
 
-        public void AddRandom()
+        private void CreateSeriesData() => DataSeries = new LineSeries
+        {
+            Values = listOfPoints.AsChartValues(),
+            StrokeThickness = 1,
+            Fill = Brushes.Transparent,
+            PointGeometrySize = 0,
+            DataLabels = false
+        };
+
+        #region Commands
+        bool CanExecute()
+        {
+            return true;
+        }
+
+        void AddRandom()
         {
             listOfPoints.Clear();
             Random r = new Random(DateTime.Now.Millisecond);
@@ -61,55 +77,57 @@ namespace LogViewer.ViewModels
             }
 
             CreateSeriesData();
-            SeriesCollection.Add(Series);
+            SeriesCollection.Add(DataSeries);
         }
 
-        private void ParseSpectraFile()
-        {
-            // take spectra data
-            // use checks to ensure it is for spectra
-            // first line is 100,Spec Info,Version=REL_4_00_00
-            // This will read all lines ignoring the last empty line
-            string rawData = Properties.Resources.SpectraSampleFull;
-            var rawDataLines = rawData.Split(new string[] { "\n" }, StringSplitOptions.RemoveEmptyEntries);
-
-            listOfPoints.Clear();
-
-            //DateTime dateTime;
-            //string units;
-
-            // Extract wavelength and reading which is line 6 onwards
-            for (int i = 5; i < rawDataLines.Length; i++)
-            {
-                listOfPoints.Add(Point.Parse(rawDataLines[i]));
-            }
-
-        }
-
-        public void PlotSampleData()
+        void PlotSample()
         {
             if (!SampleDataVisible) // Plot sample data once only
             {
-                ParseSpectraFile();
+                listOfPoints = spectra[0].DataPoints;
                 CreateSeriesData();
-                SeriesCollection.Add(Series);
+                SeriesCollection.Add(DataSeries);
+
+                listOfPoints = spectra[1].DataPoints;
+                CreateSeriesData();
+                SeriesCollection.Add(DataSeries);
+
                 SampleDataVisible = true;
             }
         }
 
-        private void CreateSeriesData() => Series = new LineSeries
-        {
-            Values = listOfPoints.AsChartValues(),
-            StrokeThickness = 1,
-            Fill = Brushes.Transparent,
-            PointGeometrySize = 0,
-            DataLabels = false
-        };
-
-        public void ClearAll()
+        void ClearAll()
         {
             SeriesCollection.Clear();
             SampleDataVisible = false;
         }
+
+        public ICommand AddRandomData
+        {
+            get { return new RelayCommand(AddRandom, CanExecute); }
+        }
+
+        public ICommand ClearAllData
+        {
+            get { return new RelayCommand(ClearAll, CanExecute); }
+        }
+
+        public ICommand PlotSampleData
+        {
+            get { return new RelayCommand(PlotSample, CanExecute); }
+        }
+
+        #endregion
+
+        #region PropertyChanges
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void RaisePropertyChanged(string PropertyName)
+        {
+            // Check event is not null then invoke
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(PropertyName));
+        }
+
+        #endregion
     }
 }
