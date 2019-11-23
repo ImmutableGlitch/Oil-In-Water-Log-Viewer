@@ -13,6 +13,9 @@ namespace LogViewer.ViewModels
 
         #endregion
 
+        public string _testing;
+        public string Testing { get { return _testing; } set { _testing = value; } }
+
         public FileBrowseVM()
         {
             LoadSpectraFileCommand = new RelayCommand(LoadSpectraFile);

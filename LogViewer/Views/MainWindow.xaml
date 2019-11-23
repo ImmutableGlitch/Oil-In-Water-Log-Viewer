@@ -8,19 +8,37 @@
         mc:Ignorable="d"
         Title="Advanced Sensors Log Viewer" MinHeight="475" MinWidth="800" Height="475" Width="800" WindowStartupLocation="CenterScreen">
 
-
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <v:FileBrowseView Grid.Column="0" Width="180"/>
-
         <StackPanel Grid.Column="1">
-            <ContentPresenter Content="{Binding Content}" />
+
+            <!--<ContentPresenter x:Name="present" Content="{Binding Content}">
+                <ContentPresenter.ContentTemplate>
+                    <DataTemplate DataType="{x:Type v:FileBrowseView}">
+                        --><!--<v:FileBrowseView/>--><!--
+                        <Button Content="{Binding Testing}"/>
+                    </DataTemplate>
+                </ContentPresenter.ContentTemplate>
+            </ContentPresenter>-->
+
+            <ItemsControl ItemsSource="{Binding Content}" >
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+            
         </StackPanel>
 
     </Grid>
+
+
+
+
 
 </Window>

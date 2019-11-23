@@ -11,7 +11,6 @@ namespace LogViewer.Views
         public FileBrowseView()
         {
             InitializeComponent();
-            DataContext = new FileBrowseVM();
         }
     }
 }
