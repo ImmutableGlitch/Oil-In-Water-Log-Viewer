@@ -7,18 +7,18 @@ namespace LogViewer.Models
 {
     public class Spectra
     {
-        #region Members
-        string _FilePath;
-        DateTime _DateTimeCreated;
-        double _Reading;
-        string _ReadingUnits;
-        PointCollection _DataPoints;
+        #region Properties
+        public string FilePath            { get; private set; }
+        public DateTime DateTimeCreated   { get; private set; }
+        public double Reading             { get; private set; }
+        public string ReadingUnits        { get; private set; }
+        public PointCollection DataPoints { get; private set; }
         #endregion
 
         public Spectra(string filePath)
         {
-            _FilePath = filePath;
-            _DataPoints = new PointCollection();
+            FilePath = filePath;
+            DataPoints = new PointCollection();
         }
 
         public void ParseSpectraFile()
@@ -30,43 +30,16 @@ namespace LogViewer.Models
             var SecondLine = rawDataLines[1].Split(',');
 
             //_DateTimeCreated = DateTime.Parse();
-            _Reading = double.Parse(SecondLine[4].Substring(8));
-            _ReadingUnits = SecondLine[5].Substring(6);
+            Reading = double.Parse(SecondLine[4].Substring(8));
+            ReadingUnits = SecondLine[5].Substring(6);
 
             // Extract wavelength and reading which is line 6 onwards
             for (int i = 5; i < rawDataLines.Length; i++)
             {
-                _DataPoints.Add(Point.Parse(rawDataLines[i]));
+                DataPoints.Add(Point.Parse(rawDataLines[i]));
             }
 
         }
-
-        #region Properties
-        public string FilePath
-        {
-            get { return _FilePath; }
-        }
-
-        public DateTime DateTimeCreated
-        {
-            get { return _DateTimeCreated; }
-        }
-
-        public double Reading
-        {
-            get { return _Reading; }
-        }
-
-        public string ReadingUnits
-        {
-            get { return _ReadingUnits; }
-        }
-
-        public PointCollection DataPoints
-        {
-            get { return _DataPoints; }
-        }
-        #endregion
 
     }
 }

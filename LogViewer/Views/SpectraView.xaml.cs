@@ -9,13 +9,9 @@ namespace LogViewer.Views
     /// </summary>
     public partial class SpectraView : UserControl
     {
-        SpectraVM _viewModel;
-
         public SpectraView()
         {
             InitializeComponent();
-
-            _viewModel = (SpectraVM)DataContext;
         }
 
         private void SliderX_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
