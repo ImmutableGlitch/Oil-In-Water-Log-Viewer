@@ -1,7 +1,5 @@
-﻿using LogViewer.Helper;
-using LogViewer.Views;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
+using LogViewer.Helper;
 
 namespace LogViewer.ViewModels
 {
@@ -12,7 +10,6 @@ namespace LogViewer.ViewModels
     class MainWindowVM<TItems> : Bindable where TItems : class
     {
         private ObservableCollection<TItems> _content;
-        // how is content/child used
 
         // Add and remove Charts/Graphs in the main window
         public RelayCommand AddChartCommand { get; private set; }
@@ -28,7 +25,7 @@ namespace LogViewer.ViewModels
 
         private void AddChart()
         {
-
+            //Content.Add();
         }
 
         private void RemoveChart()

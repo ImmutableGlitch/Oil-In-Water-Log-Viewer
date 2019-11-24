@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using LogViewer.Models;
 using LogViewer.ViewModels;
 
 namespace LogViewer
@@ -8,24 +9,20 @@ namespace LogViewer
     /// </summary>
     public partial class MainWindow : Window
     {
-        MainWindowVM<FileBrowseVM> backend;
-        FileBrowseVM rubber;
-        FileBrowseVM duck;
+        // MainWindowVM makes use of SpectraVM which then makes use of Spectra class
+        //MainWindowVM<SpectraVM<Spectra>> backend;
+        MainWindowVM<BaseChartVM> backend;
 
         public MainWindow()
         {
             InitializeComponent();
-            
-            backend = new MainWindowVM<FileBrowseVM>();
 
-            rubber = new FileBrowseVM();
-            rubber.Testing = "rubber";
-            duck = new FileBrowseVM();
-            duck.Testing = "duck";
+            //backend = new MainWindowVM<SpectraVM<Spectra>>();
+            backend = new MainWindowVM<BaseChartVM>();
 
-
-            backend.Content.Add(rubber);
-            backend.Content.Add(duck);
+            //backend.Content.Add(new SpectraVM<Spectra>());
+            backend.Content.Add(new SpectraVM());
+            backend.Content.Add(new MicroVM());
 
             DataContext = backend;
         }

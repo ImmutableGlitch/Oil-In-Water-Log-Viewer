@@ -14,26 +14,11 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.Column="1">
+        <v:FileBrowseView Grid.Column="0"/>
+        
+        <ItemsControl ItemsSource="{Binding Content}" Grid.Column="1">
+        </ItemsControl>
 
-            <!--<ContentPresenter x:Name="present" Content="{Binding Content}">
-                <ContentPresenter.ContentTemplate>
-                    <DataTemplate DataType="{x:Type v:FileBrowseView}">
-                        --><!--<v:FileBrowseView/>--><!--
-                        <Button Content="{Binding Testing}"/>
-                    </DataTemplate>
-                </ContentPresenter.ContentTemplate>
-            </ContentPresenter>-->
-
-            <ItemsControl ItemsSource="{Binding Content}" >
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel Orientation="Horizontal"/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
-            
-        </StackPanel>
 
     </Grid>
 

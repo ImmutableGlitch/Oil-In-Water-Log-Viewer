@@ -9,6 +9,14 @@
         <DataTemplate DataType="{x:Type vm:FileBrowseVM}">
             <v:FileBrowseView/>
         </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:SpectraVM}">
+            <v:SpectraView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:MicroVM}">
+            <v:MicroView/>
+        </DataTemplate>
     </Application.Resources>
     
 </Application>

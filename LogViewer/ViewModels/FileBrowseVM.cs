@@ -26,6 +26,7 @@ namespace LogViewer.ViewModels
 
         private void LoadSpectraFile()
         {
+            // TODO: use async tasks for file parsing
             Console.WriteLine("foo");
         }
 

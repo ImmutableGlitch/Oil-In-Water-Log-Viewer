@@ -5,16 +5,16 @@ using LiveCharts;
 using LiveCharts.Configurations;
 using LiveCharts.Helpers;
 using LiveCharts.Wpf;
-using LogViewer.Helper;
+using LogViewer.Models;
 using System.Collections.ObjectModel;
 
 namespace LogViewer.ViewModels
 {
-    class SpectraVM<TItems> : Bindable where TItems : class
+    class SpectraVM : BaseChartVM
     {
 
-        private ObservableCollection<TItems> _spectra;
-        public ObservableCollection<TItems> Spectra
+        private ObservableCollection<Spectra> _spectra;
+        public ObservableCollection<Spectra> Spectra
         {
             get { return _spectra; }
             private set

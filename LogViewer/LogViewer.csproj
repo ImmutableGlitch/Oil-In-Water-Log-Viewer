@@ -65,13 +65,19 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Helper\Bindable.cs" />
+    <Compile Include="Models\Micro.cs" />
     <Compile Include="Models\Spectra.cs" />
+    <Compile Include="ViewModels\BaseChartVM.cs" />
     <Compile Include="ViewModels\FileBrowseVM.cs" />
     <Compile Include="ViewModels\MainWindowVM.cs" />
     <Compile Include="Helper\RelayCommand.cs" />
+    <Compile Include="ViewModels\MicroVM.cs" />
     <Compile Include="ViewModels\SpectraVM.cs" />
     <Compile Include="Views\FileBrowseView.xaml.cs">
       <DependentUpon>FileBrowseView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MicroView.xaml.cs">
+      <DependentUpon>MicroView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\SpectraView.xaml.cs">
       <DependentUpon>SpectraView.xaml</DependentUpon>
@@ -79,6 +85,10 @@
     <Page Include="Views\FileBrowseView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MicroView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\SpectraView.xaml">
       <SubType>Designer</SubType>
