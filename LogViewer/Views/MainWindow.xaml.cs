@@ -1,6 +1,4 @@
-﻿using System.Windows;
-using MahApps.Metro.Controls;
-using LogViewer.Models;
+﻿using MahApps.Metro.Controls;
 using LogViewer.ViewModels;
 
 namespace LogViewer
@@ -10,18 +8,12 @@ namespace LogViewer
     /// </summary>
     public partial class MainWindow : MetroWindow
     {
-        MainWindowVM<BaseChartVM> backend;
 
         public MainWindow()
         {
             InitializeComponent();
 
-            backend = new MainWindowVM<BaseChartVM>();
-
-            backend.Content.Add(new SpectraVM());
-            backend.Content.Add(new MicroVM());
-
-            DataContext = backend;
+            DataContext = new MainWindowVM();
         }
 
     }

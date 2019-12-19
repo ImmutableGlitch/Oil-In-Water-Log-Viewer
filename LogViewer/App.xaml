@@ -16,16 +16,12 @@
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/BaseDark.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <DataTemplate DataType="{x:Type vm:FileBrowseVM}">
-                <v:FileBrowseView/>
-            </DataTemplate>
-
             <DataTemplate DataType="{x:Type vm:SpectraVM}">
-                <v:SpectraView MinWidth="750" MinHeight="250" Margin="5 5 5 20" Padding="5" BorderBrush="#FFBDBDBD" BorderThickness="2"/>
+                <v:SpectraView />
             </DataTemplate>
 
             <DataTemplate DataType="{x:Type vm:MicroVM}">
-                <v:MicroView/>
+                <v:MicroView />
             </DataTemplate>
         </ResourceDictionary>
         

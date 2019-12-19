@@ -5,6 +5,9 @@ using System.Windows;
 
 namespace LogViewer.Models
 {
+    /// <summary>
+    /// Parses file to expose data
+    /// </summary>
     public class Spectra
     {
         #region Properties

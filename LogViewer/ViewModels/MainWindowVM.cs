@@ -1,39 +1,24 @@
-﻿using System.Collections.ObjectModel;
-using LogViewer.Helper;
+﻿using LogViewer.Helper;
+using Microsoft.Win32;
+using System.Collections.ObjectModel;
+using System;
 
 namespace LogViewer.ViewModels
 {
-    /// <summary>
-    /// Generic ViewModel with property change notifications
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    class MainWindowVM<TItems> : Bindable where TItems : class
+    class MainWindowVM : Bindable
     {
-        private ObservableCollection<TItems> _content;
+        #region Commands
+        public RelayCommand LoadSpectraFileCommand { get; private set; }
+        public RelayCommand LoadMicroFileCommand { get; private set; }
+        public RelayCommand LoadDataFileCommand { get; private set; }
+        public RelayCommand LoadUsFileCommand { get; private set; }
+        //public RelayCommand AddChartCommand { get; private set; }
+        //public RelayCommand RemoveChartCommand { get; private set; }
 
-        // Add and remove Charts/Graphs in the main window
-        public RelayCommand AddChartCommand { get; private set; }
-        public RelayCommand RemoveChartCommand { get; private set; }
+        #endregion
 
-        public string _testing;
-        public string Testing { get { return _testing; } }
-
-        public MainWindowVM()
-        {
-            Content = new ObservableCollection<TItems>();
-        }
-
-        private void AddChart()
-        {
-            //Content.Add();
-        }
-
-        private void RemoveChart()
-        {
-
-        }
-
-        public ObservableCollection<TItems> Content
+        private ObservableCollection<BaseChartVM> _content;
+        public ObservableCollection<BaseChartVM> Content
         {
             get { return _content; }
             set
@@ -41,6 +26,66 @@ namespace LogViewer.ViewModels
                 _content = value;
                 RaisePropertyChanged("Content");
             }
+        }
+
+        private SpectraVM SpectraVM;
+
+        OpenFileDialog fileBrowser = new OpenFileDialog
+        {
+            Multiselect = true
+        };
+
+        public MainWindowVM()
+        {
+            LoadSpectraFileCommand = new RelayCommand(LoadSpectraFile);
+            LoadMicroFileCommand   = new RelayCommand(LoadMicroFile);
+            LoadDataFileCommand    = new RelayCommand(LoadDataFile);
+            LoadUsFileCommand      = new RelayCommand(LoadUsFile);
+
+            //AddChartCommand        = new RelayCommand(AddChart);
+            Content = new ObservableCollection<BaseChartVM>();
+            SpectraVM = new SpectraVM();
+            Content.Add(SpectraVM);
+        }
+
+
+        //private void AddChart()
+        //{
+        //    Console.WriteLine("Adding chart...");
+        //}
+
+        //private void RemoveChart()
+        //{
+
+        //}
+
+
+        private void LoadSpectraFile()
+        {
+            //  Change filter options before showing dialog
+
+            if (fileBrowser.ShowDialog() == true)
+            {
+                Console.WriteLine("\t\tSpectra files selected:");
+                foreach (var name in fileBrowser.FileNames)
+                {
+                    Console.WriteLine(name);
+                }
+            }
+
+        }
+
+        private void LoadMicroFile()
+        {
+        }
+
+        private void LoadDataFile()
+        {
+
+        }
+        private void LoadUsFile()
+        {
+
         }
     }
 }

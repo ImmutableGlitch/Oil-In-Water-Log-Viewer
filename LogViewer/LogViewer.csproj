@@ -77,7 +77,6 @@
     <Compile Include="Models\Micro.cs" />
     <Compile Include="Models\Spectra.cs" />
     <Compile Include="ViewModels\BaseChartVM.cs" />
-    <Compile Include="ViewModels\FileBrowseVM.cs" />
     <Compile Include="ViewModels\MainWindowVM.cs" />
     <Compile Include="Helper\RelayCommand.cs" />
     <Compile Include="ViewModels\MicroVM.cs" />

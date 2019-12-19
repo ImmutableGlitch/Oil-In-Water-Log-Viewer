@@ -14,17 +14,6 @@ namespace LogViewer.Views
             InitializeComponent();
         }
 
-        private void SliderX_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
-        {
-            // (Slider) min ------------------------------random pos ------------ max
-            // random pos value will set actual min
-
-            //Console.WriteLine("Slider X value: {0} \nActualMin:{1} \nActualMax:{2} \nMin:{3} \nMax:{4}", SliderX.Value, X.ActualMinValue, X.ActualMaxValue, X.MinValue, X.MaxValue);
-            //X.MinValue = SliderX.Value;
-            //X.MinRange = 50;
-            X.MinValue = SliderX.Value;
-        }
-
         private void ResetZoom(object sender, RoutedEventArgs e)
         {
             X.MinValue = double.NaN;

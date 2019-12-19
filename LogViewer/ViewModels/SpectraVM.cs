@@ -24,6 +24,8 @@ namespace LogViewer.ViewModels
             }
         }
 
+        public string MyProperty { get; set; }
+
         public SeriesCollection SeriesCollection { get; set; }
         public LineSeries DataSeries;
         private PointCollection listOfPoints;

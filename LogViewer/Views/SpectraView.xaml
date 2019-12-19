@@ -7,16 +7,15 @@
              xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
              x:Class="LogViewer.Views.SpectraView"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Background="#FF202020" MinWidth="400" MinHeight="250" MaxWidth="1000" Margin="10 10 10 20" Padding="5">
 
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-
+        
         <lvc:CartesianChart x:Name="Chart" Grid.Row="0" Series="{Binding SeriesCollection}" LegendLocation="None" Foreground="#FF007EB9" DisableAnimations="True" DataTooltip="{x:Null}" Hoverable="False" Zoom="Xy" Pan="Xy">
 
             <lvc:CartesianChart.AxisX>
@@ -37,16 +36,14 @@
 
         </lvc:CartesianChart>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
+        <controls:RangeSlider Grid.Row="1" />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Command ="{Binding AddRandomData}"   Content="Add Random Data"    Margin="0  5 0 0"/>
             <Button Command ="{Binding PlotSampleData}"  Content="Plot Sample Data"   Margin="30 5 0 0"/>
             <Button Command ="{Binding ClearAllData}"    Content="Clear All"          Margin="30 5 0 0"/>
             <Button Click   ="ResetZoom"                 Content="Reset Zoom"         Margin="30 5 0 0"/>
         </StackPanel>
-
-        <Slider x:Name="SliderX" Grid.Row="2" Margin="0 5" ValueChanged="SliderX_ValueChanged" SmallChange="1" Value="300" Maximum="500" Minimum="300" />
-
-        <controls:RangeSlider Grid.Row="3" />
 
     </Grid>
 </UserControl>
