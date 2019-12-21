@@ -3,7 +3,7 @@ using System.Windows.Media;
 
 namespace LogViewer.Models
 {
-    public class Micro
+    public class MicroLog
     {
         #region Properties
         public string FilePath            { get; private set; }
@@ -11,10 +11,11 @@ namespace LogViewer.Models
         public PointCollection DataPoints { get; private set; }
         #endregion
 
-        public Micro(string filePath)
+        public MicroLog(string filePath)
         {
             FilePath = filePath;
             DataPoints = new PointCollection();
+            ParseMicroFile();
         }
 
         public void ParseMicroFile()

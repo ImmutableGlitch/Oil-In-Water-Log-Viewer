@@ -1,5 +1,4 @@
-﻿using System;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Media;
 using LiveCharts;
 using LiveCharts.Configurations;
@@ -12,9 +11,18 @@ namespace LogViewer.ViewModels
 {
     class SpectraVM : BaseChartVM
     {
+        #region Commands
 
-        private ObservableCollection<Spectra> _spectra;
-        public ObservableCollection<Spectra> Spectra
+        public RelayCommand ClearAllDataCommand { get; private set; }
+
+        public RelayCommand PlotSampleDataCommand { get; private set; }
+
+        public RelayCommand AdjustXScaleCommand { get; private set; }
+
+        #endregion
+
+        private ObservableCollection<SpectraLog> _spectra;
+        public ObservableCollection<SpectraLog> Spectra
         {
             get { return _spectra; }
             private set
@@ -24,29 +32,12 @@ namespace LogViewer.ViewModels
             }
         }
 
-        public string MyProperty { get; set; }
-
+        private LineSeries DataSeries;
         public SeriesCollection SeriesCollection { get; set; }
-        public LineSeries DataSeries;
-
-        #region Commands
-
-        public RelayCommand ClearAllDataCommand { get; private set; }
-
-        public RelayCommand PlotSampleDataCommand { get; private set; }
-
-        public RelayCommand AdjustXScaleCommand { get; private set; }
-
-        // Toggle command availability using "command.IsEnabled = false;"
-
-        // TODO create a view on top of MainWindow with scrollbars to adjust previously selected chart.
-        // Should adjust zoom, scale and pan of XY
-
-        #endregion
 
         public SpectraVM()
         {
-            Spectra = new ObservableCollection<Spectra>();
+            Spectra = new ObservableCollection<SpectraLog>();
 
             var mapper = Mappers.Xy<Point>()
                         .X(value => value.X)

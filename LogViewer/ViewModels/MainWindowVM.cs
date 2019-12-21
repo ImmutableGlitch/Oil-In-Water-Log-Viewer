@@ -1,13 +1,31 @@
 ﻿using LogViewer.Helper;
 using Microsoft.Win32;
-using System.Collections.ObjectModel;
-using System;
 using LogViewer.Models;
 
 namespace LogViewer.ViewModels
 {
     class MainWindowVM : Bindable
     {
+        /* TODO:
+         * 
+         * Full Parse and validation of each Log type
+         * 
+         * Change filter options before showing fileBrowser dialog
+         * 
+         * Validate selected files for correct type
+         * 
+         * Make use of async tasks, loading bar with amount of files
+         * processed out of total?
+         * 
+         * 
+         * Toggle command availability during tasks
+         * 
+         * Create a view on top of MainWindow with scrollbars to
+         * adjust zoom, scale and pan of selected chart
+         * 
+         * 
+         */
+
         #region Commands
         public RelayCommand LoadSpectraFileCommand { get; private set; }
         public RelayCommand LoadMicroFileCommand { get; private set; }
@@ -53,35 +71,18 @@ namespace LogViewer.ViewModels
             LoadUsFileCommand      = new RelayCommand(LoadUsFile);
 
             SpectraVM = new SpectraVM();
-            MicroVM = new MicroVM();
+            MicroVM   = new MicroVM();
         }
-
-
-        //private void AddChart()
-        //{
-        //    Console.WriteLine("Adding chart...");
-        //}
-
-        //private void RemoveChart()
-        //{
-
-        //}
-
 
         private void LoadSpectraFile()
         {
-            // TODO: make async task, loading bar with amount of files processed out of total?
-
-            // TODO: Change filter options before showing dialog
-
             if (fileBrowser.ShowDialog() == true)
             {
                 SpectraVM.Spectra.Clear();
 
                 foreach (var file in fileBrowser.FileNames)
-                    SpectraVM.Spectra.Add(new Spectra(file));
+                    SpectraVM.Spectra.Add(new SpectraLog(file));
             }
-
         }
 
         private void LoadMicroFile()

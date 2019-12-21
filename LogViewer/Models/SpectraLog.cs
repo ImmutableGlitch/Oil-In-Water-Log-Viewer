@@ -8,7 +8,7 @@ namespace LogViewer.Models
     /// <summary>
     /// Parses file to expose data
     /// </summary>
-    public class Spectra
+    public class SpectraLog
     {
         #region Properties
         public string FilePath            { get; private set; }
@@ -18,7 +18,7 @@ namespace LogViewer.Models
         public PointCollection DataPoints { get; private set; }
         #endregion
 
-        public Spectra(string filePath)
+        public SpectraLog(string filePath)
         {
             FilePath = filePath;
             DataPoints = new PointCollection();
@@ -28,7 +28,6 @@ namespace LogViewer.Models
 
         public void ParseSpectraFile()
         {
-            // TODO: Validate the file
 
             // This will read all lines ignoring the last empty line
             var rawDataLines = File.ReadAllLines(FilePath);

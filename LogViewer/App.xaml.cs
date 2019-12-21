@@ -8,6 +8,6 @@ namespace LogViewer
     /// </summary>
     public partial class App : Application
     {
-        public static Spectra[] spectras;
+        public static SpectraLog[] spectras;
     }
 }
