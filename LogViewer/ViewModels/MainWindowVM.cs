@@ -2,6 +2,7 @@
 using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System;
+using LogViewer.Models;
 
 namespace LogViewer.ViewModels
 {
@@ -12,23 +13,32 @@ namespace LogViewer.ViewModels
         public RelayCommand LoadMicroFileCommand { get; private set; }
         public RelayCommand LoadDataFileCommand { get; private set; }
         public RelayCommand LoadUsFileCommand { get; private set; }
-        //public RelayCommand AddChartCommand { get; private set; }
-        //public RelayCommand RemoveChartCommand { get; private set; }
-
         #endregion
 
-        private ObservableCollection<BaseChartVM> _content;
-        public ObservableCollection<BaseChartVM> Content
+        #region Properties
+        public SpectraVM SpectraVM
         {
-            get { return _content; }
-            set
+            get { return _spectraVM; }
+            private set
             {
-                _content = value;
-                RaisePropertyChanged("Content");
+                _spectraVM = value;
+                RaisePropertyChanged("SpectraVM");
+            }
+        }
+        public MicroVM MicroVM
+        {
+            get { return _microVM; }
+            private set
+            {
+                _microVM = value;
+                RaisePropertyChanged("MicroVM");
             }
         }
 
-        private SpectraVM SpectraVM;
+        #endregion
+        
+        private SpectraVM _spectraVM;
+        private MicroVM _microVM;
 
         OpenFileDialog fileBrowser = new OpenFileDialog
         {
@@ -42,10 +52,8 @@ namespace LogViewer.ViewModels
             LoadDataFileCommand    = new RelayCommand(LoadDataFile);
             LoadUsFileCommand      = new RelayCommand(LoadUsFile);
 
-            //AddChartCommand        = new RelayCommand(AddChart);
-            Content = new ObservableCollection<BaseChartVM>();
             SpectraVM = new SpectraVM();
-            Content.Add(SpectraVM);
+            MicroVM = new MicroVM();
         }
 
 
@@ -62,21 +70,23 @@ namespace LogViewer.ViewModels
 
         private void LoadSpectraFile()
         {
-            //  Change filter options before showing dialog
+            // TODO: make async task, loading bar with amount of files processed out of total?
+
+            // TODO: Change filter options before showing dialog
 
             if (fileBrowser.ShowDialog() == true)
             {
-                Console.WriteLine("\t\tSpectra files selected:");
-                foreach (var name in fileBrowser.FileNames)
-                {
-                    Console.WriteLine(name);
-                }
+                SpectraVM.Spectra.Clear();
+
+                foreach (var file in fileBrowser.FileNames)
+                    SpectraVM.Spectra.Add(new Spectra(file));
             }
 
         }
 
         private void LoadMicroFile()
         {
+
         }
 
         private void LoadDataFile()

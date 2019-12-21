@@ -22,6 +22,8 @@ namespace LogViewer.Models
         {
             FilePath = filePath;
             DataPoints = new PointCollection();
+
+            ParseSpectraFile();
         }
 
         public void ParseSpectraFile()
