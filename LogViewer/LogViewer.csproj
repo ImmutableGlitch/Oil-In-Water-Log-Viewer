@@ -77,10 +77,15 @@
     <Compile Include="Models\MicroLog.cs" />
     <Compile Include="Models\SpectraLog.cs" />
     <Compile Include="ViewModels\BaseChartVM.cs" />
+    <Compile Include="ViewModels\DateModel.cs" />
     <Compile Include="ViewModels\MainWindowVM.cs" />
     <Compile Include="Helper\RelayCommand.cs" />
     <Compile Include="ViewModels\MicroVM.cs" />
     <Compile Include="ViewModels\SpectraVM.cs" />
+    <Compile Include="ViewModels\TimelineVM.cs" />
+    <Compile Include="Views\DateTime.xaml.cs">
+      <DependentUpon>DateTime.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\FileBrowseView.xaml.cs">
       <DependentUpon>FileBrowseView.xaml</DependentUpon>
     </Compile>
@@ -93,6 +98,10 @@
     <Compile Include="Views\TimelineView.xaml.cs">
       <DependentUpon>TimelineView.xaml</DependentUpon>
     </Compile>
+    <Page Include="Views\DateTime.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\FileBrowseView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

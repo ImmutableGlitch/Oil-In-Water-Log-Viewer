@@ -21,7 +21,7 @@ namespace LogViewer.ViewModels
 
         #endregion
 
-        private ObservableCollection<SpectraLog> _spectra;
+        ObservableCollection<SpectraLog> _spectra;
         public ObservableCollection<SpectraLog> Spectra
         {
             get { return _spectra; }
@@ -32,7 +32,7 @@ namespace LogViewer.ViewModels
             }
         }
 
-        private LineSeries DataSeries;
+        LineSeries DataSeries;
         public SeriesCollection SeriesCollection { get; set; }
 
         public SpectraVM()
@@ -49,7 +49,7 @@ namespace LogViewer.ViewModels
             ClearAllDataCommand   = new RelayCommand(ClearAllData);
         }
 
-        private void CreateSeriesData(PointCollection points) => DataSeries = new LineSeries
+        void CreateSeriesData(PointCollection points) => DataSeries = new LineSeries
         {
             Values = points.AsChartValues(),
             StrokeThickness = 1,

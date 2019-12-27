@@ -2,6 +2,7 @@
 using System.IO;
 using System.Windows.Media;
 using System.Windows;
+using System.Globalization;
 
 namespace LogViewer.Models
 {
@@ -21,26 +22,51 @@ namespace LogViewer.Models
         public SpectraLog(string filePath)
         {
             FilePath = filePath;
+            DateTimeCreated = new DateTime();
+            Reading = 0;
+            ReadingUnits = "ppm";
             DataPoints = new PointCollection();
 
             ParseSpectraFile();
         }
 
+        /// <summary>
+        /// Try to parse the spectra file
+        /// </summary>
         public void ParseSpectraFile()
         {
-
-            // This will read all lines ignoring the last empty line
-            var rawDataLines = File.ReadAllLines(FilePath);
-            var SecondLine = rawDataLines[1].Split(',');
-
-            //_DateTimeCreated = DateTime.Parse();
-            Reading = double.Parse(SecondLine[4].Substring(8));
-            ReadingUnits = SecondLine[5].Substring(6);
-
-            // Extract wavelength and reading which is line 6 onwards
-            for (int i = 5; i < rawDataLines.Length; i++)
+            // Open and read file. Parse date/time, reading, dataPoints
+            try
             {
-                DataPoints.Add(Point.Parse(rawDataLines[i]));
+                var rawDataLines = File.ReadAllLines(FilePath); // read all lines ignoring the last empty line
+                var SecondLine = rawDataLines[1].Split(',');
+
+                try
+                {
+                    string parsedDatetime = SecondLine[2].Substring(5) + " " + SecondLine[3].Substring(5);
+                    DateTimeCreated = DateTime.ParseExact(parsedDatetime, "dd MMM yy HH':'mm':'ss", CultureInfo.InvariantCulture);
+
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("Invalid Date/Time for file: {0}", FilePath);
+                }
+                finally
+                {
+                    Reading = double.Parse(SecondLine[4].Substring(8)); // Use 5th item, ignore 8 chars
+                    ReadingUnits = SecondLine[5].Substring(6); // Use 6th item, ignore 6 chars
+
+                    // Extract wavelength and reading which is line 6 onwards
+                    for (int i = 5; i < rawDataLines.Length; i+=30)
+                    {
+                        DataPoints.Add(Point.Parse(rawDataLines[i]));
+                    }
+                }
+
+            }
+            catch (IOException)
+            {
+                Console.WriteLine("Unable to parse open file: {0}", FilePath);
             }
 
         }

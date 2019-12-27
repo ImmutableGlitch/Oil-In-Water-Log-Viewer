@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using System;
+using System.ComponentModel;
 
 namespace LogViewer.Helper
 {
@@ -8,6 +9,7 @@ namespace LogViewer.Helper
 
         public void RaisePropertyChanged(string propertyName)
         {
+            Console.WriteLine("Property changed: {0}", propertyName);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }

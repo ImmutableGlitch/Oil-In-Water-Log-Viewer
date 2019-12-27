@@ -1,20 +1,64 @@
-﻿<UserControl x:Class="LogViewer.Views.TimelineView"
+﻿<UserControl
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
              xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
-             xmlns:local="clr-namespace:LogViewer.Views"
+             x:Class="LogViewer.Views.TimelineView"
              mc:Ignorable="d" 
-             d:DesignHeight="50" d:DesignWidth="800"
-             Background="#FF444444">
+             d:DesignHeight="450" d:DesignWidth="800">
+
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
         
-        <!--The timeline lower and upper will be the oldest and newest 
-        parsed file of any type.
-        -->
+        <lvc:CartesianChart x:Name="Chart" Grid.Row="0" 
+                            DisableAnimations="True" 
+                            Zoom="X" Pan="X">
+
+            <lvc:CartesianChart.Series>
+                <lvc:LineSeries x:Name="SpectraSeries" Values="{Binding SpectraTimes}" Fill="Transparent" LineSmoothness="0"
+                                StrokeThickness="0" StrokeDashArray="2" Stroke="#FFE61E1E"
+                                PointGeometrySize="5" PointForeground="#FFE61E1E"/>
+                <lvc:LineSeries Values="{Binding MicroTimes}" Fill="Transparent" LineSmoothness="0"
+                                StrokeThickness="0" StrokeDashArray="2" Stroke="#FFE61E1E"
+                                PointGeometrySize="5" PointForeground="#FFE6EE1E"/>
+            </lvc:CartesianChart.Series>
+
+            <lvc:CartesianChart.AxisX>
+                <lvc:Axis LabelFormatter="{Binding Formatter}">
+                    <lvc:Axis.Separator>
+                        <lvc:Separator StrokeThickness="1" StrokeDashArray="2">
+                            <lvc:Separator.Stroke>
+                                <SolidColorBrush Color="#FFE6C11E" />
+                            </lvc:Separator.Stroke>
+                        </lvc:Separator>
+                    </lvc:Axis.Separator>
+                </lvc:Axis>
+            </lvc:CartesianChart.AxisX>
+
+            <lvc:CartesianChart.AxisY>
+                <lvc:Axis Name="Y" Title=""
+                          Labels=" ,Ultrasonic,Data,Micro,Spectra" MinValue="0" MaxValue="4">
+                    <lvc:Axis.Separator>
+                        <lvc:Separator Step="1" IsEnabled="False"/>
+                    </lvc:Axis.Separator>
+                </lvc:Axis>
+            </lvc:CartesianChart.AxisY>
+
+        </lvc:CartesianChart>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Command ="{Binding PlotSampleDataCommand}"  Content="Plot Sample Data"   Margin="0 5 0 0"/>
+            <Button Command ="{Binding ClearAllDataCommand}"    Content="Clear All"          Margin="30 5 0 0"/>
+            <Button Click   ="ResetZoom"                        Content="Reset Zoom"         Margin="30 5 0 0"/>
+            <Button Click   ="UpdateAll"                        Content="Update All"         Margin="30 5 0 0"/>
+            <Button Click   ="UpdateChild"                      Content="Update Data"        Margin="30 5 0 0"/>
+        </StackPanel>
         
-        <TextBlock Text="Timeline" Foreground="AntiqueWhite"/>
-        <metro:RangeSlider LowerValue="{Binding timelineLower}"/>
     </Grid>
+
 </UserControl>

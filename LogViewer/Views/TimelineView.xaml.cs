@@ -1,17 +1,12 @@
-﻿using System;
+﻿using LiveCharts.Configurations;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using LogViewer.ViewModels;
 
 namespace LogViewer.Views
 {
@@ -23,6 +18,33 @@ namespace LogViewer.Views
         public TimelineView()
         {
             InitializeComponent();
+
+            var mapperConfig = Mappers.Xy<DateModel>()
+                .X(model => (double)model.DateTime.Ticks / TimeSpan.FromMinutes(15).Ticks)
+                .Y(model => model.Value);
+
+            SpectraSeries.Configuration = mapperConfig;
         }
+
+        private void ResetZoom(object sender, RoutedEventArgs e)
+        {
+            //X.MinValue = double.NaN;
+            //X.MaxValue = double.NaN;
+            //Y.MinValue = double.NaN;
+            //Y.MaxValue = double.NaN;
+        }
+
+        private void UpdateAll(object sender, RoutedEventArgs e)
+        {
+            //Chart.Update();
+        }
+
+        private void UpdateChild(object sender, RoutedEventArgs e)
+        {
+            //Chart.UpdateLayout();
+        }
+
+        
+        
     }
 }

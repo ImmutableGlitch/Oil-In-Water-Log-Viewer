@@ -1,6 +1,12 @@
 ﻿using LogViewer.Helper;
 using Microsoft.Win32;
 using LogViewer.Models;
+using System;
+using LiveCharts;
+using LiveCharts.Wpf;
+using System.Windows.Media;
+using System.Windows;
+using LiveCharts.Defaults;
 
 namespace LogViewer.ViewModels
 {
@@ -10,6 +16,10 @@ namespace LogViewer.ViewModels
          * 
          * Full Parse and validation of each Log type
          * 
+         * Adjustable resolution of data series, plot every 10 points?
+         * 
+         * Disable mouse input on charts to increase performance?
+         * 
          * Change filter options before showing fileBrowser dialog
          * 
          * Validate selected files for correct type
@@ -17,13 +27,14 @@ namespace LogViewer.ViewModels
          * Make use of async tasks, loading bar with amount of files
          * processed out of total?
          * 
+         * Make use of slide in metro panels
          * 
          * Toggle command availability during tasks
          * 
          * Create a view on top of MainWindow with scrollbars to
          * adjust zoom, scale and pan of selected chart
          * 
-         * 
+         * Console list box Window
          */
 
         #region Commands
@@ -33,7 +44,7 @@ namespace LogViewer.ViewModels
         public RelayCommand LoadUsFileCommand { get; private set; }
         #endregion
 
-        #region Properties
+        #region Public Properties
         public SpectraVM SpectraVM
         {
             get { return _spectraVM; }
@@ -53,10 +64,21 @@ namespace LogViewer.ViewModels
             }
         }
 
+        public TimelineVM TimelineVM
+        {
+            get { return _timelineVM; }
+            private set
+            {
+                _timelineVM = value;
+                RaisePropertyChanged("TimelineVM");
+            }
+        }
+
         #endregion
-        
-        private SpectraVM _spectraVM;
-        private MicroVM _microVM;
+
+        private SpectraVM  _spectraVM;
+        private MicroVM    _microVM;
+        private TimelineVM _timelineVM;
 
         OpenFileDialog fileBrowser = new OpenFileDialog
         {
@@ -70,8 +92,9 @@ namespace LogViewer.ViewModels
             LoadDataFileCommand    = new RelayCommand(LoadDataFile);
             LoadUsFileCommand      = new RelayCommand(LoadUsFile);
 
-            SpectraVM = new SpectraVM();
-            MicroVM   = new MicroVM();
+            SpectraVM  = new SpectraVM();
+            MicroVM    = new MicroVM();
+            TimelineVM = new TimelineVM();
         }
 
         private void LoadSpectraFile()
@@ -79,9 +102,20 @@ namespace LogViewer.ViewModels
             if (fileBrowser.ShowDialog() == true)
             {
                 SpectraVM.Spectra.Clear();
+                TimelineVM.SpectraTimes.Clear();
+                Console.WriteLine("Starting to parse {0} files...",fileBrowser.FileNames.Length);
 
                 foreach (var file in fileBrowser.FileNames)
-                    SpectraVM.Spectra.Add(new SpectraLog(file));
+                {
+                    var temp = new SpectraLog(file);
+
+                    TimelineVM.SpectraTimes.Add(new DateModel(temp.DateTimeCreated, 4));
+                    SpectraVM.Spectra.Add(temp);
+
+                    Console.WriteLine(temp.DateTimeCreated);
+                }
+
+                Console.WriteLine("Parsing complete.", fileBrowser.FileNames.Length);
             }
         }
 
