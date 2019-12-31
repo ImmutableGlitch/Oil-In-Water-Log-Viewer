@@ -2,11 +2,8 @@
 using Microsoft.Win32;
 using LogViewer.Models;
 using System;
-using LiveCharts;
-using LiveCharts.Wpf;
-using System.Windows.Media;
-using System.Windows;
 using LiveCharts.Defaults;
+using System.Collections.Generic;
 
 namespace LogViewer.ViewModels
 {
@@ -103,19 +100,21 @@ namespace LogViewer.ViewModels
             {
                 SpectraVM.Spectra.Clear();
                 TimelineVM.SpectraTimes.Clear();
+                var tempArray = new List<DateTimePoint>();
                 Console.WriteLine("Starting to parse {0} files...",fileBrowser.FileNames.Length);
 
                 foreach (var file in fileBrowser.FileNames)
                 {
                     var temp = new SpectraLog(file);
 
-                    TimelineVM.SpectraTimes.Add(new DateModel(temp.DateTimeCreated, 4));
+                    tempArray.Add(new DateTimePoint(temp.DateTimeCreated, 4));
                     SpectraVM.Spectra.Add(temp);
-
-                    Console.WriteLine(temp.DateTimeCreated);
                 }
 
-                Console.WriteLine("Parsing complete.", fileBrowser.FileNames.Length);
+                // Performance improvement based on https://lvcharts.net/App/examples/v1/wpf/Performance%20Tips
+                TimelineVM.SpectraTimes.AddRange(tempArray);
+
+                Console.WriteLine("Parsing complete.");
             }
         }
 

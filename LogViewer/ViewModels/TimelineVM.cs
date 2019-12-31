@@ -1,9 +1,8 @@
 ﻿using LiveCharts;
+using LiveCharts.Configurations;
 using LiveCharts.Defaults;
-using LiveCharts.Helpers;
 using LiveCharts.Wpf;
 using System;
-using System.Collections.Generic;
 using System.Windows.Media;
 
 namespace LogViewer.ViewModels
@@ -13,33 +12,80 @@ namespace LogViewer.ViewModels
 
         public RelayCommand ClearAllDataCommand { get; private set; }
         public RelayCommand PlotSampleDataCommand { get; private set; }
+        public RelayCommand ZoomInCommand { get; private set; }
+        public RelayCommand ZoomOutCommand { get; private set; }
 
 
-        ChartValues<DateModel> _spectraTimes;
+
+        ChartValues<DateTimePoint> _spectraTimes;
         ChartValues<DateTimePoint> _microTimes;
         ChartValues<DateTimePoint> _dataTimes;
         ChartValues<DateTimePoint> _ultrasonicTimes;
 
-        private DateTime _initialDateTime;
-        private IAxisWindow _selectedWindow;
+        LineSeries DataSeries;
+        public SeriesCollection SeriesCollection { get; set; }
         public Func<double, string> Formatter { get; set; }
+
+        private double _minX;
+        private double _maxX;
+        public double MinX
+        {
+            get { return _minX; }
+            set
+            {
+                _minX = value;
+                RaisePropertyChanged("MinX");
+            }
+        }
+        public double MaxX
+        {
+            get { return _maxX; }
+            set
+            {
+                _maxX = value;
+                RaisePropertyChanged("MaxX");
+            }
+        }
 
         public TimelineVM()
         {
-            InitialDateTime = new DateTime(2019, 7, 1);
+            MinX = double.NaN;
+            MaxX = double.NaN;
+
+            SpectraTimes = new ChartValues<DateTimePoint>
+            {
+                new DateTimePoint(DateTime.Parse("01/07/2019 00:08:39"), 4),
+                new DateTimePoint(DateTime.Parse("01/07/2019 01:17:08"), 4),
+                new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 4)
+            };
+
+            DataSeries = new LineSeries
+            {
+                Title = "Spectra",
+                Values = SpectraTimes,
+                StrokeThickness = 0,
+                Stroke = Brushes.Transparent,
+                Fill = Brushes.Transparent,
+                PointGeometrySize = 5,
+                PointForeground = Brushes.CornflowerBlue,
+                PointGeometry = DefaultGeometries.Diamond
+            };
+
+            var mapperConfig = Mappers.Xy<DateTimePoint>()
+                .X(val => (double)val.DateTime.Ticks)
+                .Y(val => val.Value);
+
+            SeriesCollection = new SeriesCollection(mapperConfig)
+            {
+                DataSeries
+            };
+
+            Formatter = val => new DateTime((long)val).ToString("dd MMM HH':'mm");
 
             PlotSampleDataCommand = new RelayCommand(PlotSampleData);
-            ClearAllDataCommand = new RelayCommand(ClearAllData);
-
-
-            Formatter = value => new System.DateTime((long)(value * TimeSpan.FromMinutes(15).Ticks)).ToString("t");
-
-            SpectraTimes = new ChartValues<DateModel>
-            {
-                new DateModel(DateTime.Parse("01/07/2019 00:08:39"), 4),
-                new DateModel(DateTime.Parse("01/07/2019 00:17:08"), 4),
-                new DateModel(DateTime.Parse("01/07/2019 00:25:37"), 4)
-            };
+            ClearAllDataCommand   = new RelayCommand(ClearAllData);
+            ZoomInCommand         = new RelayCommand(ZoomIn);
+            ZoomOutCommand        = new RelayCommand(ZoomOut);
         }
 
         void PlotSampleData()
@@ -49,9 +95,21 @@ namespace LogViewer.ViewModels
 
         void ClearAllData()
         {
+
         }
 
-        public ChartValues<DateModel> SpectraTimes
+        void ZoomIn()
+        {
+            MinX *= 1.00 + 0.00000008552;
+            MaxX *= 1.00 - 0.00000008552;
+        }
+        void ZoomOut()
+        {
+            MinX *= 1.00 - 0.00000008552;
+            MaxX *= 1.00 + 0.00000008552;
+        }
+
+        public ChartValues<DateTimePoint> SpectraTimes
         {
             get { return _spectraTimes; }
             private set
@@ -68,26 +126,6 @@ namespace LogViewer.ViewModels
             {
                 _microTimes = value;
                 RaisePropertyChanged("MicroTimes");
-            }
-        }
-
-        public IAxisWindow SelectedWindow
-        {
-            get { return _selectedWindow; }
-            set
-            {
-                _selectedWindow = value;
-                RaisePropertyChanged("SelectedWindow");
-            }
-        }
-
-        public DateTime InitialDateTime
-        {
-            get { return _initialDateTime; }
-            set
-            {
-                _initialDateTime = value;
-                RaisePropertyChanged("InitialDateTime");
             }
         }
 

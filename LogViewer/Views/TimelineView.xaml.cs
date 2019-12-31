@@ -1,12 +1,6 @@
-﻿using LiveCharts.Configurations;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
 using System.Windows;
 using System.Windows.Controls;
-using LogViewer.ViewModels;
 
 namespace LogViewer.Views
 {
@@ -19,32 +13,21 @@ namespace LogViewer.Views
         {
             InitializeComponent();
 
-            var mapperConfig = Mappers.Xy<DateModel>()
-                .X(model => (double)model.DateTime.Ticks / TimeSpan.FromMinutes(15).Ticks)
-                .Y(model => model.Value);
-
-            SpectraSeries.Configuration = mapperConfig;
+            //Chart.MouseLeftButtonUp += Chart_MouseLeftButtonUp;
         }
+
+        //private void Chart_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        //{
+        //    Console.WriteLine("\nX min:   {0}, actual: {1}", X.MinValue, X.ActualMinValue);
+        //    Console.WriteLine("X max:   {0}, actual: {1}", X.MaxValue, X.ActualMaxValue);
+        //    Console.WriteLine("X step:  {0}, actual: {1}", X.Separator.Step, X.Separator.ActualStep);
+        //    Console.WriteLine("Max-Min: {0}, actual: {1}", X.MaxValue - X.MinValue, X.ActualMaxValue - X.ActualMinValue);
+        //}
 
         private void ResetZoom(object sender, RoutedEventArgs e)
         {
-            //X.MinValue = double.NaN;
-            //X.MaxValue = double.NaN;
-            //Y.MinValue = double.NaN;
-            //Y.MaxValue = double.NaN;
+            X.MinValue = double.NaN;
+            X.MaxValue = double.NaN;
         }
-
-        private void UpdateAll(object sender, RoutedEventArgs e)
-        {
-            //Chart.Update();
-        }
-
-        private void UpdateChild(object sender, RoutedEventArgs e)
-        {
-            //Chart.UpdateLayout();
-        }
-
-        
-        
     }
 }
