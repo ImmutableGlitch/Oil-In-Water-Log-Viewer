@@ -15,14 +15,6 @@
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/Blue.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/BaseDark.xaml" />
             </ResourceDictionary.MergedDictionaries>
-
-            <!--<DataTemplate DataType="{x:Type vm:SpectraVM}">
-                <v:SpectraView />
-            </DataTemplate>
-
-            <DataTemplate DataType="{x:Type vm:MicroVM}">
-                <v:MicroView />
-            </DataTemplate>-->
         </ResourceDictionary>
         
     </Application.Resources>

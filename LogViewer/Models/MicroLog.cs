@@ -9,6 +9,8 @@ namespace LogViewer.Models
         public string FilePath            { get; private set; }
         public DateTime DateTimeCreated   { get; private set; }
         public PointCollection DataPoints { get; private set; }
+
+        // is distribution or trending?
         #endregion
 
         public MicroLog(string filePath)

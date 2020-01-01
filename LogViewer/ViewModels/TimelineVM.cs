@@ -68,11 +68,11 @@ namespace LogViewer.ViewModels
                 Fill = Brushes.Transparent,
                 PointGeometrySize = 5,
                 PointForeground = Brushes.CornflowerBlue,
-                PointGeometry = DefaultGeometries.Diamond
+                PointGeometry = DefaultGeometries.Square
             };
 
             var mapperConfig = Mappers.Xy<DateTimePoint>()
-                .X(val => (double)val.DateTime.Ticks)
+                .X(val => val.DateTime.Ticks)
                 .Y(val => val.Value);
 
             SeriesCollection = new SeriesCollection(mapperConfig)

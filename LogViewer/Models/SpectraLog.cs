@@ -57,7 +57,7 @@ namespace LogViewer.Models
                     ReadingUnits = SecondLine[5].Substring(6); // Use 6th item, ignore 6 chars
 
                     // Extract wavelength and reading which is line 6 onwards
-                    for (int i = 5; i < rawDataLines.Length; i+=30)
+                    for (int i = 5; i < rawDataLines.Length; i += 30)
                     {
                         DataPoints.Add(Point.Parse(rawDataLines[i]));
                     }

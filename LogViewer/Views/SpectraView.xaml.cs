@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Controls;
 using LogViewer.ViewModels;
 
@@ -12,14 +13,12 @@ namespace LogViewer.Views
         public SpectraView()
         {
             InitializeComponent();
+            Chart.MouseLeftButtonUp += Chart_MouseLeftButtonUp;
         }
 
-        private void ResetZoom(object sender, RoutedEventArgs e)
+        private void Chart_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            X.MinValue = double.NaN;
-            X.MaxValue = double.NaN;
-            Y.MinValue = double.NaN;
-            Y.MaxValue = double.NaN;
+            Console.WriteLine("Actual Step is {0}", Sep.ActualStep);
         }
     }
 }
