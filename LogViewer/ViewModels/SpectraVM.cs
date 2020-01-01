@@ -8,6 +8,7 @@ using LogViewer.Models;
 using System.Collections.ObjectModel;
 using System;
 using LiveCharts.Defaults;
+using System.Windows.Controls;
 
 namespace LogViewer.ViewModels
 {
@@ -52,6 +53,7 @@ namespace LogViewer.ViewModels
         ColumnSeries _columnSeries;
         SeriesCollection _seriesCollection;
         Func<double, string> _formatter;
+        UserControl _tooltip;
 
         #endregion
 
@@ -168,6 +170,8 @@ namespace LogViewer.ViewModels
 
         public Func<double, string> Formatter { get { return _formatter; } set { _formatter = value; RaisePropertyChanged("Formatter"); } }
 
+        public UserControl Tooltip { get { return _tooltip; } set { _tooltip = value; RaisePropertyChanged("Tooltip"); } }
+
         #endregion
 
         public SpectraVM()
@@ -199,6 +203,8 @@ namespace LogViewer.ViewModels
                     TitleX    = "Wavelength";
                     TitleY    = "Intensity";
 
+                    Tooltip = null;
+
                     ZoomType  = ZoomingOptions.Xy;
                     PanType   = PanningOptions.Xy;
 
@@ -217,7 +223,9 @@ namespace LogViewer.ViewModels
                     TitleX    = "Time";
                     TitleY    = "Concentration";
 
-                    ZoomType  = ZoomingOptions.None;
+                    Tooltip = new DefaultTooltip();
+
+                    ZoomType  = ZoomingOptions.X;
                     PanType   = PanningOptions.X;
 
                     SetHourView();
@@ -243,12 +251,20 @@ namespace LogViewer.ViewModels
             DataLabels        = false
         };
 
-        void CreateSeriesData(ChartValues<DateTimePoint> data) => _columnSeries = new ColumnSeries
+        //void CreateSeriesData(ChartValues<DateTimePoint> data) => _columnSeries = new ColumnSeries
+        //{
+        //    Values          = data.AsChartValues(),
+        //    StrokeThickness = 1,
+        //    Foreground      = Brushes.White,
+        //    DataLabels      = true
+        //};
+
+        void CreateSeriesData(ChartValues<DateTimePoint> data) => _lineSeries = new LineSeries
         {
-            Values          = data.AsChartValues(),
+            Values = data.AsChartValues(),
             StrokeThickness = 1,
-            Foreground      = Brushes.White,
-            DataLabels      = true
+            Foreground = Brushes.White,
+            DataLabels = false
         };
 
         void PlotSampleData()
@@ -271,7 +287,7 @@ namespace LogViewer.ViewModels
                             points.Add(new DateTimePoint(item.DateTimeCreated, item.Reading));
                         }
                         CreateSeriesData(points);
-                        SeriesCollection.Add(_columnSeries);
+                        SeriesCollection.Add(_lineSeries);
                         break;
                     default:
                         break;
@@ -332,7 +348,7 @@ namespace LogViewer.ViewModels
 
         private void SetHourView()
         {
-            Formatter = val => new DateTime((long)val).ToString("hh:mm");
+            Formatter = val => new DateTime((long)val).ToString("HH:mm");
             StepX     = TimeSpan.FromHours(1).Ticks;
             UnitsX    = TimeSpan.TicksPerHour;
         }
@@ -340,9 +356,13 @@ namespace LogViewer.ViewModels
         private void SetDayView()
         {
             Formatter = val => new DateTime((long)val).ToString("dd MMM");
+            StepX = TimeSpan.FromDays(1).Ticks;
             UnitsX    = TimeSpan.TicksPerDay;
-            MinX       = (DateTime.Today - TimeSpan.FromDays(5)).Ticks;
-            MaxX       = DateTime.Today.Ticks; // Could take latest spectra assuming list was sorted
+
+
+            // Could take earliest and latest spectra assuming list was sorted
+            //MinX       = (DateTime.Today - TimeSpan.FromDays(5)).Ticks;
+            //MaxX       = DateTime.Today.Ticks;
         }
 
     }

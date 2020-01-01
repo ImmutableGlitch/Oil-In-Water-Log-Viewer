@@ -18,7 +18,7 @@
 
         <lvc:CartesianChart x:Name="Chart" Grid.Row="0" Series="{Binding SeriesCollection}"
                             LegendLocation="None" Foreground="#FF007EB9"
-                            DisableAnimations="True" DataTooltip="{x:Null}"
+                            DisableAnimations="True" DataTooltip="{Binding Tooltip}"
                             Hoverable="False"
                             Zoom="{Binding ZoomType}"
                             Pan="{Binding PanType}">
