@@ -14,8 +14,7 @@ namespace LogViewer.ViewModels
         public RelayCommand PlotSampleDataCommand { get; private set; }
         public RelayCommand ZoomInCommand { get; private set; }
         public RelayCommand ZoomOutCommand { get; private set; }
-
-
+        public RelayCommand ResetZoomCommand { get; private set; }
 
         ChartValues<DateTimePoint> _spectraTimes;
         ChartValues<DateTimePoint> _microTimes;
@@ -80,12 +79,14 @@ namespace LogViewer.ViewModels
                 DataSeries
             };
 
-            Formatter = val => new DateTime((long)val).ToString("dd MMM HH':'mm");
+            //Formatter = val => new DateTime((long)val).ToString("dd MMM HH':'mm");
+            Formatter = val => new DateTime((long)val).ToString("HH:mm");
 
             PlotSampleDataCommand = new RelayCommand(PlotSampleData);
             ClearAllDataCommand   = new RelayCommand(ClearAllData);
             ZoomInCommand         = new RelayCommand(ZoomIn);
             ZoomOutCommand        = new RelayCommand(ZoomOut);
+            ResetZoomCommand      = new RelayCommand(ResetZoom);
         }
 
         void PlotSampleData()
@@ -96,6 +97,14 @@ namespace LogViewer.ViewModels
         void ClearAllData()
         {
 
+        }
+
+        void ResetZoom()
+        {
+            //earliestTime should be a datapoint.DateTime.Ticks
+
+            //MinX = earliestTime;
+            //MaxX = latestTime;
         }
 
         void ZoomIn()

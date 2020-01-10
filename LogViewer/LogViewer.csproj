@@ -74,6 +74,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Helper\Bindable.cs" />
+    <Compile Include="Helper\TicksConverter.cs" />
     <Compile Include="Models\MicroLog.cs" />
     <Compile Include="Models\SpectraLog.cs" />
     <Compile Include="ViewModels\BaseChartVM.cs" />

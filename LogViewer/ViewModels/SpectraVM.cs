@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Linq;
+using System.Windows;
 using System.Windows.Media;
 using LiveCharts;
 using LiveCharts.Configurations;
@@ -282,6 +283,7 @@ namespace LogViewer.ViewModels
                         break;
                     case "Concentration":
                         var points = new ChartValues<DateTimePoint>();
+                        double minimum = 0;
                         foreach (var item in Spectra)
                         {
                             points.Add(new DateTimePoint(item.DateTimeCreated, item.Reading));
@@ -303,9 +305,9 @@ namespace LogViewer.ViewModels
 
         void ZoomIn()
         {
-            
+            //_lineSeries.Values _lineSeries.ActualValues _lineSeries.ChartPoints
         }
-        
+
         void ZoomOut()
         {
             
