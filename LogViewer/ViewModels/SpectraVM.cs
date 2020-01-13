@@ -19,7 +19,7 @@ namespace LogViewer.ViewModels
 
         public RelayCommand ClearAllDataCommand { get; private set; }
 
-        public RelayCommand PlotSampleDataCommand { get; private set; }
+        public RelayCommand PlotDataCommand { get; private set; }
 
         public RelayCommand ResetZoomCommand { get; private set; }
 
@@ -183,7 +183,7 @@ namespace LogViewer.ViewModels
             DisplayModes = new string[] { "Wavelength", "Concentration" };
             SelectedDisplayMode = DisplayModes[0];
 
-            PlotSampleDataCommand = new RelayCommand(PlotSampleData);
+            PlotDataCommand = new RelayCommand(PlotData);
             ClearAllDataCommand   = new RelayCommand(ClearAllData);
             ResetZoomCommand      = new RelayCommand(ResetZoom);
             ZoomInCommand         = new RelayCommand(ZoomIn);
@@ -217,7 +217,7 @@ namespace LogViewer.ViewModels
                         .X(value => value.X)
                         .Y(value => value.Y);
 
-                    PlotSampleData();
+                    PlotData();
                     break;
 
                 case "Concentration":
@@ -235,7 +235,7 @@ namespace LogViewer.ViewModels
                         .X(val => (double)val.DateTime.Ticks)
                         .Y(val => val.Value);
 
-                    PlotSampleData();
+                    PlotData();
                     break;
 
                 default:
@@ -268,7 +268,7 @@ namespace LogViewer.ViewModels
             DataLabels = false
         };
 
-        void PlotSampleData()
+        void PlotData()
         {
             if (SpectraLogs.Count > 0)
             {

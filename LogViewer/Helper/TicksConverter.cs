@@ -8,12 +8,20 @@ namespace LogViewer.Helper
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (!double.IsNaN((double)value))
+            try
             {
-                long ticks = System.Convert.ToInt64(value);
-                var date = new DateTime(ticks);
-                //string dateString = ticksAsDate.ToString("dd MMM HH':'mm");
-                return date.ToString();
+                if (!double.IsNaN((double)value))
+                {
+                    long ticks = System.Convert.ToInt64(value);
+                    var date = new DateTime(ticks);
+                    //string dateString = ticksAsDate.ToString("dd MMM HH':'mm");
+                    return date.ToString();
+                }
+            }
+            catch (Exception)
+            {
+
+                Console.WriteLine("Tick Converter failure");
             }
 
             return string.Empty;

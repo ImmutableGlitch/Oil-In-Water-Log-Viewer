@@ -15,7 +15,7 @@ namespace LogViewer.ViewModels
 
         public RelayCommand ClearAllDataCommand { get; private set; }
 
-        public RelayCommand PlotSampleDataCommand { get; private set; }
+        public RelayCommand PlotDataCommand { get; private set; }
 
         #endregion
 
@@ -43,7 +43,7 @@ namespace LogViewer.ViewModels
 
             SeriesCollection = new SeriesCollection(mapper);
 
-            PlotSampleDataCommand = new RelayCommand(PlotSampleData);
+            PlotDataCommand = new RelayCommand(PlotData);
             ClearAllDataCommand = new RelayCommand(ClearAllData);
         }
 
@@ -56,7 +56,7 @@ namespace LogViewer.ViewModels
             DataLabels = false
         };
 
-        void PlotSampleData()
+        void PlotData()
         {
             SeriesCollection.Clear();
 

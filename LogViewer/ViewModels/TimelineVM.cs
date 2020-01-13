@@ -13,7 +13,7 @@ namespace LogViewer.ViewModels
         #region Commands
 
         public RelayCommand ClearAllDataCommand { get; private set; }
-        public RelayCommand PlotSampleDataCommand { get; private set; }
+        public RelayCommand PlotDataCommand { get; private set; }
         public RelayCommand ZoomInCommand { get; private set; }
         public RelayCommand ZoomOutCommand { get; private set; }
         public RelayCommand ResetZoomCommand { get; private set; }
@@ -24,6 +24,13 @@ namespace LogViewer.ViewModels
 
         public SeriesCollection SeriesCollection { get; set; }
         public Func<double, string> Formatter { get; set; }
+
+        public CartesianMapper<DateTimePoint> MapperConfig
+        {
+            get { return Mappers.Xy<DateTimePoint>()
+                .X(val => val.DateTime.Ticks)
+                .Y(val => val.Value); }
+        }
 
         public double MinX
         {
@@ -119,8 +126,10 @@ namespace LogViewer.ViewModels
 
         public TimelineVM()
         {
-            MinRange = TimeSpan.FromMinutes(1).Ticks;
+            // Allow view to range from 5 min to 12 hours
+            MinRange = TimeSpan.FromMinutes(5).Ticks;
             MaxRange = TimeSpan.FromDays(0.5).Ticks;
+
             MinX = double.NaN;
             MaxX = double.NaN;
 
@@ -170,43 +179,43 @@ namespace LogViewer.ViewModels
             {
             };
 
-            CreateSeries("Spectra", SpectraTimes, 3);
-            CreateSeries("Microscopy", MicroTimes, 2);
-            CreateSeries("Data", DataTimes, 1);
-            CreateSeries("Ultrasonic", UltraTimes, 0);
+            //CreateSeries("Spectra", SpectraTimes, 3);
+            //CreateSeries("Microscopy", MicroTimes, 2);
+            //CreateSeries("Data", DataTimes, 1);
+            //CreateSeries("Ultrasonic", UltraTimes, 0);
 
-            Formatter = val => new DateTime((long)val).ToString("dd MMM HH:mm:ss");
-            //Formatter = val => new DateTime((long)val).ToString("HH:mm");
+            //Formatter = val => new DateTime((long)val).ToString("dd MMM HH:mm:ss");
+            Formatter = val => new DateTime((long)val).ToString("HH:mm");
 
-            var mapperConfig = Mappers.Xy<DateTimePoint>()
-                .X(val => val.DateTime.Ticks)
-                .Y(val => val.Value);
+            //var mapperConfig = Mappers.Xy<DateTimePoint>()
+            //    .X(val => val.DateTime.Ticks)
+            //    .Y(val => val.Value);
 
-            SeriesCollection = new SeriesCollection(mapperConfig) { lineSeries[0], lineSeries[1], lineSeries[2], lineSeries[3] };
+            //SeriesCollection = new SeriesCollection(mapperConfig) { lineSeries[0], lineSeries[1], lineSeries[2], lineSeries[3] };
             //SeriesCollection = new SeriesCollection(mapperConfig) { lineSeries[3] };
 
-            PlotSampleDataCommand = new RelayCommand(PlotSampleData);
+            PlotDataCommand = new RelayCommand(PlotData);
             ClearAllDataCommand   = new RelayCommand(ClearAllData);
             ZoomInCommand         = new RelayCommand(ZoomIn);
             ZoomOutCommand        = new RelayCommand(ZoomOut);
             ResetZoomCommand      = new RelayCommand(ResetZoom);
         }
 
-        void CreateSeries(string title, ChartValues<DateTimePoint> points, int index)
-        {
-            lineSeries[index] = new LineSeries
-            {
-                Title = title,
-                Values = points,
-                StrokeThickness = 0,
-                Stroke = Brushes.Transparent,
-                Fill = Brushes.Transparent,
-                PointGeometrySize = 5,
-                //PointForeground = Brushes.CornflowerBlue
-            };
-        }
+        //void CreateSeries(string title, ChartValues<DateTimePoint> points, int index)
+        //{
+        //    lineSeries[index] = new LineSeries
+        //    {
+        //        Title = title,
+        //        Values = points,
+        //        StrokeThickness = 0,
+        //        Stroke = Brushes.Transparent,
+        //        Fill = Brushes.Transparent,
+        //        PointGeometrySize = 5,
+        //        //PointForeground = Brushes.CornflowerBlue
+        //    };
+        //}
 
-        void PlotSampleData()
+        void PlotData()
         {
 
         }

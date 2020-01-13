@@ -15,9 +15,70 @@ namespace LogViewer.ViewModels
 
         public RelayCommand ClearAllDataCommand { get; private set; }
 
-        public RelayCommand PlotSampleDataCommand { get; private set; }
+        public RelayCommand PlotDataCommand { get; private set; }
+
+        public RelayCommand ResetZoomCommand { get; private set; }
 
         #endregion
+
+        public double MinX
+        {
+            get { return _minX; }
+            set
+            {
+                _minX = value;
+                RaisePropertyChanged("MinX");
+            }
+        }
+
+        public double MaxX
+        {
+            get { return _maxX; }
+            set
+            {
+                _maxX = value;
+                RaisePropertyChanged("MaxX");
+            }
+        }
+
+        public double MinY
+        {
+            get { return _minY; }
+            set
+            {
+                _minY = value;
+                RaisePropertyChanged("MinY");
+            }
+        }
+
+        public double MaxY
+        {
+            get { return _maxY; }
+            set
+            {
+                _maxY = value;
+                RaisePropertyChanged("MaxY");
+            }
+        }
+
+        public string TitleX
+        {
+            get { return _titleX; }
+            set { _titleX = value; RaisePropertyChanged("TitleX"); }
+        }
+
+        public string TitleY
+        {
+            get { return _titleY; }
+            set { _titleY = value; RaisePropertyChanged("TitleY"); }
+        }
+
+        string _titleX;
+        string _titleY;
+        double _minX;
+        double _maxX;
+        double _minY;
+        double _maxY;
 
         private ObservableCollection<UltraLog> _ultraLogs;
         public ObservableCollection<UltraLog> UltraLogs
@@ -35,6 +96,14 @@ namespace LogViewer.ViewModels
 
         public UltraVM()
         {
+            MinX = 10000;
+            MaxX = double.NaN;
+            TitleX = "Frequency (Hz)";
+
+            MinY = 0;
+            MaxY = double.NaN;
+            TitleY = "Power";
+
             UltraLogs = new ObservableCollection<UltraLog>();
 
             var mapper = Mappers.Xy<Point>()
@@ -43,8 +112,9 @@ namespace LogViewer.ViewModels
 
             SeriesCollection = new SeriesCollection(mapper);
 
-            PlotSampleDataCommand = new RelayCommand(PlotSampleData);
+            PlotDataCommand = new RelayCommand(PlotData);
             ClearAllDataCommand = new RelayCommand(ClearAllData);
+            ResetZoomCommand = new RelayCommand(ResetZoom);
         }
 
         private void CreateSeriesData(PointCollection points) => DataSeries = new LineSeries
@@ -57,7 +127,7 @@ namespace LogViewer.ViewModels
             DataLabels = false
         };
 
-        void PlotSampleData()
+        void PlotData()
         {
             SeriesCollection.Clear();
 
@@ -71,6 +141,15 @@ namespace LogViewer.ViewModels
         void ClearAllData()
         {
             SeriesCollection.Clear();
+        }
+
+        void ResetZoom()
+        {
+            MinX = 11000;
+            MaxX = double.NaN;
+
+            MinY = 0;
+            MaxY = double.NaN;
         }
 
     }

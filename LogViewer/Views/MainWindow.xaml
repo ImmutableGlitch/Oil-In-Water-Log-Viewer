@@ -7,14 +7,14 @@
         xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
         xmlns:v="clr-namespace:LogViewer.Views"
         mc:Ignorable="d"
-        Title="Advanced Sensors Log Viewer" MinHeight="475" MinWidth="800" Height="1000" Width="1000" WindowStartupLocation="CenterScreen"
-                      ResizeMode="CanResizeWithGrip"
-                      Icon="/Images/AS_icon.ico" IconScalingMode="ScaleDownLargerFrame">
+        Title="Advanced Sensors Log Viewer" 
+        MinHeight="475" MinWidth="800" Height="1000" Width="1000" 
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip"
+        Icon="/Images/AS_icon.ico" IconScalingMode="ScaleDownLargerFrame">
 
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
-            <RowDefinition Height="50" />
             <RowDefinition Height="23"/>
         </Grid.RowDefinitions>
 
@@ -28,19 +28,16 @@
 
             <ScrollViewer Grid.Column="1">
                 <StackPanel>
-                    <v:TimelineView DataContext="{Binding TimelineVM}" Width="800" Height="250"/>
-                    
-                    <v:SpectraView DataContext="{Binding SpectraVM}"/>
-                    <v:MicroView   DataContext="{Binding MicroVM}" />
-                    <v:UltraView   DataContext="{Binding UltraVM}" />
+                    <v:SpectraView DataContext="{Binding SpectraVM}" Height="350" />
+                    <!--<v:MicroView   DataContext="{Binding MicroVM}" />-->
+                    <v:UltraView   DataContext="{Binding UltraVM}" Height="350"/>
+                    <v:TimelineView DataContext="{Binding TimelineVM}" Width="800" Height="120"/>
                 </StackPanel>
             </ScrollViewer>
 
         </Grid>
 
-        <!--<v:TimelineView Grid.Row="1" />-->
-
-        <StatusBar Grid.Row="2"/>
+        <StatusBar Grid.Row="1"/>
 
     </Grid>
 </metro:MetroWindow>
