@@ -28,10 +28,11 @@
 
             <ScrollViewer Grid.Column="1">
                 <StackPanel>
-                    <v:SpectraView DataContext="{Binding SpectraVM}"/>
-                    <!--<v:MicroView DataContext="{Binding MicroVM}" />-->
-                    
                     <v:TimelineView DataContext="{Binding TimelineVM}" Width="800" Height="250"/>
+                    
+                    <v:SpectraView DataContext="{Binding SpectraVM}"/>
+                    <v:MicroView   DataContext="{Binding MicroVM}" />
+                    <v:UltraView   DataContext="{Binding UltraVM}" />
                 </StackPanel>
             </ScrollViewer>
 

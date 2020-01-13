@@ -35,7 +35,7 @@
             </StackPanel>
         </Button>
 
-        <Button Grid.Row="3" x:Name="drawUS" Cursor="Hand" Background="#202020" Command="{Binding LoadUsFileCommand}">
+        <Button Grid.Row="3" x:Name="drawUS" Cursor="Hand" Background="#202020" Command="{Binding LoadUltraFileCommand}">
             <StackPanel>
                 <Image Source="/LogViewer;component/Images/US.png" Width="50" Height="50" Stretch="Fill" />
                 <TextBlock Text="Load Ultrasonic Files" Margin="0,5,0,0" HorizontalAlignment="Center" Foreground="White" FontSize="16"/>

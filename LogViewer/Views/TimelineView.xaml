@@ -31,6 +31,8 @@
             <lvc:CartesianChart.AxisX>
                 <lvc:Axis Name="X"
                           Title="Date/Time"
+                          MinRange="{Binding MinRange}"
+                          MaxRange="{Binding MaxRange}"
                           MinValue="{Binding MinX, Mode=TwoWay}"
                           MaxValue="{Binding MaxX, Mode=TwoWay}"
                           LabelFormatter="{Binding Formatter}">
@@ -42,8 +44,8 @@
 
             <lvc:CartesianChart.AxisY>
                 <lvc:Axis Name="Y" Title=""
-                          Labels=" ,Ultrasonic,Data,Micro,Spectra" 
-                          MinValue="0" MaxValue="4">
+                          Labels="Ultrasonic,Data,Micro,Spectra" 
+                          MinValue="0" MaxValue="3">
                     <lvc:Axis.Separator>
                         <lvc:Separator Step="1" IsEnabled="False" />
                     </lvc:Axis.Separator>
@@ -59,17 +61,23 @@
             </Grid.ColumnDefinitions>
             <metro:DateTimePicker Grid.Column="0" FirstDayOfWeek="Monday" 
                                   SelectedDate="{Binding MinX, Mode=TwoWay, Converter={StaticResource ConvertTicks}}"
-                                  Culture="en-GB" Background="#FF4B4B4B"/>
+                                  Culture="en-GB" Background="#FF4B4B4B" SelectedTimeFormat="Short"/>
 
             <metro:DateTimePicker Grid.Column="2" FirstDayOfWeek="Monday" 
                                   SelectedDate="{Binding MaxX, Mode=TwoWay, Converter={StaticResource ConvertTicks}}"
-                                  Culture="en-GB" Background="#FF4B4B4B"/>
+                                  Culture="en-GB" Background="#FF4B4B4B" SelectedTimeFormat="Short"/>
         </Grid>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
-            <Button Content="Zoom In"  Command ="{Binding ZoomInCommand}" />
-            <Button Content="Zoom Out" Command ="{Binding ZoomOutCommand}" />
-        </StackPanel>
+        <!--<StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">-->
+            <!--<Button Content="Zoom In"  Command ="{Binding ZoomInCommand}" />-->
+            <!--<Button Content="Zoom Out" Command ="{Binding ZoomOutCommand}" />-->
+            <!--<metro:ToggleSwitch x:Name="enabledSwitch"
+                                   Margin="{StaticResource ControlMargin}"
+                                   IsChecked="True"
+                                   OffLabel="Disabled"
+                                   OnLabel="Enabled"
+                                   Style="{StaticResource MahApps.Styles.ToggleSwitch.Win10}" />-->
+        <!--</StackPanel>-->
 
             <!--<metro:RangeSlider 
                 LowerValue="{Binding MinX, Mode=TwoWay}" 

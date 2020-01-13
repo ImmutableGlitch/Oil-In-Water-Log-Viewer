@@ -38,7 +38,7 @@ namespace LogViewer.ViewModels
         #region Private Fields
 
         double Auto = double.NaN;
-        ObservableCollection<SpectraLog> _spectra;
+        ObservableCollection<SpectraLog> _spectraLogs;
         string _selectedDisplayMode;
         string _titleX;
         string _titleY;
@@ -51,7 +51,7 @@ namespace LogViewer.ViewModels
         ZoomingOptions _zoomType;
         PanningOptions _panType;
         LineSeries _lineSeries;
-        ColumnSeries _columnSeries;
+        //ColumnSeries _columnSeries;
         SeriesCollection _seriesCollection;
         Func<double, string> _formatter;
         UserControl _tooltip;
@@ -60,13 +60,13 @@ namespace LogViewer.ViewModels
 
         #region Public Properties
 
-        public ObservableCollection<SpectraLog> Spectra
+        public ObservableCollection<SpectraLog> SpectraLogs
         {
-            get { return _spectra; }
+            get { return _spectraLogs; }
             private set
             {
-                _spectra = value;
-                RaisePropertyChanged("Spectra");
+                _spectraLogs = value;
+                RaisePropertyChanged("SpectraLogs");
             }
         }
         public string[] DisplayModes { get; set; }
@@ -177,7 +177,7 @@ namespace LogViewer.ViewModels
 
         public SpectraVM()
         {
-            Spectra          = new ObservableCollection<SpectraLog>();
+            SpectraLogs      = new ObservableCollection<SpectraLog>();
             SeriesCollection = new SeriesCollection();
 
             DisplayModes = new string[] { "Wavelength", "Concentration" };
@@ -270,12 +270,12 @@ namespace LogViewer.ViewModels
 
         void PlotSampleData()
         {
-            if (Spectra.Count > 0)
+            if (SpectraLogs.Count > 0)
             {
                 switch (SelectedDisplayMode)
                 {
                     case "Wavelength":
-                        foreach (var item in Spectra)
+                        foreach (var item in SpectraLogs)
                         {
                             CreateSeriesData(item.DataPoints);
                             SeriesCollection.Add(_lineSeries);
@@ -284,7 +284,7 @@ namespace LogViewer.ViewModels
                     case "Concentration":
                         var points = new ChartValues<DateTimePoint>();
                         double minimum = 0;
-                        foreach (var item in Spectra)
+                        foreach (var item in SpectraLogs)
                         {
                             points.Add(new DateTimePoint(item.DateTimeCreated, item.Reading));
                         }

@@ -17,18 +17,16 @@ namespace LogViewer.ViewModels
 
         public RelayCommand PlotSampleDataCommand { get; private set; }
 
-        public RelayCommand AdjustXScaleCommand { get; private set; }
-
         #endregion
 
-        private ObservableCollection<MicroLog> _micro;
-        public ObservableCollection<MicroLog> Micro
+        private ObservableCollection<MicroLog> _microLogs;
+        public ObservableCollection<MicroLog> MicroLogs
         {
-            get { return _micro; }
+            get { return _microLogs; }
             private set
             {
-                _micro = value;
-                RaisePropertyChanged("Micro");
+                _microLogs = value;
+                RaisePropertyChanged("MicroLogs");
             }
         }
 
@@ -37,7 +35,7 @@ namespace LogViewer.ViewModels
 
         public MicroVM()
         {
-            Micro = new ObservableCollection<MicroLog>();
+            MicroLogs = new ObservableCollection<MicroLog>();
 
             var mapper = Mappers.Xy<Point>()
                         .X(value => value.X)
@@ -62,7 +60,7 @@ namespace LogViewer.ViewModels
         {
             SeriesCollection.Clear();
 
-            foreach (var item in Micro)
+            foreach (var item in MicroLogs)
             {
                 CreateSeriesData(item.DataPoints);
                 SeriesCollection.Add(DataSeries);

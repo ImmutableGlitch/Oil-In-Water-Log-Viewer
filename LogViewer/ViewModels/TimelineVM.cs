@@ -10,23 +10,21 @@ namespace LogViewer.ViewModels
     class TimelineVM : BaseChartVM
     {
 
+        #region Commands
+
         public RelayCommand ClearAllDataCommand { get; private set; }
         public RelayCommand PlotSampleDataCommand { get; private set; }
         public RelayCommand ZoomInCommand { get; private set; }
         public RelayCommand ZoomOutCommand { get; private set; }
         public RelayCommand ResetZoomCommand { get; private set; }
 
-        ChartValues<DateTimePoint> _spectraTimes;
-        ChartValues<DateTimePoint> _microTimes;
-        ChartValues<DateTimePoint> _dataTimes;
-        ChartValues<DateTimePoint> _ultrasonicTimes;
+        #endregion
 
-        LineSeries DataSeries;
+        #region Public Properties
+
         public SeriesCollection SeriesCollection { get; set; }
         public Func<double, string> Formatter { get; set; }
 
-        private double _minX;
-        private double _maxX;
         public double MinX
         {
             get { return _minX; }
@@ -46,76 +44,23 @@ namespace LogViewer.ViewModels
             }
         }
 
-        public TimelineVM()
+        public double MinRange
         {
-            MinX = double.NaN;
-            MaxX = double.NaN;
-
-            SpectraTimes = new ChartValues<DateTimePoint>
+            get { return _minRange; }
+            set
             {
-                new DateTimePoint(DateTime.Parse("01/07/2019 00:08:39"), 4),
-                new DateTimePoint(DateTime.Parse("01/07/2019 01:17:08"), 4),
-                new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 4)
-            };
-
-            DataSeries = new LineSeries
+                _minRange = value;
+                RaisePropertyChanged("MinRange");
+            }
+        }
+        public double MaxRange
+        {
+            get { return _maxRange; }
+            set
             {
-                Title = "Spectra",
-                Values = SpectraTimes,
-                StrokeThickness = 0,
-                Stroke = Brushes.Transparent,
-                Fill = Brushes.Transparent,
-                PointGeometrySize = 5,
-                PointForeground = Brushes.CornflowerBlue,
-                PointGeometry = DefaultGeometries.Square
-            };
-
-            var mapperConfig = Mappers.Xy<DateTimePoint>()
-                .X(val => val.DateTime.Ticks)
-                .Y(val => val.Value);
-
-            SeriesCollection = new SeriesCollection(mapperConfig)
-            {
-                DataSeries
-            };
-
-            //Formatter = val => new DateTime((long)val).ToString("dd MMM HH':'mm");
-            Formatter = val => new DateTime((long)val).ToString("HH:mm");
-
-            PlotSampleDataCommand = new RelayCommand(PlotSampleData);
-            ClearAllDataCommand   = new RelayCommand(ClearAllData);
-            ZoomInCommand         = new RelayCommand(ZoomIn);
-            ZoomOutCommand        = new RelayCommand(ZoomOut);
-            ResetZoomCommand      = new RelayCommand(ResetZoom);
-        }
-
-        void PlotSampleData()
-        {
-
-        }
-
-        void ClearAllData()
-        {
-
-        }
-
-        void ResetZoom()
-        {
-            //earliestTime should be a datapoint.DateTime.Ticks
-
-            //MinX = earliestTime;
-            //MaxX = latestTime;
-        }
-
-        void ZoomIn()
-        {
-            MinX *= 1.00 + 0.00000008552;
-            MaxX *= 1.00 - 0.00000008552;
-        }
-        void ZoomOut()
-        {
-            MinX *= 1.00 - 0.00000008552;
-            MaxX *= 1.00 + 0.00000008552;
+                _maxRange = value;
+                RaisePropertyChanged("MaxRange");
+            }
         }
 
         public ChartValues<DateTimePoint> SpectraTimes
@@ -136,6 +81,156 @@ namespace LogViewer.ViewModels
                 _microTimes = value;
                 RaisePropertyChanged("MicroTimes");
             }
+        }
+
+        public ChartValues<DateTimePoint> DataTimes
+        {
+            get { return _dataTimes; }
+            private set
+            {
+                _dataTimes = value;
+                RaisePropertyChanged("DataTimes");
+            }
+        }
+
+        public ChartValues<DateTimePoint> UltraTimes
+        {
+            get { return _ultraTimes; }
+            private set
+            {
+                _ultraTimes = value;
+                RaisePropertyChanged("UltraTimes");
+            }
+        }
+
+        #endregion
+
+        ChartValues<DateTimePoint> _spectraTimes;
+        ChartValues<DateTimePoint> _microTimes;
+        ChartValues<DateTimePoint> _dataTimes;
+        ChartValues<DateTimePoint> _ultraTimes;
+
+        LineSeries[] lineSeries;
+
+        double _minX;
+        double _maxX;
+        double _maxRange;
+        double _minRange;
+
+        public TimelineVM()
+        {
+            MinRange = TimeSpan.FromMinutes(1).Ticks;
+            MaxRange = TimeSpan.FromDays(0.5).Ticks;
+            MinX = double.NaN;
+            MaxX = double.NaN;
+
+            lineSeries = new LineSeries[4];
+
+            SpectraTimes = new ChartValues<DateTimePoint>
+            {
+                new DateTimePoint(DateTime.Parse("01/07/2019 00:08:39"), 3),
+                new DateTimePoint(DateTime.Parse("01/07/2019 01:17:08"), 3),
+                new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 3)
+            };
+
+            //MicroTimes = new ChartValues<DateTimePoint> 
+            //{
+            //    new DateTimePoint(DateTime.Parse("01/07/2019 00:08:39"), 2),
+            //    new DateTimePoint(DateTime.Parse("01/07/2019 01:17:08"), 2),
+            //    new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 2)
+            //};
+
+            //DataTimes  = new ChartValues<DateTimePoint> 
+            //{
+            //    new DateTimePoint(DateTime.Parse("01/07/2019 00:08:39"), 1),
+            //    new DateTimePoint(DateTime.Parse("01/07/2019 01:17:08"), 1),
+            //    new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 1)
+            //};
+
+            //UltraTimes = new ChartValues<DateTimePoint> 
+            //{
+            //    new DateTimePoint(DateTime.Parse("01/07/2019 00:08:39"), 0),
+            //    new DateTimePoint(DateTime.Parse("01/07/2019 01:17:08"), 0),
+            //    new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 0)
+            //};
+
+            //SpectraTimes = new ChartValues<DateTimePoint>
+            //{
+            //};
+
+            MicroTimes = new ChartValues<DateTimePoint>
+            {
+            };
+
+            DataTimes = new ChartValues<DateTimePoint>
+            {
+            };
+
+            UltraTimes = new ChartValues<DateTimePoint>
+            {
+            };
+
+            CreateSeries("Spectra", SpectraTimes, 3);
+            CreateSeries("Microscopy", MicroTimes, 2);
+            CreateSeries("Data", DataTimes, 1);
+            CreateSeries("Ultrasonic", UltraTimes, 0);
+
+            Formatter = val => new DateTime((long)val).ToString("dd MMM HH:mm:ss");
+            //Formatter = val => new DateTime((long)val).ToString("HH:mm");
+
+            var mapperConfig = Mappers.Xy<DateTimePoint>()
+                .X(val => val.DateTime.Ticks)
+                .Y(val => val.Value);
+
+            SeriesCollection = new SeriesCollection(mapperConfig) { lineSeries[0], lineSeries[1], lineSeries[2], lineSeries[3] };
+            //SeriesCollection = new SeriesCollection(mapperConfig) { lineSeries[3] };
+
+            PlotSampleDataCommand = new RelayCommand(PlotSampleData);
+            ClearAllDataCommand   = new RelayCommand(ClearAllData);
+            ZoomInCommand         = new RelayCommand(ZoomIn);
+            ZoomOutCommand        = new RelayCommand(ZoomOut);
+            ResetZoomCommand      = new RelayCommand(ResetZoom);
+        }
+
+        void CreateSeries(string title, ChartValues<DateTimePoint> points, int index)
+        {
+            lineSeries[index] = new LineSeries
+            {
+                Title = title,
+                Values = points,
+                StrokeThickness = 0,
+                Stroke = Brushes.Transparent,
+                Fill = Brushes.Transparent,
+                PointGeometrySize = 5,
+                //PointForeground = Brushes.CornflowerBlue
+            };
+        }
+
+        void PlotSampleData()
+        {
+
+        }
+
+        void ClearAllData()
+        {
+
+        }
+
+        void ResetZoom()
+        {
+            //earliestTime should be a datapoint.DateTime.Ticks
+
+            //MinX = earliestTime;
+            //MaxX = latestTime;
+            MinX = double.NaN;
+            MaxX = double.NaN;
+        }
+
+        void ZoomIn()
+        {
+        }
+        void ZoomOut()
+        {
         }
 
     }

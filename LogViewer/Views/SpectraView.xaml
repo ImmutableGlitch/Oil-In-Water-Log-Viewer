@@ -7,7 +7,9 @@
              xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
              x:Class="LogViewer.Views.SpectraView"
              mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800" Background="#FF202020" MinWidth="400" MinHeight="250" MaxWidth="1000" Margin="10 10 10 20" Padding="5">
+             d:DesignHeight="450" d:DesignWidth="800" 
+             Background="#FF202020" MinWidth="400" MinHeight="250" MaxWidth="1000"
+             Margin="10 10 10 20" Padding="5">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -25,7 +27,6 @@
 
             <lvc:CartesianChart.AxisX>
                 <lvc:Axis Title="{Binding TitleX}"
-                          DisableAnimations="True"
                           MinValue="{Binding MinX, Mode=TwoWay}"
                           MaxValue="{Binding MaxX, Mode=TwoWay}"
                           Unit="{Binding UnitsX}"
@@ -38,7 +39,6 @@
 
             <lvc:CartesianChart.AxisY>
                 <lvc:Axis Title="{Binding TitleY}"
-                          DisableAnimations="True"
                           MinValue="{Binding MinY, Mode=TwoWay}"
                           MaxValue="{Binding MaxY, Mode=TwoWay}">
                     <lvc:Axis.Separator>

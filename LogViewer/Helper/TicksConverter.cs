@@ -8,7 +8,7 @@ namespace LogViewer.Helper
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (!Double.IsNaN((double)value))
+            if (!double.IsNaN((double)value))
             {
                 long ticks = System.Convert.ToInt64(value);
                 var date = new DateTime(ticks);
