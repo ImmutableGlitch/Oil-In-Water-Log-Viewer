@@ -27,11 +27,11 @@
         <lvc:CartesianChart x:Name="Chart" Grid.Row="0"
                             LegendLocation="None" Foreground="#FF007EB9"
                             Zoom="X" Pan="X" DisableAnimations="True" Hoverable="False"
-                             ZoomingSpeed="0.8" Margin="5">
+                            ZoomingSpeed="0.8" Margin="5">
 
             <lvc:CartesianChart.Series>
                 <lvc:LineSeries Configuration="{Binding MapperConfig}" Values="{Binding SpectraTimes}" StrokeThickness="0"
-                       Stroke="Transparent" Fill="Transparent" LineSmoothness="0" PointGeometrySize="5" />
+                       Stroke="Transparent" Fill="Transparent" LineSmoothness="0" PointGeometrySize="5" PointForeground="LightGreen" />
                 <!--<lvc:LineSeries Configuration="{Binding MapperConfig}" Values="{Binding UltraTimes}" StrokeThickness="0"
                        Stroke="Transparent" Fill="Transparent" LineSmoothness="0" PointGeometrySize="5" />-->
             </lvc:CartesianChart.Series>

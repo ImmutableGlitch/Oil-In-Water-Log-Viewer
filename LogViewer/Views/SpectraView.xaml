@@ -27,6 +27,7 @@
 
             <lvc:CartesianChart.AxisX>
                 <lvc:Axis Title="{Binding TitleX}"
+                          RangeChangedCommand="{Binding RangeChangedCommand}"
                           MinValue="{Binding MinX, Mode=TwoWay}"
                           MaxValue="{Binding MaxX, Mode=TwoWay}"
                           Unit="{Binding UnitsX}"
@@ -56,9 +57,6 @@
                     <Setter Property="Margin" Value="5 2.5" />
                 </Style>
             </StackPanel.Resources>
-            <!--<Button Command        ="{Binding ByMinute}"               Content="Minute"     Foreground="Aqua"/>-->
-            <Button Command        ="{Binding ByHour}"                 Content="Hour"       Foreground="Aqua"/>
-            <Button Command        ="{Binding ByDay}"                  Content="Day"        Foreground="Aqua"/>
             <Button Command        ="{Binding PlotDataCommand}"  Content="Plot Data" />
             <Button Command        ="{Binding ClearAllDataCommand}"    Content="Clear All" />
             <!--<Button Command        ="{Binding ZoomInCommand}"          Content="Zoom In" />-->

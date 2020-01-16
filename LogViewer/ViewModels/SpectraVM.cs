@@ -5,6 +5,7 @@ using LiveCharts;
 using LiveCharts.Configurations;
 using LiveCharts.Helpers;
 using LiveCharts.Wpf;
+using LiveCharts.Events;
 using LogViewer.Models;
 using System.Collections.ObjectModel;
 using System;
@@ -17,27 +18,29 @@ namespace LogViewer.ViewModels
     {
         #region Commands
 
-        public RelayCommand ClearAllDataCommand { get; private set; }
+        public RelayCommand ClearAllDataCommand { get{ return new RelayCommand(ClearAllData); } }
 
-        public RelayCommand PlotDataCommand { get; private set; }
+        public RelayCommand PlotDataCommand { get { return new RelayCommand(PlotData); } }
+        
+        public RelayCommand ResetZoomCommand { get { return new RelayCommand(ResetZoom); } }
 
-        public RelayCommand ResetZoomCommand { get; private set; }
+        public RelayCommand ZoomInCommand { get { return new RelayCommand(ZoomIn); } }
 
-        public RelayCommand ZoomInCommand { get; private set; }
+        public RelayCommand ZoomOutCommand { get { return new RelayCommand(ZoomOut); } }
 
-        public RelayCommand ZoomOutCommand { get; private set; }
+        public RelayCommand RangeChangedCommand { get { return new RelayCommand(AxisRangeChanged); } }
 
-        public RelayCommand ByMinute { get; private set; }
+        public RelayCommand ByMinute { get { return new RelayCommand(SetMinutesView); } }
 
-        public RelayCommand ByHour { get; private set; }
+        public RelayCommand ByHour { get { return new RelayCommand(SetHourView); } }
 
-        public RelayCommand ByDay { get; private set; }
+        public RelayCommand ByDay { get { return new RelayCommand(SetDayView); } }
 
         #endregion
 
         #region Private Fields
 
-        double Auto = double.NaN;
+        readonly double Auto = double.NaN;
         ObservableCollection<SpectraLog> _spectraLogs;
         string _selectedDisplayMode;
         string _titleX;
@@ -76,7 +79,7 @@ namespace LogViewer.ViewModels
             set
             {
                 _selectedDisplayMode = value;
-                RaisePropertyChanged("SelectedDisplayMode");
+                //RaisePropertyChanged("SelectedDisplayMode");
                 DisplayModeChanged(value);
             }
         }
@@ -181,16 +184,7 @@ namespace LogViewer.ViewModels
             SeriesCollection = new SeriesCollection();
 
             DisplayModes = new string[] { "Wavelength", "Concentration" };
-            SelectedDisplayMode = DisplayModes[0];
-
-            PlotDataCommand = new RelayCommand(PlotData);
-            ClearAllDataCommand   = new RelayCommand(ClearAllData);
-            ResetZoomCommand      = new RelayCommand(ResetZoom);
-            ZoomInCommand         = new RelayCommand(ZoomIn);
-            ZoomOutCommand        = new RelayCommand(ZoomOut);
-            ByMinute              = new RelayCommand(SetMinutesView);
-            ByHour                = new RelayCommand(SetHourView);
-            ByDay                 = new RelayCommand(SetDayView);
+            SelectedDisplayMode = DisplayModes[1];
         }
 
         void DisplayModeChanged(string mode)
@@ -229,7 +223,7 @@ namespace LogViewer.ViewModels
                     ZoomType  = ZoomingOptions.X;
                     PanType   = PanningOptions.X;
 
-                    SetHourView();
+                    SetDayView();
 
                     SeriesCollection.Configuration = Mappers.Xy<DateTimePoint>()
                         .X(val => (double)val.DateTime.Ticks)
@@ -283,7 +277,6 @@ namespace LogViewer.ViewModels
                         break;
                     case "Concentration":
                         var points = new ChartValues<DateTimePoint>();
-                        double minimum = 0;
                         foreach (var item in SpectraLogs)
                         {
                             points.Add(new DateTimePoint(item.DateTimeCreated, item.Reading));
@@ -341,30 +334,55 @@ namespace LogViewer.ViewModels
             }
         }
 
+        void AxisRangeChanged()
+        {
+            if(SelectedDisplayMode == DisplayModes[1]) // If in Concentration view
+            {
+                var delta = MaxX - MinX; // determine scale of the view
+
+                if (delta > TimeSpan.FromDays(1).Ticks)
+                {
+                    SetDayView();
+                }
+                else if (delta > TimeSpan.FromHours(1).Ticks)
+                {
+                    SetHourView();
+                }
+                else
+                {
+                    SetMinutesView();
+                }
+            }
+        }
+
         private void SetMinutesView()
         {
-            Formatter = val => new DateTime((long)val).ToString("mm:ss");
-            StepX     = TimeSpan.FromMinutes(1).Ticks;
-            UnitsX    = TimeSpan.TicksPerMinute;
+            Formatter = (val) =>
+                val > 0 ?
+                new DateTime((long)val).ToString("HH:mm:ss") : " ";// Show blank label is auto assigned value is negative
+
+            StepX  = TimeSpan.FromMinutes(5).Ticks;
+            UnitsX = TimeSpan.TicksPerMinute;
         }
 
         private void SetHourView()
         {
-            Formatter = val => new DateTime((long)val).ToString("HH:mm");
-            StepX     = TimeSpan.FromHours(1).Ticks;
-            UnitsX    = TimeSpan.TicksPerHour;
+            Formatter = (val) => 
+                val > 0 ? 
+                new DateTime((long)val).ToString("HH:mm") : " ";
+            
+            StepX  = TimeSpan.FromHours(1).Ticks;
+            UnitsX = TimeSpan.TicksPerHour;
         }
 
         private void SetDayView()
         {
-            Formatter = val => new DateTime((long)val).ToString("dd MMM");
-            StepX = TimeSpan.FromDays(1).Ticks;
-            UnitsX    = TimeSpan.TicksPerDay;
+            Formatter = (val) =>
+                val > 0 ?
+                new DateTime((long)val).ToString("dd MMM") : " ";
 
-
-            // Could take earliest and latest spectra assuming list was sorted
-            //MinX       = (DateTime.Today - TimeSpan.FromDays(5)).Ticks;
-            //MaxX       = DateTime.Today.Ticks;
+            StepX  = TimeSpan.FromDays(1).Ticks;
+            UnitsX = TimeSpan.TicksPerDay;
         }
 
     }

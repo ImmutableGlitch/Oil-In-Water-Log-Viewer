@@ -13,12 +13,6 @@ namespace LogViewer.Views
         public SpectraView()
         {
             InitializeComponent();
-            Chart.MouseLeftButtonUp += Chart_MouseLeftButtonUp;
-        }
-
-        private void Chart_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-            Console.WriteLine("Actual Step is {0}", Sep.ActualStep);
         }
     }
 }

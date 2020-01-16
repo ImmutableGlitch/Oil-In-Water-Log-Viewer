@@ -4,6 +4,7 @@ using LogViewer.Models;
 using System;
 using LiveCharts.Defaults;
 using System.Collections.Generic;
+using System.Windows;
 
 namespace LogViewer.ViewModels
 {
@@ -18,8 +19,6 @@ namespace LogViewer.ViewModels
          * 
          * Adjustable resolution of data series, plot every 10 points?
          * 
-         * Disable mouse input on charts to increase performance?
-         * 
          * Change filter options before showing fileBrowser dialog
          * 
          * Validate selected files for correct type
@@ -31,17 +30,14 @@ namespace LogViewer.ViewModels
          * 
          * Toggle command availability during tasks
          * 
-         * Create a view on top of MainWindow with scrollbars to
-         * adjust zoom, scale and pan of selected chart
-         * 
          * Console list box Window
          */
 
         #region Commands
-        public RelayCommand LoadSpectraFileCommand { get; private set; }
-        public RelayCommand LoadMicroFileCommand { get; private set; }
-        public RelayCommand LoadDataFileCommand { get; private set; }
-        public RelayCommand LoadUltraFileCommand { get; private set; }
+        public RelayCommand LoadSpectraFileCommand { get { return new RelayCommand(LoadSpectraFile); } }
+        public RelayCommand LoadMicroFileCommand { get { return new RelayCommand(LoadMicroFile); } }
+        public RelayCommand LoadDataFileCommand { get { return new RelayCommand(LoadDataFile); } }
+        public RelayCommand LoadUltraFileCommand { get { return new RelayCommand(LoadUltraFile); } }
         #endregion
 
         #region Public Properties
@@ -94,6 +90,56 @@ namespace LogViewer.ViewModels
             }
         }
 
+        public Visibility SpectraVisible
+        {
+            get { return _spectraVisible; }
+            set
+            {
+                _spectraVisible = value;
+                RaisePropertyChanged("SpectraVisible");
+            }
+        }
+
+        public Visibility MicroVisible
+        {
+            get { return _microVisible; }
+            set
+            {
+                _microVisible = value;
+                RaisePropertyChanged("MicroVisible");
+            }
+        }
+
+        public Visibility DataVisible
+        {
+            get { return _dataVisible; }
+            set
+            {
+                _dataVisible = value;
+                RaisePropertyChanged("DataVisible");
+            }
+        }
+
+        public Visibility UltraVisible
+        {
+            get { return _ultraVisible; }
+            set
+            {
+                _ultraVisible = value;
+                RaisePropertyChanged("UltraVisible");
+            }
+        }
+
+        public Visibility TimeVisible
+        {
+            get { return _timeVisible; }
+            set
+            {
+                _timeVisible = value;
+                RaisePropertyChanged("TimeVisible");
+            }
+        }
+
         #endregion
 
         SpectraVM  _spectraVM;
@@ -102,6 +148,12 @@ namespace LogViewer.ViewModels
         UltraVM    _ultraVM;
         TimelineVM _timelineVM;
 
+        Visibility _spectraVisible = Visibility.Collapsed;
+        Visibility _microVisible   = Visibility.Collapsed;
+        Visibility _dataVisible    = Visibility.Collapsed;
+        Visibility _ultraVisible   = Visibility.Collapsed;
+        Visibility _timeVisible    = Visibility.Visible;
+
         OpenFileDialog fileBrowser = new OpenFileDialog
         {
             Multiselect = true
@@ -109,11 +161,6 @@ namespace LogViewer.ViewModels
 
         public MainWindowVM()
         {
-            LoadSpectraFileCommand = new RelayCommand(LoadSpectraFile);
-            LoadMicroFileCommand   = new RelayCommand(LoadMicroFile);
-            LoadDataFileCommand    = new RelayCommand(LoadDataFile);
-            LoadUltraFileCommand   = new RelayCommand(LoadUltraFile);
-
             SpectraVM  = new SpectraVM();
             MicroVM    = new MicroVM();
             DataVM     = new DataVM();
@@ -145,17 +192,61 @@ namespace LogViewer.ViewModels
                 //TimelineVM.ResetZoomCommand.Action.Invoke();
 
                 Console.WriteLine("Parsing complete.");
+
+                SpectraVisible = Visibility.Visible;
             }
         }
 
         private void LoadMicroFile()
         {
+            if (fileBrowser.ShowDialog() == true)
+            {
+                MicroVM.MicroLogs.Clear();
+                TimelineVM.UltraTimes.Clear();
 
+                var timeArray = new List<DateTimePoint>();
+                Console.WriteLine("Starting to parse {0} files...", fileBrowser.FileNames.Length);
+
+                foreach (var file in fileBrowser.FileNames)
+                {
+                    var temp = new MicroLog(file);
+
+                    timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 0));
+                    MicroVM.MicroLogs.Add(temp);
+                }
+
+                TimelineVM.MicroTimes.AddRange(timeArray);
+
+                Console.WriteLine("Parsing complete.");
+
+                MicroVisible = Visibility.Visible;
+            }
         }
 
         private void LoadDataFile()
         {
+            if (fileBrowser.ShowDialog() == true)
+            {
+                DataVM.DataLogs.Clear();
+                TimelineVM.DataTimes.Clear();
 
+                var timeArray = new List<DateTimePoint>();
+                Console.WriteLine("Starting to parse {0} files...", fileBrowser.FileNames.Length);
+
+                foreach (var file in fileBrowser.FileNames)
+                {
+                    var temp = new DataLog(file);
+
+                    timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 0));
+                    DataVM.DataLogs.Add(temp);
+                }
+
+                TimelineVM.DataTimes.AddRange(timeArray);
+
+                Console.WriteLine("Parsing complete.");
+
+                DataVisible = Visibility.Visible;
+            }
         }
 
         private void LoadUltraFile()
@@ -179,6 +270,8 @@ namespace LogViewer.ViewModels
                 TimelineVM.UltraTimes.AddRange(timeArray);
 
                 Console.WriteLine("Parsing complete.");
+
+                UltraVisible = Visibility.Visible;
             }
         }
     }
