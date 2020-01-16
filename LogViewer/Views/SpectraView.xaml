@@ -61,7 +61,7 @@
             <Button Command        ="{Binding ClearAllDataCommand}"    Content="Clear All" />
             <!--<Button Command        ="{Binding ZoomInCommand}"          Content="Zoom In" />-->
             <!--<Button Command        ="{Binding ZoomOutCommand}"         Content="Zoom Out" />-->
-            <Button Command        ="{Binding ResetZoomCommand}"       Content="Reset Zoom" />
+            <Button Command        ="{Binding ZoomResetCommand}"       Content="Reset Zoom" />
             
             <ComboBox SelectedItem ="{Binding SelectedDisplayMode}"    
                       ItemsSource="{Binding DisplayModes}" 

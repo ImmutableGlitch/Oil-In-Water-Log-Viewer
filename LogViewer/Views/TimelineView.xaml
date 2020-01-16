@@ -39,6 +39,7 @@
             <lvc:CartesianChart.AxisX>
                 <lvc:Axis Name="X"
                           Title="Date/Time"
+                          RangeChangedCommand="{Binding RangeChangedCommand}"
                           MinRange="{Binding MinRange}"
                           MaxRange="{Binding MaxRange}"
                           MinValue="{Binding MinX, Mode=TwoWay}"
@@ -73,7 +74,7 @@
                                   SelectedDate="{Binding MinX, Mode=TwoWay, Converter={StaticResource ConvertTicks}}"
                                   Culture="en-GB" Background="#FF4B4B4B" SelectedTimeFormat="Short"/>
 
-            <Button Grid.Column="2" Command ="{Binding ResetZoomCommand}"       Content="Reset Zoom"         Margin="0 0 0 0" />
+            <Button Grid.Column="2" Command ="{Binding ZoomResetCommand}"       Content="Reset Zoom"         Margin="0 0 0 0" />
 
             <metro:DateTimePicker Grid.Column="4" FirstDayOfWeek="Monday" 
                                   SelectedDate="{Binding MaxX, Mode=TwoWay, Converter={StaticResource ConvertTicks}}"
@@ -99,7 +100,7 @@
         <!--<StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Command ="{Binding PlotDataCommand}"  Content="Plot Data"   Margin="0 5 0 0" />
             <Button Command ="{Binding ClearAllDataCommand}"    Content="Clear All"          Margin="30 5 0 0" />
-            <Button Command ="{Binding ResetZoomCommand}"       Content="Reset Zoom"         Margin="30 5 0 0" />
+            <Button Command ="{Binding ZoomResetCommand}"       Content="Reset Zoom"         Margin="30 5 0 0" />
         </StackPanel>-->
     </Grid>
 </UserControl>

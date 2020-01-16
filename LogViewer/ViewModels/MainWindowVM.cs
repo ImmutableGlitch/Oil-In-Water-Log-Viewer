@@ -154,7 +154,7 @@ namespace LogViewer.ViewModels
         Visibility _ultraVisible   = Visibility.Collapsed;
         Visibility _timeVisible    = Visibility.Visible;
 
-        OpenFileDialog fileBrowser = new OpenFileDialog
+        readonly OpenFileDialog fileBrowser = new OpenFileDialog
         {
             Multiselect = true
         };
@@ -189,7 +189,7 @@ namespace LogViewer.ViewModels
 
                 // Performance improvement based on https://lvcharts.net/App/examples/v1/wpf/Performance%20Tips
                 TimelineVM.SpectraTimes.AddRange(timeArray);
-                //TimelineVM.ResetZoomCommand.Action.Invoke();
+                //TimelineVM.ZoomResetCommand.Action.Invoke();
 
                 Console.WriteLine("Parsing complete.");
 

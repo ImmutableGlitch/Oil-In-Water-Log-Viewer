@@ -47,7 +47,7 @@
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Command ="{Binding PlotDataCommand}"  Content="Plot Data"   Margin="0 5 0 0"/>
             <Button Command ="{Binding ClearAllDataCommand}"    Content="Clear All"          Margin="30 5 0 0"/>
-            <Button Command ="{Binding ResetZoomCommand}"       Content="Reset Zoom"         Margin="30 5 0 0" />
+            <Button Command ="{Binding ZoomResetCommand}"       Content="Reset Zoom"         Margin="30 5 0 0" />
         </StackPanel>
 
     </Grid>

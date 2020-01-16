@@ -11,75 +11,6 @@ namespace LogViewer.ViewModels
 {
     class UltraVM : BaseChartVM
     {
-        #region Commands
-
-        public RelayCommand ClearAllDataCommand { get; private set; }
-
-        public RelayCommand PlotDataCommand { get; private set; }
-
-        public RelayCommand ResetZoomCommand { get; private set; }
-
-        #endregion
-
-        public double MinX
-        {
-            get { return _minX; }
-            set
-            {
-                _minX = value;
-                RaisePropertyChanged("MinX");
-            }
-        }
-
-        public double MaxX
-        {
-            get { return _maxX; }
-            set
-            {
-                _maxX = value;
-                RaisePropertyChanged("MaxX");
-            }
-        }
-
-        public double MinY
-        {
-            get { return _minY; }
-            set
-            {
-                _minY = value;
-                RaisePropertyChanged("MinY");
-            }
-        }
-
-        public double MaxY
-        {
-            get { return _maxY; }
-            set
-            {
-                _maxY = value;
-                RaisePropertyChanged("MaxY");
-            }
-        }
-
-        public string TitleX
-        {
-            get { return _titleX; }
-            set { _titleX = value; RaisePropertyChanged("TitleX"); }
-        }
-
-        public string TitleY
-        {
-            get { return _titleY; }
-            set { _titleY = value; RaisePropertyChanged("TitleY"); }
-        }
-
-        string _titleX;
-        string _titleY;
-        double _minX;
-        double _maxX;
-        double _minY;
-        double _maxY;
-
         private ObservableCollection<UltraLog> _ultraLogs;
         public ObservableCollection<UltraLog> UltraLogs
         {
@@ -91,8 +22,7 @@ namespace LogViewer.ViewModels
             }
         }
 
-        private LineSeries DataSeries;
-        public SeriesCollection SeriesCollection { get; set; }
+        LineSeries DataSeries;
 
         public UltraVM()
         {
@@ -112,9 +42,6 @@ namespace LogViewer.ViewModels
 
             SeriesCollection = new SeriesCollection(mapper);
 
-            PlotDataCommand = new RelayCommand(PlotData);
-            ClearAllDataCommand = new RelayCommand(ClearAllData);
-            ResetZoomCommand = new RelayCommand(ResetZoom);
         }
 
         private void CreateSeriesData(PointCollection points) => DataSeries = new LineSeries
@@ -127,7 +54,16 @@ namespace LogViewer.ViewModels
             DataLabels = false
         };
 
-        void PlotData()
+        public override void ResetZoom()
+        {
+            MinX = 11000;
+            MaxX = double.NaN;
+
+            MinY = 0;
+            MaxY = double.NaN;
+        }
+
+        public override void PlotData()
         {
             SeriesCollection.Clear();
 
@@ -137,20 +73,5 @@ namespace LogViewer.ViewModels
                 SeriesCollection.Add(DataSeries);
             }
         }
-
-        void ClearAllData()
-        {
-            SeriesCollection.Clear();
-        }
-
-        void ResetZoom()
-        {
-            MinX = 11000;
-            MaxX = double.NaN;
-
-            MinY = 0;
-            MaxY = double.NaN;
-        }
-
     }
 }

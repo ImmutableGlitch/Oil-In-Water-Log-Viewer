@@ -11,14 +11,6 @@ namespace LogViewer.ViewModels
 {
     class MicroVM : BaseChartVM
     {
-        #region Commands
-
-        public RelayCommand ClearAllDataCommand { get; private set; }
-
-        public RelayCommand PlotDataCommand { get; private set; }
-
-        #endregion
-
         private ObservableCollection<MicroLog> _microLogs;
         public ObservableCollection<MicroLog> MicroLogs
         {
@@ -31,7 +23,6 @@ namespace LogViewer.ViewModels
         }
 
         private LineSeries DataSeries;
-        public SeriesCollection SeriesCollection { get; set; }
 
         public MicroVM()
         {
@@ -43,8 +34,6 @@ namespace LogViewer.ViewModels
 
             SeriesCollection = new SeriesCollection(mapper);
 
-            PlotDataCommand = new RelayCommand(PlotData);
-            ClearAllDataCommand = new RelayCommand(ClearAllData);
         }
 
         private void CreateSeriesData(PointCollection points) => DataSeries = new LineSeries
@@ -56,7 +45,7 @@ namespace LogViewer.ViewModels
             DataLabels = false
         };
 
-        void PlotData()
+        public override void PlotData()
         {
             SeriesCollection.Clear();
 
@@ -67,10 +56,8 @@ namespace LogViewer.ViewModels
             }
         }
 
-        void ClearAllData()
+        public override void ResetZoom()
         {
-            SeriesCollection.Clear();
         }
-
     }
 }

@@ -9,64 +9,15 @@ namespace LogViewer.ViewModels
 {
     class TimelineVM : BaseChartVM
     {
-
-        #region Commands
-
-        public RelayCommand ClearAllDataCommand { get; private set; }
-        public RelayCommand PlotDataCommand { get; private set; }
-        public RelayCommand ZoomInCommand { get; private set; }
-        public RelayCommand ZoomOutCommand { get; private set; }
-        public RelayCommand ResetZoomCommand { get; private set; }
-
-        #endregion
-
         #region Public Properties
-
-        public SeriesCollection SeriesCollection { get; set; }
-        public Func<double, string> Formatter { get; set; }
 
         public CartesianMapper<DateTimePoint> MapperConfig
         {
-            get { return Mappers.Xy<DateTimePoint>()
-                .X(val => val.DateTime.Ticks)
-                .Y(val => val.Value); }
-        }
-
-        public double MinX
-        {
-            get { return _minX; }
-            set
+            get
             {
-                _minX = value;
-                RaisePropertyChanged("MinX");
-            }
-        }
-        public double MaxX
-        {
-            get { return _maxX; }
-            set
-            {
-                _maxX = value;
-                RaisePropertyChanged("MaxX");
-            }
-        }
-
-        public double MinRange
-        {
-            get { return _minRange; }
-            set
-            {
-                _minRange = value;
-                RaisePropertyChanged("MinRange");
-            }
-        }
-        public double MaxRange
-        {
-            get { return _maxRange; }
-            set
-            {
-                _maxRange = value;
-                RaisePropertyChanged("MaxRange");
+                return Mappers.Xy<DateTimePoint>()
+              .X(val => val.DateTime.Ticks)
+              .Y(val => val.Value);
             }
         }
 
@@ -117,12 +68,7 @@ namespace LogViewer.ViewModels
         ChartValues<DateTimePoint> _dataTimes;
         ChartValues<DateTimePoint> _ultraTimes;
 
-        LineSeries[] lineSeries;
-
-        double _minX;
-        double _maxX;
-        double _maxRange;
-        double _minRange;
+        //LineSeries[] lineSeries;
 
         public TimelineVM()
         {
@@ -133,7 +79,11 @@ namespace LogViewer.ViewModels
             MinX = double.NaN;
             MaxX = double.NaN;
 
-            lineSeries = new LineSeries[4];
+            UsingTimeAxis = true;
+
+            SetHourView();
+
+            //lineSeries = new LineSeries[4];
 
             SpectraTimes = new ChartValues<DateTimePoint>
             {
@@ -163,9 +113,6 @@ namespace LogViewer.ViewModels
             //    new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 0)
             //};
 
-            //SpectraTimes = new ChartValues<DateTimePoint>
-            //{
-            //};
 
             MicroTimes = new ChartValues<DateTimePoint>
             {
@@ -184,9 +131,6 @@ namespace LogViewer.ViewModels
             //CreateSeries("Data", DataTimes, 1);
             //CreateSeries("Ultrasonic", UltraTimes, 0);
 
-            //Formatter = val => new DateTime((long)val).ToString("dd MMM HH:mm:ss");
-            Formatter = val => new DateTime((long)val).ToString("HH:mm");
-
             //var mapperConfig = Mappers.Xy<DateTimePoint>()
             //    .X(val => val.DateTime.Ticks)
             //    .Y(val => val.Value);
@@ -194,11 +138,6 @@ namespace LogViewer.ViewModels
             //SeriesCollection = new SeriesCollection(mapperConfig) { lineSeries[0], lineSeries[1], lineSeries[2], lineSeries[3] };
             //SeriesCollection = new SeriesCollection(mapperConfig) { lineSeries[3] };
 
-            PlotDataCommand = new RelayCommand(PlotData);
-            ClearAllDataCommand   = new RelayCommand(ClearAllData);
-            ZoomInCommand         = new RelayCommand(ZoomIn);
-            ZoomOutCommand        = new RelayCommand(ZoomOut);
-            ResetZoomCommand      = new RelayCommand(ResetZoom);
         }
 
         //void CreateSeries(string title, ChartValues<DateTimePoint> points, int index)
@@ -214,33 +153,12 @@ namespace LogViewer.ViewModels
         //        //PointForeground = Brushes.CornflowerBlue
         //    };
         //}
-
-        void PlotData()
-        {
-
-        }
-
-        void ClearAllData()
-        {
-
-        }
-
-        void ResetZoom()
-        {
-            //earliestTime should be a datapoint.DateTime.Ticks
-
-            //MinX = earliestTime;
-            //MaxX = latestTime;
-            MinX = double.NaN;
-            MaxX = double.NaN;
-        }
-
-        void ZoomIn()
-        {
-        }
-        void ZoomOut()
+        public override void PlotData()
         {
         }
 
+        public override void ResetZoom()
+        {
+        }
     }
 }
