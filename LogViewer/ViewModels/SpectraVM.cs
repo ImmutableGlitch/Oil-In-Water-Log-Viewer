@@ -1,31 +1,17 @@
-﻿using System.Linq;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Media;
 using LiveCharts;
 using LiveCharts.Configurations;
 using LiveCharts.Helpers;
 using LiveCharts.Wpf;
-using LiveCharts.Events;
 using LogViewer.Models;
 using System.Collections.ObjectModel;
-using System;
 using LiveCharts.Defaults;
-using System.Windows.Controls;
 
 namespace LogViewer.ViewModels
 {
     class SpectraVM : BaseChartVM
     {
-
-        #region Private Fields
-        
-        ObservableCollection<SpectraLog> _spectraLogs;
-        string _selectedDisplayMode;
-        
-        LineSeries _lineSeries;
-        //ColumnSeries _columnSeries;
-
-        #endregion
 
         #region Public Properties
 
@@ -38,7 +24,9 @@ namespace LogViewer.ViewModels
                 RaisePropertyChanged("SpectraLogs");
             }
         }
+
         public string[] DisplayModes { get; set; }
+
         public string SelectedDisplayMode
         {
             get { return _selectedDisplayMode; }
@@ -48,6 +36,15 @@ namespace LogViewer.ViewModels
                 DisplayModeChanged(value);
             }
         }
+
+        #endregion
+
+        #region Private Fields
+        
+        ObservableCollection<SpectraLog> _spectraLogs;
+        string _selectedDisplayMode;
+        LineSeries _lineSeries;
+        //ColumnSeries _columnSeries;
 
         #endregion
 
@@ -123,14 +120,6 @@ namespace LogViewer.ViewModels
             DataLabels        = false
         };
 
-        //void CreateSeriesData(ChartValues<DateTimePoint> data) => _columnSeries = new ColumnSeries
-        //{
-        //    Values          = data.AsChartValues(),
-        //    StrokeThickness = 1,
-        //    Foreground      = Brushes.White,
-        //    DataLabels      = true
-        //};
-
         void CreateSeriesData(ChartValues<DateTimePoint> data) => _lineSeries = new LineSeries
         {
             Values = data.AsChartValues(),
@@ -138,6 +127,14 @@ namespace LogViewer.ViewModels
             Foreground = Brushes.White,
             DataLabels = false
         };
+
+        //void CreateSeriesData(ChartValues<DateTimePoint> data) => _columnSeries = new ColumnSeries
+        //{
+        //    Values          = data.AsChartValues(),
+        //    StrokeThickness = 1,
+        //    Foreground      = Brushes.White,
+        //    DataLabels      = true
+        //};
 
         public override void PlotData()
         {
@@ -173,23 +170,24 @@ namespace LogViewer.ViewModels
             switch (SelectedDisplayMode)
             {
                 case "Wavelength":
-                    MinX = 370;
-                    MaxX = 1050;
-                    MinY = 0;
-                    MaxY = Auto;
+                    MinX     = 370;
+                    MaxX     = 1050;
+                    MaxRange = MaxX - MinX;
+                    MinY     = 0;
+                    MaxY     = Auto;
                     break;
 
                 case "Concentration":
-                    MinX = Auto;
-                    MaxX = Auto;
-                    MinY = 0;
-                    MaxY = Auto;
+                    MinX     = Auto;
+                    MaxX     = Auto;
+                    MaxRange = Auto;
+                    MinY     = 0;
+                    MaxY     = Auto;
                     break;
 
                 default:
                     MinX = double.NaN;
                     MaxX = double.NaN;
-
                     MinY = double.NaN;
                     MaxY = double.NaN;
                     break;

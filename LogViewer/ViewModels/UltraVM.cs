@@ -58,7 +58,6 @@ namespace LogViewer.ViewModels
         {
             MinX = 11000;
             MaxX = double.NaN;
-
             MinY = 0;
             MaxY = double.NaN;
         }

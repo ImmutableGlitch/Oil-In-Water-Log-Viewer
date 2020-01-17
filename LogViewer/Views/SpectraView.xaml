@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
              xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:helper ="clr-namespace:LogViewer.Helper"
              x:Class="LogViewer.Views.SpectraView"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800" 
@@ -30,6 +31,7 @@
                           RangeChangedCommand="{Binding RangeChangedCommand}"
                           MinValue="{Binding MinX, Mode=TwoWay}"
                           MaxValue="{Binding MaxX, Mode=TwoWay}"
+                          MaxRange="{Binding MaxRange}"
                           Unit="{Binding UnitsX}"
                           LabelFormatter="{Binding Formatter}">
                     <lvc:Axis.Separator>
@@ -51,16 +53,12 @@
 
         <metro:RangeSlider Grid.Row="1"  Margin="5 5"/>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
-            <StackPanel.Resources>
-                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                    <Setter Property="Margin" Value="5 2.5" />
-                </Style>
-            </StackPanel.Resources>
-            <Button Command        ="{Binding PlotDataCommand}"  Content="Plot Data" />
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" helper:MarginSetter.Margin="2">
+            
+            <Button Command        ="{Binding PlotDataCommand}"        Content="Plot Data" />
             <Button Command        ="{Binding ClearAllDataCommand}"    Content="Clear All" />
-            <!--<Button Command        ="{Binding ZoomInCommand}"          Content="Zoom In" />-->
-            <!--<Button Command        ="{Binding ZoomOutCommand}"         Content="Zoom Out" />-->
+            <Button Command        ="{Binding ZoomInCommand}"          Content="Zoom In" />
+            <Button Command        ="{Binding ZoomOutCommand}"         Content="Zoom Out" />
             <Button Command        ="{Binding ZoomResetCommand}"       Content="Reset Zoom" />
             
             <ComboBox SelectedItem ="{Binding SelectedDisplayMode}"    

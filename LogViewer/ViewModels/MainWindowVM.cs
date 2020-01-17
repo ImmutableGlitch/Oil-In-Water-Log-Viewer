@@ -142,22 +142,26 @@ namespace LogViewer.ViewModels
 
         #endregion
 
-        SpectraVM  _spectraVM;
-        MicroVM    _microVM;
-        DataVM     _dataVM;
-        UltraVM    _ultraVM;
+        #region Private Fields
+
+        SpectraVM _spectraVM;
+        MicroVM _microVM;
+        DataVM _dataVM;
+        UltraVM _ultraVM;
         TimelineVM _timelineVM;
 
         Visibility _spectraVisible = Visibility.Collapsed;
-        Visibility _microVisible   = Visibility.Collapsed;
-        Visibility _dataVisible    = Visibility.Collapsed;
-        Visibility _ultraVisible   = Visibility.Collapsed;
-        Visibility _timeVisible    = Visibility.Visible;
+        Visibility _microVisible = Visibility.Collapsed;
+        Visibility _dataVisible = Visibility.Collapsed;
+        Visibility _ultraVisible = Visibility.Collapsed;
+        Visibility _timeVisible = Visibility.Visible;
 
         readonly OpenFileDialog fileBrowser = new OpenFileDialog
         {
             Multiselect = true
         };
+
+        #endregion
 
         public MainWindowVM()
         {
