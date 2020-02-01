@@ -5,6 +5,8 @@ using System;
 using LiveCharts.Defaults;
 using System.Collections.Generic;
 using System.Windows;
+using System.Diagnostics;
+using System.Threading.Tasks;
 
 namespace LogViewer.ViewModels
 {
@@ -12,7 +14,9 @@ namespace LogViewer.ViewModels
     {
         /* TODO:
          * 
-         * Full Parse and validation of each Log type
+         * Create Default Chart in xaml!
+         * 
+         * Full Parse and validation of each Log type!
          * 
          * Could parse most important data with bool to track if data group has been parsed yet
          * if data group to be plotted, only then parse it
@@ -90,53 +94,93 @@ namespace LogViewer.ViewModels
             }
         }
 
-        public Visibility SpectraVisible
+        public Visibility SpectraChartVisible
         {
-            get { return _spectraVisible; }
+            get { return _spectraChartVisible; }
             set
             {
-                _spectraVisible = value;
-                RaisePropertyChanged("SpectraVisible");
+                _spectraChartVisible = value;
+                RaisePropertyChanged("SpectraChartVisible");
             }
         }
 
-        public Visibility MicroVisible
+        public Visibility MicroChartVisible
         {
-            get { return _microVisible; }
+            get { return _microChartVisible; }
             set
             {
-                _microVisible = value;
-                RaisePropertyChanged("MicroVisible");
+                _microChartVisible = value;
+                RaisePropertyChanged("MicroChartVisible");
             }
         }
 
-        public Visibility DataVisible
+        public Visibility DataChartVisible
         {
-            get { return _dataVisible; }
+            get { return _dataChartVisible; }
             set
             {
-                _dataVisible = value;
-                RaisePropertyChanged("DataVisible");
+                _dataChartVisible = value;
+                RaisePropertyChanged("DataChartVisible");
             }
         }
 
-        public Visibility UltraVisible
+        public Visibility UltraChartVisible
         {
-            get { return _ultraVisible; }
+            get { return _ultraChartVisible; }
             set
             {
-                _ultraVisible = value;
-                RaisePropertyChanged("UltraVisible");
+                _ultraChartVisible = value;
+                RaisePropertyChanged("UltraChartVisible");
             }
         }
 
-        public Visibility TimeVisible
+        public Visibility TimeChartVisible
         {
-            get { return _timeVisible; }
+            get { return _timeChartVisible; }
             set
             {
-                _timeVisible = value;
-                RaisePropertyChanged("TimeVisible");
+                _timeChartVisible = value;
+                RaisePropertyChanged("TimeChartVisible");
+            }
+        }
+
+        public bool SpectraFlyoutVisible
+        {
+            get { return _spectraFlyoutVisible; }
+            set
+            {
+                _spectraFlyoutVisible = value;
+                RaisePropertyChanged("SpectraFlyoutVisible");
+            }
+        }
+
+        public bool MicroFlyoutVisible
+        {
+            get { return _microFlyoutVisible; }
+            set
+            {
+                _microFlyoutVisible = value;
+                RaisePropertyChanged("MicroFlyoutVisible");
+            }
+        }
+
+        public bool DataFlyoutVisible
+        {
+            get { return _dataFlyoutVisible; }
+            set
+            {
+                _dataFlyoutVisible = value;
+                RaisePropertyChanged("DataFlyoutVisible");
+            }
+        }
+
+        public bool UltraFlyoutVisible
+        {
+            get { return _ultraFlyoutVisible; }
+            set
+            {
+                _ultraFlyoutVisible = value;
+                RaisePropertyChanged("UltraFlyoutVisible");
             }
         }
 
@@ -150,11 +194,16 @@ namespace LogViewer.ViewModels
         UltraVM _ultraVM;
         TimelineVM _timelineVM;
 
-        Visibility _spectraVisible = Visibility.Collapsed;
-        Visibility _microVisible = Visibility.Collapsed;
-        Visibility _dataVisible = Visibility.Collapsed;
-        Visibility _ultraVisible = Visibility.Collapsed;
-        Visibility _timeVisible = Visibility.Visible;
+        Visibility _spectraChartVisible = Visibility.Collapsed;
+        Visibility _microChartVisible   = Visibility.Collapsed;
+        Visibility _dataChartVisible    = Visibility.Collapsed;
+        Visibility _ultraChartVisible   = Visibility.Collapsed;
+        Visibility _timeChartVisible    = Visibility.Visible;
+
+        bool _spectraFlyoutVisible = false;
+        bool _microFlyoutVisible   = false;
+        bool _dataFlyoutVisible    = false;
+        bool _ultraFlyoutVisible   = false;
 
         readonly OpenFileDialog fileBrowser = new OpenFileDialog
         {
@@ -165,11 +214,11 @@ namespace LogViewer.ViewModels
 
         public MainWindowVM()
         {
-            SpectraVM  = new SpectraVM();
-            MicroVM    = new MicroVM();
-            DataVM     = new DataVM();
-            UltraVM    = new UltraVM();
-            TimelineVM = new TimelineVM();
+            SpectraVM  = new SpectraVM(this);
+            MicroVM    = new MicroVM(this);
+            DataVM     = new DataVM(this);
+            UltraVM    = new UltraVM(this);
+            TimelineVM = new TimelineVM(this);
         }
 
         private void LoadSpectraFile()
@@ -181,23 +230,25 @@ namespace LogViewer.ViewModels
                 TimelineVM.SpectraTimes.Clear();
                 var timeArray = new List<DateTimePoint>();
 
-                Console.WriteLine("Starting to parse {0} files...",fileBrowser.FileNames.Length);
+                Console.WriteLine("Starting to parse {0} files...", fileBrowser.FileNames.Length);
+                var timer = Stopwatch.StartNew();
 
-                foreach (var file in fileBrowser.FileNames)
-                {
-                    var temp = new SpectraLog(file);
+                    foreach (var file in fileBrowser.FileNames)
+                    {
+                        var temp = new SpectraLog(file);
 
-                    timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 3));
-                    SpectraVM.SpectraLogs.Add(temp);
-                }
+                        timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 3));
+                        SpectraVM.SpectraLogs.Add(temp);
+                    }
+
+                timer.Stop();
+                Console.WriteLine("Parsing complete. {0}ms", timer.ElapsedMilliseconds);
 
                 // Performance improvement based on https://lvcharts.net/App/examples/v1/wpf/Performance%20Tips
                 TimelineVM.SpectraTimes.AddRange(timeArray);
                 //TimelineVM.ZoomResetCommand.Action.Invoke();
 
-                Console.WriteLine("Parsing complete.");
-
-                SpectraVisible = Visibility.Visible;
+                SpectraChartVisible = Visibility.Visible;
             }
         }
 
@@ -210,20 +261,22 @@ namespace LogViewer.ViewModels
 
                 var timeArray = new List<DateTimePoint>();
                 Console.WriteLine("Starting to parse {0} files...", fileBrowser.FileNames.Length);
+                var timer = Stopwatch.StartNew();
 
                 foreach (var file in fileBrowser.FileNames)
                 {
                     var temp = new MicroLog(file);
 
-                    timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 0));
+                    timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 2));
                     MicroVM.MicroLogs.Add(temp);
                 }
 
+                timer.Stop();
+                Console.WriteLine("Parsing complete. {0}ms", timer.ElapsedMilliseconds);
+
                 TimelineVM.MicroTimes.AddRange(timeArray);
 
-                Console.WriteLine("Parsing complete.");
-
-                MicroVisible = Visibility.Visible;
+                MicroChartVisible = Visibility.Visible;
             }
         }
 
@@ -236,20 +289,22 @@ namespace LogViewer.ViewModels
 
                 var timeArray = new List<DateTimePoint>();
                 Console.WriteLine("Starting to parse {0} files...", fileBrowser.FileNames.Length);
+                var timer = Stopwatch.StartNew();
 
                 foreach (var file in fileBrowser.FileNames)
                 {
                     var temp = new DataLog(file);
 
-                    timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 0));
+                    timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 1));
                     DataVM.DataLogs.Add(temp);
                 }
 
+                timer.Stop();
+                Console.WriteLine("Parsing complete. {0}ms", timer.ElapsedMilliseconds);
+
                 TimelineVM.DataTimes.AddRange(timeArray);
 
-                Console.WriteLine("Parsing complete.");
-
-                DataVisible = Visibility.Visible;
+                DataChartVisible = Visibility.Visible;
             }
         }
 
@@ -262,6 +317,7 @@ namespace LogViewer.ViewModels
 
                 var timeArray = new List<DateTimePoint>();
                 Console.WriteLine("Starting to parse {0} files...", fileBrowser.FileNames.Length);
+                var timer = Stopwatch.StartNew();
 
                 foreach (var file in fileBrowser.FileNames)
                 {
@@ -271,12 +327,14 @@ namespace LogViewer.ViewModels
                     UltraVM.UltraLogs.Add(temp);
                 }
 
+                timer.Stop();
+                Console.WriteLine("Parsing complete. {0}ms", timer.ElapsedMilliseconds);
+
                 TimelineVM.UltraTimes.AddRange(timeArray);
 
-                Console.WriteLine("Parsing complete.");
-
-                UltraVisible = Visibility.Visible;
+                UltraChartVisible = Visibility.Visible;
             }
         }
+
     }
 }

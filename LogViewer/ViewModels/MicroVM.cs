@@ -24,8 +24,9 @@ namespace LogViewer.ViewModels
 
         private LineSeries DataSeries;
 
-        public MicroVM()
+        public MicroVM(MainWindowVM parent)
         {
+            _parent = parent; // Provide access to parent ViewModel
             MicroLogs = new ObservableCollection<MicroLog>();
 
             var mapper = Mappers.Xy<Point>()
@@ -51,13 +52,18 @@ namespace LogViewer.ViewModels
 
             foreach (var item in MicroLogs)
             {
-                CreateSeriesData(item.DataPoints);
-                SeriesCollection.Add(DataSeries);
+                //CreateSeriesData(item.DataPoints);
+                //SeriesCollection.Add(DataSeries);
             }
         }
 
         public override void ResetZoom()
         {
+        }
+
+        public override void ShowFilters()
+        {
+            _parent.MicroFlyoutVisible = !_parent.MicroFlyoutVisible;
         }
     }
 }

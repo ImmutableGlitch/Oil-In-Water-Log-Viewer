@@ -3,9 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
              xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:helper ="clr-namespace:LogViewer.Helper"
+             xmlns:local="clr-namespace:LogViewer.Views"
              x:Class="LogViewer.Views.SpectraView"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800" 
@@ -19,43 +19,13 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <lvc:CartesianChart x:Name="Chart" Grid.Row="0" Series="{Binding SeriesCollection}"
-                            LegendLocation="None" Foreground="#FF007EB9"
-                            DisableAnimations="True" DataTooltip="{Binding Tooltip}"
-                            Hoverable="False"
-                            Zoom="{Binding ZoomType}"
-                            Pan="{Binding PanType}">
-
-            <lvc:CartesianChart.AxisX>
-                <lvc:Axis Title="{Binding TitleX}"
-                          RangeChangedCommand="{Binding RangeChangedCommand}"
-                          MinValue="{Binding MinX, Mode=TwoWay}"
-                          MaxValue="{Binding MaxX, Mode=TwoWay}"
-                          MaxRange="{Binding MaxRange}"
-                          Unit="{Binding UnitsX}"
-                          LabelFormatter="{Binding Formatter}">
-                    <lvc:Axis.Separator>
-                        <lvc:Separator x:Name="Sep" StrokeThickness="1" StrokeDashArray="2" Stroke="#666" Step="{Binding StepX}" />
-                    </lvc:Axis.Separator>
-                </lvc:Axis>
-            </lvc:CartesianChart.AxisX>
-
-            <lvc:CartesianChart.AxisY>
-                <lvc:Axis Title="{Binding TitleY}"
-                          MinValue="{Binding MinY, Mode=TwoWay}"
-                          MaxValue="{Binding MaxY, Mode=TwoWay}">
-                    <lvc:Axis.Separator>
-                        <lvc:Separator StrokeThickness="1" StrokeDashArray="2" Stroke="#666" />
-                    </lvc:Axis.Separator>
-                </lvc:Axis>
-            </lvc:CartesianChart.AxisY>
-        </lvc:CartesianChart>
+        <local:CustomChart Grid.Row="0"/>
 
         <metro:RangeSlider Grid.Row="1"  Margin="5 5"/>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" helper:MarginSetter.Margin="2">
             
-            <Button Command        ="{Binding PlotDataCommand}"        Content="Plot Data" />
+            <Button Command        ="{Binding PlotDataCommand}"        Content="Plot Data" Background="#FF2A9B25" />
             <Button Command        ="{Binding ClearAllDataCommand}"    Content="Clear All" />
             <Button Command        ="{Binding ZoomInCommand}"          Content="Zoom In" />
             <Button Command        ="{Binding ZoomOutCommand}"         Content="Zoom Out" />
@@ -64,6 +34,8 @@
             <ComboBox SelectedItem ="{Binding SelectedDisplayMode}"    
                       ItemsSource="{Binding DisplayModes}" 
                       Margin="15 2.5" />
+
+            <Button Command        ="{Binding ShowFiltersCommand}"       Content="Filters" Background="#FF1A4B7C" />
         </StackPanel>
     </Grid>
 </UserControl>

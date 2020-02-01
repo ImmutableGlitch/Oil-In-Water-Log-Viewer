@@ -70,14 +70,19 @@ namespace LogViewer.ViewModels
 
         //LineSeries[] lineSeries;
 
-        public TimelineVM()
+        public TimelineVM(MainWindowVM parent)
         {
-            // Allow view to range from 5 min to 12 hours
-            MinRange = TimeSpan.FromMinutes(5).Ticks;
-            MaxRange = TimeSpan.FromDays(0.5).Ticks;
+            _parent = parent; // Provide access to parent ViewModel
 
-            MinX = double.NaN;
-            MaxX = double.NaN;
+            // Allow view to range from 5 min to 12 hours
+            MinRangeX = TimeSpan.FromMinutes(5).Ticks;
+            MaxRangeX = TimeSpan.FromDays(0.5).Ticks;
+
+            MinX = Auto;
+            MaxX = Auto;
+
+            TitleX = "Date / Time";
+            TitleY = "";
 
             UsingTimeAxis = true;
 
@@ -159,6 +164,11 @@ namespace LogViewer.ViewModels
 
         public override void ResetZoom()
         {
+        }
+
+        public override void ShowFilters()
+        {
+            throw new NotImplementedException();
         }
     }
 }

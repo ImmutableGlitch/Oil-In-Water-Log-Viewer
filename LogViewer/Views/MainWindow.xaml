@@ -10,9 +10,68 @@
         x:Class="LogViewer.MainWindow"
         mc:Ignorable="d"
         Title="Advanced Sensors Log Viewer" 
-        MinHeight="475" MinWidth="800" Height="1000" Width="1000" 
+        MinHeight="475" MinWidth="800" Height="400" Width="1000" 
         WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip"
-        Icon="/Images/AS_icon.ico" IconScalingMode="ScaleDownLargerFrame">
+        Icon="/Images/AS_icon.ico" IconScalingMode="ScaleDownLargerFrame" WindowButtonCommandsOverlayBehavior="Never">
+
+
+    <metro:MetroWindow.Flyouts>
+        <metro:FlyoutsControl x:Name="flyoutsControl">
+
+            <metro:Flyout Header="SpectraFlyout" Position="Right" Theme="Accent" IsOpen="{Binding SpectraFlyoutVisible}">
+                <Grid Width="400" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="SpectraFlyout" />
+                        <GroupBox Height="250"
+                                  Margin="10"
+                                  Header="Header Here" />
+                        <Button Margin="10" Content="Button" />
+                        <ToggleButton Margin="10" Content="Toggle Button" />
+                    </StackPanel>
+                </Grid>
+            </metro:Flyout>
+
+            <metro:Flyout Header="MicroFlyout" Position="Right" Theme="Accent" IsOpen="{Binding MicroFlyoutVisible}">
+                <Grid Width="400" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="MicroFlyout" />
+                        <GroupBox Height="250"
+                                  Margin="10"
+                                  Header="Header Here" />
+                        <Button Margin="10" Content="Button" />
+                        <ToggleButton Margin="10" Content="Toggle Button" />
+                    </StackPanel>
+                </Grid>
+            </metro:Flyout>
+
+            <metro:Flyout Header="DataFlyout" Position="Right" Theme="Accent" IsOpen="{Binding DataFlyoutVisible}">
+                <Grid Width="400" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="DataFlyout" />
+                        <GroupBox Height="250"
+                                  Margin="10"
+                                  Header="Header Here" />
+                        <Button Margin="10" Content="Button" />
+                        <ToggleButton Margin="10" Content="Toggle Button" />
+                    </StackPanel>
+                </Grid>
+            </metro:Flyout>
+
+            <metro:Flyout Header="UltraFlyout" Position="Right" Theme="Accent" IsOpen="{Binding UltraFlyoutVisible}">
+                <Grid Width="400" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="UltraFlyout" />
+                        <GroupBox Height="250"
+                                  Margin="10"
+                                  Header="Header Here" />
+                        <Button Margin="10" Content="Button" />
+                        <ToggleButton Margin="10" Content="Toggle Button" />
+                    </StackPanel>
+                </Grid>
+            </metro:Flyout>
+
+        </metro:FlyoutsControl>
+    </metro:MetroWindow.Flyouts>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -30,31 +89,42 @@
 
             <ScrollViewer Grid.Column="1">
                 <StackPanel>
-                    <v:TimelineView DataContext="{Binding TimelineVM}"
+                    <!--<v:TimelineView DataContext="{Binding TimelineVM}"
                                     Width="800"
                                     Height="120"
                                     Visibility="{Binding Path=DataContext.TimeVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
-                                                AncestorType={x:Type local:MainWindow}}}"/>
+                                                AncestorType={x:Type local:MainWindow}}}"/>-->
                     
                     <v:SpectraView DataContext="{Binding SpectraVM}" 
-                                   Height="350"
-                                   Visibility="{Binding Path=DataContext.SpectraVisible,
+                                   Width="800"
+                                   Height="120"
+                                   Visibility="{Binding Path=DataContext.SpectraChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
                                                 AncestorType={x:Type local:MainWindow}}}"/>
 
                     <v:MicroView   DataContext="{Binding MicroVM}"
-                                   Height="350"
-                                   Visibility="{Binding Path=DataContext.MicroVisible,
+                                   Width="800"
+                                   Height="120"
+                                   Visibility="{Binding Path=DataContext.MicroChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
                                                 AncestorType={x:Type local:MainWindow}}}"/>
-                    
+
+                    <v:DataView   DataContext="{Binding DataVM}"
+                                   Width="800"
+                                   Height="120"
+                                   Visibility="{Binding Path=DataContext.DataChartVisible,
+                                                Mode=OneWay,
+                                                RelativeSource={RelativeSource FindAncestor,
+                                                AncestorType={x:Type local:MainWindow}}}"/>
+
                     <v:UltraView   DataContext="{Binding UltraVM}" 
-                                   Height="350"
-                                   Visibility="{Binding Path=DataContext.UltraVisible,
+                                   Width="800"
+                                   Height="120"
+                                   Visibility="{Binding Path=DataContext.UltraChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
                                                 AncestorType={x:Type local:MainWindow}}}"/>

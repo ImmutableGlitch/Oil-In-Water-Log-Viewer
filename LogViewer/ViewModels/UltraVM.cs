@@ -24,14 +24,16 @@ namespace LogViewer.ViewModels
 
         LineSeries DataSeries;
 
-        public UltraVM()
+        public UltraVM(MainWindowVM parent)
         {
+            _parent = parent; // Provide access to parent ViewModel
+
             MinX = 10000;
-            MaxX = double.NaN;
+            MaxX = Auto;
             TitleX = "Frequency (Hz)";
 
             MinY = 0;
-            MaxY = double.NaN;
+            MaxY = Auto;
             TitleY = "Power";
 
             UltraLogs = new ObservableCollection<UltraLog>();
@@ -41,7 +43,6 @@ namespace LogViewer.ViewModels
                         .Y(value => value.Y);
 
             SeriesCollection = new SeriesCollection(mapper);
-
         }
 
         private void CreateSeriesData(PointCollection points) => DataSeries = new LineSeries
@@ -57,9 +58,9 @@ namespace LogViewer.ViewModels
         public override void ResetZoom()
         {
             MinX = 11000;
-            MaxX = double.NaN;
+            MaxX = Auto;
             MinY = 0;
-            MaxY = double.NaN;
+            MaxY = Auto;
         }
 
         public override void PlotData()
@@ -71,6 +72,11 @@ namespace LogViewer.ViewModels
                 CreateSeriesData(item.DataPoints);
                 SeriesCollection.Add(DataSeries);
             }
+        }
+
+        public override void ShowFilters()
+        {
+            _parent.UltraFlyoutVisible = !_parent.UltraFlyoutVisible;
         }
     }
 }

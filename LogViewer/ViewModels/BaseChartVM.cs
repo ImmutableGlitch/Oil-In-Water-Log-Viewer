@@ -1,6 +1,7 @@
 ﻿using LiveCharts;
 using LogViewer.Helper;
 using System;
+using System.Collections.Generic;
 using System.Windows.Controls;
 
 namespace LogViewer.ViewModels
@@ -15,6 +16,7 @@ namespace LogViewer.ViewModels
         public RelayCommand ZoomInCommand { get { return new RelayCommand(ZoomIn); } }
         public RelayCommand ZoomOutCommand { get { return new RelayCommand(ZoomOut); } }
         public RelayCommand RangeChangedCommand { get { return new RelayCommand(AxisRangeChanged); } }
+        public RelayCommand ShowFiltersCommand { get { return new RelayCommand(ShowFilters); } }
         #endregion
 
         #region Public Properties
@@ -47,6 +49,23 @@ namespace LogViewer.ViewModels
             set { _panType = value; RaisePropertyChanged("PanType"); }
         }
 
+        public LegendLocation LegendLoc
+        {
+            get { return _legendLoc; }
+            set { _legendLoc = value; RaisePropertyChanged("LegendLoc"); }
+        }
+
+        public IList<string> LabelsX
+        {
+            get { return _labelsX; }
+            set { _labelsX = value; RaisePropertyChanged("LabelsX"); }
+        }
+
+        public IList<string> LabelsY
+        {
+            get { return _labelsY; }
+            set { _labelsY = value; RaisePropertyChanged("LabelsY"); }
+        }
 
         public string TitleX
         {
@@ -100,23 +119,43 @@ namespace LogViewer.ViewModels
             }
         }
 
-        public double MinRange
+        public double MinRangeX
         {
-            get { return _minRange; }
+            get { return _minRangeX; }
             set
             {
-                _minRange = value;
-                RaisePropertyChanged("MinRange");
+                _minRangeX = value;
+                RaisePropertyChanged("MinRangeX");
             }
         }
 
-        public double MaxRange
+        public double MaxRangeX
         {
-            get { return _maxRange; }
+            get { return _maxRangeX; }
             set
             {
-                _maxRange = value;
-                RaisePropertyChanged("MaxRange");
+                _maxRangeX = value;
+                RaisePropertyChanged("MaxRangeX");
+            }
+        }
+
+        public double MinRangeY
+        {
+            get { return _minRangeY; }
+            set
+            {
+                _minRangeY = value;
+                RaisePropertyChanged("MinRangeY");
+            }
+        }
+
+        public double MaxRangeY
+        {
+            get { return _maxRangeY; }
+            set
+            {
+                _maxRangeY = value;
+                RaisePropertyChanged("MaxRangeY");
             }
         }
 
@@ -146,6 +185,7 @@ namespace LogViewer.ViewModels
         }
 
         public readonly double Auto = double.NaN;
+        public MainWindowVM _parent;
 
         #endregion
 
@@ -156,14 +196,19 @@ namespace LogViewer.ViewModels
         UserControl _tooltip;
         ZoomingOptions _zoomType;
         PanningOptions _panType;
+        LegendLocation _legendLoc;
+        IList<string> _labelsX;
+        IList<string> _labelsY;
         string _titleX;
         string _titleY;
         double _minX;
         double _maxX;
         double _minY;
         double _maxY;
-        double _minRange;
-        double _maxRange;
+        double _minRangeX;
+        double _maxRangeX;
+        double _minRangeY;
+        double _maxRangeY;
         double _unitsX;
         double _stepX;
         bool _usingTimeAxis;
@@ -179,10 +224,11 @@ namespace LogViewer.ViewModels
         }
 
         public abstract void ResetZoom();
+        public abstract void ShowFilters();
 
-        public void ZoomIn(){}
+        public void ZoomIn() {}
 
-        public void ZoomOut(){}
+        public void ZoomOut() {}
 
         public void AxisRangeChanged()
         {
@@ -233,6 +279,8 @@ namespace LogViewer.ViewModels
 
             StepX = TimeSpan.FromDays(1).Ticks;
             UnitsX = TimeSpan.TicksPerDay;
+
+            MaxRangeX = TimeSpan.FromDays(7).Ticks; // zoom out to show up to 7 days on chart
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using MahApps.Metro.Controls;
 using LogViewer.ViewModels;
+using System;
 
 namespace LogViewer
 {

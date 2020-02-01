@@ -7,6 +7,7 @@ using LiveCharts.Wpf;
 using LogViewer.Models;
 using System.Collections.ObjectModel;
 using LiveCharts.Defaults;
+using System;
 
 namespace LogViewer.ViewModels
 {
@@ -44,17 +45,17 @@ namespace LogViewer.ViewModels
         ObservableCollection<SpectraLog> _spectraLogs;
         string _selectedDisplayMode;
         LineSeries _lineSeries;
-        //ColumnSeries _columnSeries;
 
         #endregion
 
-        public SpectraVM()
+        public SpectraVM(MainWindowVM parent)
         {
+            _parent = parent; // Provide access to parent ViewModel
             SpectraLogs      = new ObservableCollection<SpectraLog>();
             SeriesCollection = new SeriesCollection();
 
             DisplayModes = new string[] { "Wavelength", "Concentration" };
-            SelectedDisplayMode = DisplayModes[1];
+            SelectedDisplayMode = DisplayModes[1]; // TODO: use enum instead?
         }
 
         void DisplayModeChanged(string mode)
@@ -128,14 +129,6 @@ namespace LogViewer.ViewModels
             DataLabels = false
         };
 
-        //void CreateSeriesData(ChartValues<DateTimePoint> data) => _columnSeries = new ColumnSeries
-        //{
-        //    Values          = data.AsChartValues(),
-        //    StrokeThickness = 1,
-        //    Foreground      = Brushes.White,
-        //    DataLabels      = true
-        //};
-
         public override void PlotData()
         {
             if (SpectraLogs.Count > 0)
@@ -145,7 +138,7 @@ namespace LogViewer.ViewModels
                     case "Wavelength":
                         foreach (var item in SpectraLogs)
                         {
-                            CreateSeriesData(item.DataPoints);
+                            CreateSeriesData(item.Series_Wavelength_Reading);
                             SeriesCollection.Add(_lineSeries);
                         }
                         break;
@@ -161,6 +154,8 @@ namespace LogViewer.ViewModels
                     default:
                         break;
                 }
+
+                Console.WriteLine("Spectra Log - Series Plotted!");
             }
 
         }
@@ -172,7 +167,7 @@ namespace LogViewer.ViewModels
                 case "Wavelength":
                     MinX     = 370;
                     MaxX     = 1050;
-                    MaxRange = MaxX - MinX;
+                    MaxRangeX = MaxX - MinX;
                     MinY     = 0;
                     MaxY     = Auto;
                     break;
@@ -180,18 +175,23 @@ namespace LogViewer.ViewModels
                 case "Concentration":
                     MinX     = Auto;
                     MaxX     = Auto;
-                    MaxRange = Auto;
+                    MaxRangeX = Auto;
                     MinY     = 0;
                     MaxY     = Auto;
                     break;
 
-                default:
-                    MinX = double.NaN;
-                    MaxX = double.NaN;
-                    MinY = double.NaN;
-                    MaxY = double.NaN;
-                    break;
+                //default:
+                //    MinX = double.NaN;
+                //    MaxX = double.NaN;
+                //    MinY = double.NaN;
+                //    MaxY = double.NaN;
+                //    break;
             }
+        }
+
+        public override void ShowFilters()
+        {
+            _parent.SpectraFlyoutVisible = !_parent.SpectraFlyoutVisible;
         }
     }
 }

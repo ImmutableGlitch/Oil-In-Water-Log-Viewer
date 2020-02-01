@@ -3,6 +3,8 @@ using System.IO;
 using System.Windows.Media;
 using System.Windows;
 using System.Globalization;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
 namespace LogViewer.Models
 {
@@ -11,21 +13,32 @@ namespace LogViewer.Models
     /// </summary>
     public class DataLog
     {
-        #region Properties
-        public string FilePath            { get; private set; }
-        public DateTime DateTimeCreated   { get; private set; }
-        public double Reading             { get; private set; }
-        public string ReadingUnits        { get; private set; }
-        public PointCollection DataPoints { get; private set; }
+        #region Fields
+
+        public string   FilePath;
+        public DateTime DateTimeCreated;
+
+        public List<dynamic> Time               = new List<dynamic>();
+        public List<dynamic>   PPM                = new List<dynamic>();
+        public List<int>      Flu                = new List<int>();
+        public List<double>   Temperature        = new List<double>();
+        public List<double>   AverageMeasurement = new List<double>();
+        public List<string>   State              = new List<string>();
+        public List<string>   Comments           = new List<string>();
+
+        //Time
+        //PPM
+        //Flu
+        //Temperature
+        //Average Measurement
+        //State
+        //Comments
+
         #endregion
 
         public DataLog(string filePath)
         {
             FilePath = filePath;
-            DateTimeCreated = new DateTime();
-            Reading = 0;
-            ReadingUnits = "ppm";
-            DataPoints = new PointCollection();
 
             ParseDataFile();
         }
@@ -35,41 +48,61 @@ namespace LogViewer.Models
         /// </summary>
         public void ParseDataFile()
         {
+            //Time
+            //PPM
+            //Flu
+            //Temperature
+            //Average Measurement
+            //State
+            //Comments
+
             // Open and read file. Parse date/time, reading, dataPoints
-            //try
-            //{
-            //    var rawDataLines = File.ReadAllLines(FilePath); // read all lines ignoring the last empty line
-            //    var SecondLine = rawDataLines[1].Split(',');
+            try
+            {
+                var rawDataLines = File.ReadAllLines(FilePath); // read all lines ignoring the last empty line
+                int count = rawDataLines.Length;
 
-            //    try
-            //    {
-            //        string parsedDatetime = SecondLine[2].Substring(5) + " " + SecondLine[3].Substring(5);
-            //        DateTimeCreated = DateTime.ParseExact(parsedDatetime, "dd MMM yy HH':'mm':'ss", CultureInfo.InvariantCulture);
+                var dateFound = Regex.Split(FilePath, @"(\d\d_\w\w\w_\d\d)")[1];
+                var timeFound = Regex.Split(FilePath, @"(\d\d_\d\d_\d\d)")[1];
+                DateTimeCreated = DateTime.ParseExact(dateFound + timeFound, "dd_MMM_yyHH_mm_ss", CultureInfo.InvariantCulture);
 
-            //    }
-            //    catch (FormatException)
-            //    {
-            //        Console.WriteLine("Invalid Date/Time for file: {0}", FilePath);
-            //    }
-            //    finally
-            //    {
-            //        Reading = double.Parse(SecondLine[4].Substring(8)); // Use 5th item, ignore 8 chars
-            //        ReadingUnits = SecondLine[5].Substring(6); // Use 6th item, ignore 6 chars
+                var measurementIndex = Array.IndexOf(rawDataLines, "--,") + 2;
+                if (measurementIndex != -1) // If measurements line found
+                {
+                    try
+                    {
+                        for (int i = measurementIndex; i < count; i++)
+                        {
+                            var splitData = rawDataLines[i].Split(',');
 
-            //        // Extract wavelength and reading which is line 6 onwards
-            //        for (int i = 5; i < rawDataLines.Length; i += 30)
-            //        {
-            //            DataPoints.Add(Point.Parse(rawDataLines[i]));
-            //        }
-            //    }
+                            Time.Add(DateTime.ParseExact(dateFound + splitData[0], "dd_MMM_yyH':'mm':'ss", CultureInfo.InvariantCulture).Ticks);
 
-            //}
-            //catch (IOException)
-            //{
-            //    Console.WriteLine("Unable to parse open file: {0}", FilePath);
-            //}
+                            double.TryParse(splitData[1], out double temp);
+                            PPM.Add(temp);
 
+                            double.TryParse(splitData[3], out temp);
+                            Flu.Add((int)temp);
+
+                            double.TryParse(splitData[4], out temp);
+                            Temperature.Add(temp);
+
+                            double.TryParse(splitData[5], out temp);
+                            AverageMeasurement.Add(temp);
+
+                            State.Add(splitData[6]);
+                            Comments.Add(splitData[7]); // Grabs first comment only
+                        }
+                    }
+                    catch (FormatException)
+                    {
+                        Console.WriteLine("Unable to parse data points: {0}", FilePath);
+                    }
+                }
+            }
+            catch (IOException)
+            {
+                Console.WriteLine("Unable to parse file or date/time: {0}", FilePath);
+            }
         }
-
     }
 }
