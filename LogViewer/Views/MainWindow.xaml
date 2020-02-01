@@ -10,9 +10,10 @@
         x:Class="LogViewer.MainWindow"
         mc:Ignorable="d"
         Title="Advanced Sensors Log Viewer" 
-        MinHeight="475" MinWidth="800" Height="400" Width="1000" 
+        MinHeight="475" MinWidth="1000" Height="720" Width="1000" 
         WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip"
-        Icon="/Images/AS_icon.ico" IconScalingMode="ScaleDownLargerFrame" WindowButtonCommandsOverlayBehavior="Never">
+        Icon="/Images/AS_icon.ico" IconScalingMode="ScaleDownLargerFrame"
+        WindowButtonCommandsOverlayBehavior="Never">
 
 
     <metro:MetroWindow.Flyouts>
@@ -75,63 +76,79 @@
 
     <Grid>
         <Grid.RowDefinitions>
+            <!-- Main Content -->
             <RowDefinition Height="*" />
+            <!-- Resizeable toolbar -->
             <RowDefinition Height="23"/>
         </Grid.RowDefinitions>
 
-        <Grid>
+        <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
+                <!-- File Browser -->
                 <ColumnDefinition Width="Auto"/>
+                <!-- Timeline + Charts -->
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
             <v:FileBrowseView Grid.Column="0"/>
 
-            <ScrollViewer Grid.Column="1">
-                <StackPanel>
-                    <!--<v:TimelineView DataContext="{Binding TimelineVM}"
-                                    Width="800"
-                                    Height="120"
-                                    Visibility="{Binding Path=DataContext.TimeVisible,
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <!-- Timeline -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 4 Charts -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <v:TimelineView Grid.Row="0" DataContext="{Binding TimelineVM}"
+                                Visibility="{Binding Path=DataContext.TimeChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
-                                                AncestorType={x:Type local:MainWindow}}}"/>-->
-                    
-                    <v:SpectraView DataContext="{Binding SpectraVM}" 
-                                   Width="800"
-                                   Height="120"
+                                                AncestorType={x:Type local:MainWindow}}}"/>
+
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <v:SpectraView Grid.Row="0" Grid.Column="0"
+                                   DataContext="{Binding SpectraVM}" 
                                    Visibility="{Binding Path=DataContext.SpectraChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
                                                 AncestorType={x:Type local:MainWindow}}}"/>
 
-                    <v:MicroView   DataContext="{Binding MicroVM}"
-                                   Width="800"
-                                   Height="120"
-                                   Visibility="{Binding Path=DataContext.MicroChartVisible,
+                    <!--<GridSplitter HorizontalAlignment="Right" VerticalAlignment="Stretch" 
+                              Grid.Column="1" ResizeBehavior="PreviousAndNext" Width="5" Background="#FFBCBCBC"/>-->
+
+                    <v:MicroView Grid.Row="0" Grid.Column="1" 
+                                 DataContext="{Binding MicroVM}"
+                                 Visibility="{Binding Path=DataContext.MicroChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
                                                 AncestorType={x:Type local:MainWindow}}}"/>
 
-                    <v:DataView   DataContext="{Binding DataVM}"
-                                   Width="800"
-                                   Height="120"
-                                   Visibility="{Binding Path=DataContext.DataChartVisible,
+                    <v:DataView Grid.Row="1" Grid.Column="0"
+                                DataContext="{Binding DataVM}"
+                                Visibility="{Binding Path=DataContext.DataChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
                                                 AncestorType={x:Type local:MainWindow}}}"/>
 
-                    <v:UltraView   DataContext="{Binding UltraVM}" 
-                                   Width="800"
-                                   Height="120"
-                                   Visibility="{Binding Path=DataContext.UltraChartVisible,
+                    <v:UltraView Grid.Row="1" Grid.Column="1"
+                                 DataContext="{Binding UltraVM}" 
+                                 Visibility="{Binding Path=DataContext.UltraChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
                                                 AncestorType={x:Type local:MainWindow}}}"/>
-                    
-                </StackPanel>
-            </ScrollViewer>
-
+                </Grid>
+            </Grid>
         </Grid>
 
         <StatusBar Grid.Row="1"/>

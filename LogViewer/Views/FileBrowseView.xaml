@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
-             d:DesignHeight="400" d:DesignWidth="180">
+             d:DesignHeight="400" d:DesignWidth="178">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -14,28 +14,32 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Button Grid.Row="0" x:Name="drawSpectra" Cursor="Hand" Background="#202020" Command="{Binding LoadSpectraFileCommand}">
+        <Button Grid.Row="0" x:Name="drawSpectra" Cursor="Hand" Background="#202020" 
+                Command="{Binding LoadSpectraFileCommand}" BorderBrush="{x:Null}">
             <StackPanel>
                 <Image Source="/LogViewer;component/Images/Spec.png" Width="50" Height="50" Stretch="Fill"/>
                 <TextBlock Text="Load Spectra Files" Margin="0,5,0,0" HorizontalAlignment="Center" Foreground="#FFF" FontSize="16"/>
             </StackPanel>
         </Button>
 
-        <Button Grid.Row="1" x:Name="drawMicro" Cursor="Hand" Background="#202020" Command="{Binding LoadMicroFileCommand}">
+        <Button Grid.Row="1" x:Name="drawMicro" Cursor="Hand" Background="#202020"
+                Command="{Binding LoadMicroFileCommand}" BorderBrush="{x:Null}">
             <StackPanel>
                 <Image Source="/LogViewer;component/Images/Micro.png" Width="50" Height="50" Stretch="Fill" />
                 <TextBlock Text="Load Microscopy Files" Margin="0,5,0,0" HorizontalAlignment="Center" Foreground="White" FontSize="16"/>
             </StackPanel>
         </Button>
 
-        <Button Grid.Row="2" x:Name="drawData" Cursor="Hand" Background="#202020" Command="{Binding LoadDataFileCommand}">
+        <Button Grid.Row="2" x:Name="drawData" Cursor="Hand" Background="#202020"
+                Command="{Binding LoadDataFileCommand}" BorderBrush="{x:Null}">
             <StackPanel>
                 <Image Source="/LogViewer;component/Images/Data.png" Width="50" Height="50" Stretch="Fill" />
                 <TextBlock Text="Load Data Files" Margin="0,5,0,0" HorizontalAlignment="Center" Foreground="#FFF" FontSize="16"/>
             </StackPanel>
         </Button>
 
-        <Button Grid.Row="3" x:Name="drawUS" Cursor="Hand" Background="#202020" Command="{Binding LoadUltraFileCommand}">
+        <Button Grid.Row="3" x:Name="drawUS" Cursor="Hand" Background="#202020"
+                Command="{Binding LoadUltraFileCommand}" BorderBrush="{x:Null}">
             <StackPanel>
                 <Image Source="/LogViewer;component/Images/US.png" Width="50" Height="50" Stretch="Fill" />
                 <TextBlock Text="Load Ultrasonic Files" Margin="0,5,0,0" HorizontalAlignment="Center" Foreground="White" FontSize="16"/>

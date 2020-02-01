@@ -1,9 +1,11 @@
 ﻿using LiveCharts;
 using LiveCharts.Configurations;
 using LiveCharts.Defaults;
+using LiveCharts.Helpers;
 using LiveCharts.Wpf;
 using System;
-using System.Windows.Media;
+using System.Collections.Generic;
+using System.Windows;
 
 namespace LogViewer.ViewModels
 {
@@ -21,152 +23,196 @@ namespace LogViewer.ViewModels
             }
         }
 
-        public ChartValues<DateTimePoint> SpectraTimes
+        public ScatterSeries SpectraSeries
+        {
+            get { return _spectraSeries; }
+            private set
+            {
+                _spectraSeries = value;
+                RaisePropertyChanged("SpectraSeries");
+            }
+        }
+
+        public ScatterSeries MicroSeries
+        {
+            get { return _microSeries; }
+            private set
+            {
+                _microSeries = value;
+                RaisePropertyChanged("MicroSeries");
+            }
+        }
+
+        public ScatterSeries DataSeries
+        {
+            get { return _dataSeries; }
+            private set
+            {
+                _dataSeries = value;
+                RaisePropertyChanged("DataSeries");
+            }
+        }
+
+        public ScatterSeries UltraSeries
+        {
+            get { return _ultraSeries; }
+            private set
+            {
+                _ultraSeries = value;
+                RaisePropertyChanged("UltraSeries");
+            }
+        }
+
+        public List<Point> SpectraTimes
         {
             get { return _spectraTimes; }
-            private set
+            set
             {
                 _spectraTimes = value;
-                RaisePropertyChanged("SpectraTimes");
+                if(SpectraSeries == null)
+                {
+                    SpectraSeries = CreateSeriesData("Spectra", SpectraTimes);
+                    SeriesCollection.Add(SpectraSeries);
+                }
+                else
+                {
+                    SpectraSeries.Values = _spectraTimes.AsChartValues();
+                }
             }
         }
 
-        public ChartValues<DateTimePoint> MicroTimes
+        public List<Point> MicroTimes
         {
             get { return _microTimes; }
-            private set
+            set
             {
                 _microTimes = value;
-                RaisePropertyChanged("MicroTimes");
+                if (MicroSeries == null)
+                {
+                    MicroSeries = CreateSeriesData("Microscopy", MicroTimes);
+                    SeriesCollection.Add(MicroSeries);
+                }
+                else
+                {
+                    MicroSeries.Values = _microTimes.AsChartValues();
+                }
             }
         }
 
-        public ChartValues<DateTimePoint> DataTimes
+        public List<Point> DataTimes
         {
             get { return _dataTimes; }
-            private set
+            set
             {
                 _dataTimes = value;
-                RaisePropertyChanged("DataTimes");
+                if (DataSeries == null)
+                {
+                    DataSeries = CreateSeriesData("Data", DataTimes);
+                    SeriesCollection.Add(DataSeries);
+                }
+                else
+                {
+                    DataSeries.Values = _dataTimes.AsChartValues();
+                }
             }
         }
 
-        public ChartValues<DateTimePoint> UltraTimes
+        public List<Point> UltraTimes
         {
             get { return _ultraTimes; }
-            private set
+            set
             {
                 _ultraTimes = value;
-                RaisePropertyChanged("UltraTimes");
+                if (UltraSeries == null)
+                {
+                    UltraSeries = CreateSeriesData("Ultrasonic", UltraTimes);
+                    SeriesCollection.Add(UltraSeries);
+                }
+                else
+                {
+                    UltraSeries.Values = _ultraTimes.AsChartValues();
+                }
             }
         }
 
         #endregion
 
-        ChartValues<DateTimePoint> _spectraTimes;
-        ChartValues<DateTimePoint> _microTimes;
-        ChartValues<DateTimePoint> _dataTimes;
-        ChartValues<DateTimePoint> _ultraTimes;
+        #region Private Fields
 
-        //LineSeries[] lineSeries;
+        ScatterSeries _spectraSeries;
+        ScatterSeries _microSeries;
+        ScatterSeries _dataSeries;
+        ScatterSeries _ultraSeries;
+
+        List<Point> _spectraTimes;
+        List<Point> _microTimes;
+        List<Point> _dataTimes;
+        List<Point> _ultraTimes;
+
+        #endregion
 
         public TimelineVM(MainWindowVM parent)
         {
             _parent = parent; // Provide access to parent ViewModel
 
-            // Allow view to range from 5 min to 12 hours
-            MinRangeX = TimeSpan.FromMinutes(5).Ticks;
-            MaxRangeX = TimeSpan.FromDays(0.5).Ticks;
-
-            MinX = Auto;
-            MaxX = Auto;
+            ResetZoom();
 
             TitleX = "Date / Time";
             TitleY = "";
 
+            LabelsY = new List<string> { "Ultrasonic", "Data", "Microscopy", "Spectra" };
+
+            Tooltip = new DefaultTooltip();
+            LegendLoc = LegendLocation.None;
+
+            ZoomType = ZoomingOptions.None;
+            PanType  = PanningOptions.X;
+
             UsingTimeAxis = true;
+            SetDayView();
 
-            SetHourView();
-
-            //lineSeries = new LineSeries[4];
-
-            SpectraTimes = new ChartValues<DateTimePoint>
+            SeriesCollection = new SeriesCollection
             {
-                new DateTimePoint(DateTime.Parse("01/07/2019 00:08:39"), 3),
-                new DateTimePoint(DateTime.Parse("01/07/2019 01:17:08"), 3),
-                new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 3)
+                Configuration = Mappers.Xy<Point>()
+                        .X(value => value.X)
+                        .Y(value => value.Y)
             };
-
-            //MicroTimes = new ChartValues<DateTimePoint> 
-            //{
-            //    new DateTimePoint(DateTime.Parse("01/07/2019 00:08:39"), 2),
-            //    new DateTimePoint(DateTime.Parse("01/07/2019 01:17:08"), 2),
-            //    new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 2)
-            //};
-
-            //DataTimes  = new ChartValues<DateTimePoint> 
-            //{
-            //    new DateTimePoint(DateTime.Parse("01/07/2019 00:08:39"), 1),
-            //    new DateTimePoint(DateTime.Parse("01/07/2019 01:17:08"), 1),
-            //    new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 1)
-            //};
-
-            //UltraTimes = new ChartValues<DateTimePoint> 
-            //{
-            //    new DateTimePoint(DateTime.Parse("01/07/2019 00:08:39"), 0),
-            //    new DateTimePoint(DateTime.Parse("01/07/2019 01:17:08"), 0),
-            //    new DateTimePoint(DateTime.Parse("01/07/2019 02:25:37"), 0)
-            //};
-
-
-            MicroTimes = new ChartValues<DateTimePoint>
-            {
-            };
-
-            DataTimes = new ChartValues<DateTimePoint>
-            {
-            };
-
-            UltraTimes = new ChartValues<DateTimePoint>
-            {
-            };
-
-            //CreateSeries("Spectra", SpectraTimes, 3);
-            //CreateSeries("Microscopy", MicroTimes, 2);
-            //CreateSeries("Data", DataTimes, 1);
-            //CreateSeries("Ultrasonic", UltraTimes, 0);
-
-            //var mapperConfig = Mappers.Xy<DateTimePoint>()
-            //    .X(val => val.DateTime.Ticks)
-            //    .Y(val => val.Value);
-
-            //SeriesCollection = new SeriesCollection(mapperConfig) { lineSeries[0], lineSeries[1], lineSeries[2], lineSeries[3] };
-            //SeriesCollection = new SeriesCollection(mapperConfig) { lineSeries[3] };
-
         }
 
-        //void CreateSeries(string title, ChartValues<DateTimePoint> points, int index)
-        //{
-        //    lineSeries[index] = new LineSeries
-        //    {
-        //        Title = title,
-        //        Values = points,
-        //        StrokeThickness = 0,
-        //        Stroke = Brushes.Transparent,
-        //        Fill = Brushes.Transparent,
-        //        PointGeometrySize = 5,
-        //        //PointForeground = Brushes.CornflowerBlue
-        //    };
-        //}
-        public override void PlotData()
+        private ScatterSeries CreateSeriesData(string seriesTitle, List<Point> points)
         {
+            var newSeries = new ScatterSeries
+            {
+                Title = seriesTitle,
+                Values = points.AsChartValues(),
+                MinPointShapeDiameter = 2,
+                MaxPointShapeDiameter = 10,
+                DataLabels = false
+            };
+
+            return newSeries;
         }
 
         public override void ResetZoom()
         {
+            MinX = Auto;
+            MaxX = Auto;
+            MinY = 0;
+            MaxY = 3;
+
+            // Allow view to range from 5 min to 12 hours
+            MinRangeX = TimeSpan.FromMinutes(5).Ticks;
+            MaxRangeX = TimeSpan.FromDays(0.5).Ticks;
+            MinRangeY = Auto;
+            MaxRangeY = Auto;
         }
 
         public override void ShowFilters()
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void PlotData()
         {
             throw new NotImplementedException();
         }

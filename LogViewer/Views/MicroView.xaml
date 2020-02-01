@@ -7,8 +7,8 @@
              x:Class="LogViewer.Views.MicroView"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
-             Background="#FF202020" MinWidth="400" MinHeight="250" MaxWidth="1000"
-             Margin="10 10 10 20" Padding="5">
+             Background="#FF202020"
+             Margin="5">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -42,8 +42,8 @@
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Command ="{Binding PlotDataCommand}"      Content="Plot Data"   Margin="0 5 0 0"/>
-            <Button Command ="{Binding ClearAllDataCommand}"  Content="Clear All"          Margin="30 5 0 0"/>
-            <Button Command ="{Binding ShowFiltersCommand}"   Content="Filters" Background="#FF1A4B7C" />
+            <Button Command ="{Binding ClearAllDataCommand}"  Content="Clear All"   Margin="30 5 0 0"/>
+            <Button Command ="{Binding ShowFiltersCommand}"   Content="Filters" Background="#FF1A4B7C" Margin="30 5 0 0"/>
         </StackPanel>
 
     </Grid>

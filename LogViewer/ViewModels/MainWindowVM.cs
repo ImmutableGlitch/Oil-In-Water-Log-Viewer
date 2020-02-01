@@ -2,19 +2,15 @@
 using Microsoft.Win32;
 using LogViewer.Models;
 using System;
-using LiveCharts.Defaults;
 using System.Collections.Generic;
 using System.Windows;
 using System.Diagnostics;
-using System.Threading.Tasks;
 
 namespace LogViewer.ViewModels
 {
     class MainWindowVM : Bindable
     {
         /* TODO:
-         * 
-         * Create Default Chart in xaml!
          * 
          * Full Parse and validation of each Log type!
          * 
@@ -26,11 +22,6 @@ namespace LogViewer.ViewModels
          * Change filter options before showing fileBrowser dialog
          * 
          * Validate selected files for correct type
-         * 
-         * Make use of async tasks, loading bar with amount of files
-         * processed out of total?
-         * 
-         * Make use of slide in metro panels
          * 
          * Toggle command availability during tasks
          * 
@@ -227,8 +218,7 @@ namespace LogViewer.ViewModels
             {
                 SpectraVM.SpectraLogs.Clear();
 
-                TimelineVM.SpectraTimes.Clear();
-                var timeArray = new List<DateTimePoint>();
+                var timeArray = new List<Point>();
 
                 Console.WriteLine("Starting to parse {0} files...", fileBrowser.FileNames.Length);
                 var timer = Stopwatch.StartNew();
@@ -237,16 +227,14 @@ namespace LogViewer.ViewModels
                     {
                         var temp = new SpectraLog(file);
 
-                        timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 3));
+                        timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 3));
                         SpectraVM.SpectraLogs.Add(temp);
                     }
 
                 timer.Stop();
                 Console.WriteLine("Parsing complete. {0}ms", timer.ElapsedMilliseconds);
 
-                // Performance improvement based on https://lvcharts.net/App/examples/v1/wpf/Performance%20Tips
-                TimelineVM.SpectraTimes.AddRange(timeArray);
-                //TimelineVM.ZoomResetCommand.Action.Invoke();
+                TimelineVM.SpectraTimes = timeArray;
 
                 SpectraChartVisible = Visibility.Visible;
             }
@@ -257,24 +245,24 @@ namespace LogViewer.ViewModels
             if (fileBrowser.ShowDialog() == true)
             {
                 MicroVM.MicroLogs.Clear();
-                TimelineVM.UltraTimes.Clear();
 
-                var timeArray = new List<DateTimePoint>();
+                var timeArray = new List<Point>();
+
                 Console.WriteLine("Starting to parse {0} files...", fileBrowser.FileNames.Length);
                 var timer = Stopwatch.StartNew();
 
-                foreach (var file in fileBrowser.FileNames)
-                {
-                    var temp = new MicroLog(file);
+                    foreach (var file in fileBrowser.FileNames)
+                    {
+                        var temp = new MicroLog(file);
 
-                    timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 2));
-                    MicroVM.MicroLogs.Add(temp);
-                }
+                        timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 2));
+                        MicroVM.MicroLogs.Add(temp);
+                    }
 
                 timer.Stop();
                 Console.WriteLine("Parsing complete. {0}ms", timer.ElapsedMilliseconds);
 
-                TimelineVM.MicroTimes.AddRange(timeArray);
+                TimelineVM.MicroTimes = timeArray;
 
                 MicroChartVisible = Visibility.Visible;
             }
@@ -285,24 +273,24 @@ namespace LogViewer.ViewModels
             if (fileBrowser.ShowDialog() == true)
             {
                 DataVM.DataLogs.Clear();
-                TimelineVM.DataTimes.Clear();
 
-                var timeArray = new List<DateTimePoint>();
+                var timeArray = new List<Point>();
+
                 Console.WriteLine("Starting to parse {0} files...", fileBrowser.FileNames.Length);
                 var timer = Stopwatch.StartNew();
 
-                foreach (var file in fileBrowser.FileNames)
-                {
-                    var temp = new DataLog(file);
+                    foreach (var file in fileBrowser.FileNames)
+                    {
+                        var temp = new DataLog(file);
 
-                    timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 1));
-                    DataVM.DataLogs.Add(temp);
-                }
+                        timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 1));
+                        DataVM.DataLogs.Add(temp);
+                    }
 
                 timer.Stop();
                 Console.WriteLine("Parsing complete. {0}ms", timer.ElapsedMilliseconds);
 
-                TimelineVM.DataTimes.AddRange(timeArray);
+                TimelineVM.DataTimes = timeArray;
 
                 DataChartVisible = Visibility.Visible;
             }
@@ -313,24 +301,24 @@ namespace LogViewer.ViewModels
             if (fileBrowser.ShowDialog() == true)
             {
                 UltraVM.UltraLogs.Clear();
-                TimelineVM.UltraTimes.Clear();
 
-                var timeArray = new List<DateTimePoint>();
+                var timeArray = new List<Point>();
+
                 Console.WriteLine("Starting to parse {0} files...", fileBrowser.FileNames.Length);
                 var timer = Stopwatch.StartNew();
 
-                foreach (var file in fileBrowser.FileNames)
-                {
-                    var temp = new UltraLog(file);
+                    foreach (var file in fileBrowser.FileNames)
+                    {
+                        var temp = new UltraLog(file);
 
-                    timeArray.Add(new DateTimePoint(temp.DateTimeCreated, 0));
-                    UltraVM.UltraLogs.Add(temp);
-                }
+                        timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 0));
+                        UltraVM.UltraLogs.Add(temp);
+                    }
 
                 timer.Stop();
                 Console.WriteLine("Parsing complete. {0}ms", timer.ElapsedMilliseconds);
 
-                TimelineVM.UltraTimes.AddRange(timeArray);
+                TimelineVM.UltraTimes = timeArray;
 
                 UltraChartVisible = Visibility.Visible;
             }
