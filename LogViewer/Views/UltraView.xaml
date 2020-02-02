@@ -10,6 +10,15 @@
              Background="#FF202020"
              Margin="5">
 
+    <UserControl.Resources>
+        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource MetroButton}">
+            <Setter Property="BorderBrush" Value="{x:Null}" />
+            <Setter Property="MinHeight"   Value="18"  />
+            <Setter Property="Height"      Value="18"  />
+            <Setter Property="Padding"     Value="5 0" />
+        </Style>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -21,10 +30,9 @@
         <local:CustomChart/>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
-            <Button Command ="{Binding PlotDataCommand}"  Content="Plot Data"   Margin="0 5 0 0"/>
-            <Button Command ="{Binding ClearAllDataCommand}"    Content="Clear All"          Margin="30 5 0 0"/>
-            <Button Command ="{Binding ZoomResetCommand}"       Content="Reset Zoom"         Margin="30 5 0 0"/>
-            <Button Command ="{Binding ShowFiltersCommand}"     Content="Filters" Background="#FF1A4B7C" Margin="30 5 0 0"/>
+            <Button Command ="{Binding PlotDataCommand}"  Content="Plot Data"   Margin="0 5 0 0"  Background="#FF2A9B25" />
+            <Button Command ="{Binding ZoomResetCommand}"       Content="Reset Zoom"         Margin="5 5 0 0"/>
+            <Button Command ="{Binding ShowFiltersCommand}"     Content="Filters" Background="#FF1A4B7C" Margin="5 5 0 0"/>
         </StackPanel>
 
     </Grid>

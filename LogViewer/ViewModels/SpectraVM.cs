@@ -133,6 +133,8 @@ namespace LogViewer.ViewModels
         {
             if (SpectraLogs.Count > 0)
             {
+                SeriesCollection.Clear();
+
                 switch (SelectedDisplayMode)
                 {
                     case "Wavelength":
@@ -156,6 +158,7 @@ namespace LogViewer.ViewModels
                 }
 
                 Console.WriteLine("Spectra Log - Series Plotted!");
+                ResetZoom();
             }
 
         }

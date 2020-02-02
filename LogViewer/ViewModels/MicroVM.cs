@@ -55,6 +55,7 @@ namespace LogViewer.ViewModels
                 //CreateSeriesData(item.DataPoints);
                 //SeriesCollection.Add(DataSeries);
             }
+            ResetZoom();
         }
 
         public override void ResetZoom()

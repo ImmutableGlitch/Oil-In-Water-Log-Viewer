@@ -107,6 +107,7 @@ namespace LogViewer.ViewModels
             }
 
             Console.WriteLine("Data Log - Series Plotted!");
+            ResetZoom();
         }
 
         public override void ResetZoom()

@@ -11,10 +11,17 @@
         mc:Ignorable="d"
         Title="Advanced Sensors Log Viewer" 
         MinHeight="475" MinWidth="1000" Height="720" Width="1000" 
-        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized" ResizeMode="CanResizeWithGrip"
         Icon="/Images/AS_icon.ico" IconScalingMode="ScaleDownLargerFrame"
         WindowButtonCommandsOverlayBehavior="Never">
 
+    <metro:MetroWindow.RightWindowCommands>
+        <metro:WindowCommands>
+            <Button Content="Toggle File Browse" Click="ToggleFileBrowseView" />
+            <Button Content="Toggle Timeline"    Click="ToggleTimelineView"/>
+            <!--<Button Content="Toggle Spectra"     Click="ToggleSpectraView"/>-->
+        </metro:WindowCommands>
+    </metro:MetroWindow.RightWindowCommands>
 
     <metro:MetroWindow.Flyouts>
         <metro:FlyoutsControl x:Name="flyoutsControl">
@@ -90,7 +97,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <v:FileBrowseView Grid.Column="0"/>
+            <v:FileBrowseView x:Name="FileBrowseView" Grid.Column="0"/>
 
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
@@ -100,11 +107,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 
-                <v:TimelineView Grid.Row="0" DataContext="{Binding TimelineVM}"
-                                Visibility="{Binding Path=DataContext.TimeChartVisible,
-                                                Mode=OneWay,
-                                                RelativeSource={RelativeSource FindAncestor,
-                                                AncestorType={x:Type local:MainWindow}}}"/>
+                <v:TimelineView x:Name="TimelineView" Grid.Row="0" DataContext="{Binding TimelineVM}" />
 
                 <Grid Grid.Row="1">
                     <Grid.RowDefinitions>
@@ -117,7 +120,7 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <v:SpectraView Grid.Row="0" Grid.Column="0"
+                    <v:SpectraView x:Name="SpectraView" Grid.Row="0" Grid.Column="0"
                                    DataContext="{Binding SpectraVM}" 
                                    Visibility="{Binding Path=DataContext.SpectraChartVisible,
                                                 Mode=OneWay,

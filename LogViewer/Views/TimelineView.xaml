@@ -13,8 +13,16 @@
              Padding="5"
              Background="#FF202020">
 
+
     <UserControl.Resources>
         <helper:TicksConverter x:Key="ConvertTicks"/>
+        
+        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource MetroButton}">
+            <Setter Property="BorderBrush" Value="{x:Null}" />
+            <Setter Property="MinHeight"   Value="18"  />
+            <Setter Property="Height"      Value="18"  />
+            <Setter Property="Padding"     Value="5 0" />
+        </Style>
     </UserControl.Resources>
 
     <Grid>

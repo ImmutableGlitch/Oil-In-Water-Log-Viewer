@@ -69,6 +69,7 @@ namespace LogViewer.ViewModels
             set
             {
                 _spectraTimes = value;
+
                 if(SpectraSeries == null)
                 {
                     SpectraSeries = CreateSeriesData("Spectra", SpectraTimes);
@@ -78,6 +79,8 @@ namespace LogViewer.ViewModels
                 {
                     SpectraSeries.Values = _spectraTimes.AsChartValues();
                 }
+
+                ResetZoom();
             }
         }
 
@@ -87,6 +90,7 @@ namespace LogViewer.ViewModels
             set
             {
                 _microTimes = value;
+
                 if (MicroSeries == null)
                 {
                     MicroSeries = CreateSeriesData("Microscopy", MicroTimes);
@@ -96,6 +100,8 @@ namespace LogViewer.ViewModels
                 {
                     MicroSeries.Values = _microTimes.AsChartValues();
                 }
+
+                ResetZoom();
             }
         }
 
@@ -105,6 +111,7 @@ namespace LogViewer.ViewModels
             set
             {
                 _dataTimes = value;
+
                 if (DataSeries == null)
                 {
                     DataSeries = CreateSeriesData("Data", DataTimes);
@@ -114,6 +121,8 @@ namespace LogViewer.ViewModels
                 {
                     DataSeries.Values = _dataTimes.AsChartValues();
                 }
+
+                ResetZoom();
             }
         }
 
@@ -123,6 +132,7 @@ namespace LogViewer.ViewModels
             set
             {
                 _ultraTimes = value;
+
                 if (UltraSeries == null)
                 {
                     UltraSeries = CreateSeriesData("Ultrasonic", UltraTimes);
@@ -132,6 +142,8 @@ namespace LogViewer.ViewModels
                 {
                     UltraSeries.Values = _ultraTimes.AsChartValues();
                 }
+
+                ResetZoom();
             }
         }
 
