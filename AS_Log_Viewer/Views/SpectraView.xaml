@@ -1,0 +1,43 @@
+﻿<UserControl x:Class="LogViewer.Views.SpectraView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:LogViewer.Views"
+             xmlns:H="clr-namespace:LogViewer.Helper"
+             mc:Ignorable="d" 
+             d:DesignHeight="200" d:DesignWidth="600"
+             Background="#FF202020"
+             Margin="5">
+
+    <UserControl.Resources>
+        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource MetroButton}">
+            <!--<Setter Property="BorderBrush" Value="{x:Null}" />-->
+            <!--<Setter Property="MinHeight"   Value="18"  />-->
+            <!--<Setter Property="Height"      Value="18"  />-->
+            <Setter Property="Padding"     Value="5 0" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <local:CustomChart Grid.Row="0"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" H:MarginSetter.Margin="2">
+
+            <Button Command="{Binding PlotDataCommand}"  Content="Plot Data" Background="#FF2A9B25" />
+            <Button Command="{Binding ZoomResetCommand}" Content="Reset Zoom" />
+
+            <ComboBox Height="18" MinHeight="18" FontSize="10"
+                      SelectedItem ="{Binding SelectedDisplayMode}"    
+                      ItemsSource="{Binding DisplayModes}"  />
+
+            <Button Command="{Binding ShowFlyoutCommand}" Content="Filters" Background="#FF1A4B7C" BorderBrush="{x:Null}" />
+
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,143 @@
+﻿<METRO:MetroWindow x:Class="LogViewer.Views.MainWindowView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        
+        xmlns:METRO="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:M="clr-namespace:LogViewer.Models"
+        xmlns:V="clr-namespace:LogViewer.Views"
+        xmlns:VM="clr-namespace:LogViewer.ViewModels"
+        xmlns:H="clr-namespace:LogViewer.Helper"
+                   
+        mc:Ignorable="d"
+        Title="Log Viewer"
+        MinHeight="475" MinWidth="1000" Height="720" Width="1000"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        ResizeMode="CanResizeWithGrip" WindowButtonCommandsOverlayBehavior="Never"
+        Icon="/Images/AS_icon.ico" IconScalingMode="ScaleDownLargerFrame">
+
+    <!--<Window.DataContext>-->
+    <!--<VM:-->
+    <!--</Window.DataContext>-->
+
+    <!--Commands in title bar to toggle visibility of charts/views-->
+    <METRO:MetroWindow.RightWindowCommands>
+        <METRO:WindowCommands>
+            <Button Content="Console Window"    Click="ToggleConsoleView" />
+            <Button Content="File Browser"      Click="ToggleFileBrowseView" />
+            <Button Content="Timeline"          Click="ToggleTimelineView"/>
+            <Button Content="Spectra Chart"     Click="ToggleSpectraView"/>
+            <Button Content="Micro Chart"       Click="ToggleMicroView"/>
+            <Button Content="Data Chart"        Click="ToggleDataView"/>
+            <Button Content="Ultra Chart"       Click="ToggleUltraView"/>
+        </METRO:WindowCommands>
+    </METRO:MetroWindow.RightWindowCommands>
+
+    <METRO:MetroWindow.Flyouts>
+        <METRO:FlyoutsControl Name="flyoutsControl">
+
+            <METRO:Flyout Header="Spectra Logs" Position="Right" Theme="Accent" IsOpen="{Binding SpectraVM.SpectraFlyoutVisible}">
+                <Grid Width="400" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="SpectraFlyout" />
+                    </StackPanel>
+                </Grid>
+            </METRO:Flyout>
+
+            <METRO:Flyout Header="Microscopy Logs" Position="Right" Theme="Accent" IsOpen="{Binding MicroVM.MicroFlyoutVisible}">
+                <Grid Width="400" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="MicroFlyout" />
+                    </StackPanel>
+                </Grid>
+            </METRO:Flyout>
+
+            <METRO:Flyout Header="Data Logs" Position="Right" Theme="Accent" IsOpen="{Binding DataVM.DataFlyoutVisible}">
+                <V:DataFlyoutView />
+            </METRO:Flyout>
+
+            <METRO:Flyout Header="Ultrasonic Logs" Position="Right" Theme="Accent" IsOpen="{Binding UltraVM.UltraFlyoutVisible}">
+                <Grid Width="400" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="UltraFlyout" />
+                    </StackPanel>
+                </Grid>
+            </METRO:Flyout>
+
+            <METRO:Flyout Header="Console" Position="Bottom" Theme="Accent" IsOpen="{Binding ConsoleFlyoutVisible}">
+                <V:ConsoleView x:Name="CustomConsole"/>
+            </METRO:Flyout>
+        </METRO:FlyoutsControl>
+    </METRO:MetroWindow.Flyouts>
+
+    <!--MainWindow content-->
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Main Content -->
+            <RowDefinition Height="*" />
+            <!-- Resizeable footer toolbar -->
+            <RowDefinition Height="23"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <!-- File Browser -->
+                <ColumnDefinition Width="Auto"/>
+                <!-- Timeline and Charts -->
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <V:FileBrowseView x:Name="FileBrowseView" Grid.Column="0"/>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <!-- Timeline -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Charts -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <V:TimelineView x:Name="TimelineView" Grid.Row="0"
+                                DataContext="{Binding TimelineVM}"
+                                Visibility="{Binding Path=DataContext.TimeChartVisible,
+                                                Mode=OneWay,
+                                                RelativeSource={RelativeSource FindAncestor,
+                                                AncestorType={x:Type V:MainWindowView}}}"/>
+
+                <UniformGrid Grid.Row="1">
+                    <V:SpectraView x:Name="SpectraView"
+                                   DataContext="{Binding SpectraVM}" 
+                                   Visibility="{Binding Path=DataContext.SpectraChartVisible,
+                                                Mode=OneWay,
+                                                RelativeSource={RelativeSource FindAncestor,
+                                                AncestorType={x:Type V:MainWindowView}}}"/>
+
+                    <V:MicroView x:Name="MicroView"
+                                 DataContext="{Binding MicroVM}"
+                                 Visibility="{Binding Path=DataContext.MicroChartVisible,
+                                                Mode=OneWay,
+                                                RelativeSource={RelativeSource FindAncestor,
+                                                AncestorType={x:Type V:MainWindowView}}}"/>
+
+                    <V:DataView x:Name="DataView"
+                                DataContext="{Binding DataVM}"
+                                Visibility="{Binding Path=DataContext.DataChartVisible,
+                                                Mode=OneWay,
+                                                RelativeSource={RelativeSource FindAncestor,
+                                                AncestorType={x:Type V:MainWindowView}}}"/>
+
+                    <V:UltraView x:Name="UltraView"
+                                 DataContext="{Binding UltraVM}" 
+                                 Visibility="{Binding Path=DataContext.UltraChartVisible,
+                                                Mode=OneWay,
+                                                RelativeSource={RelativeSource FindAncestor,
+                                                AncestorType={x:Type V:MainWindowView}}}"/>
+                </UniformGrid>
+            </Grid>
+        </Grid>
+
+        <StatusBar Grid.Row="1"/>
+
+    </Grid>
+</METRO:MetroWindow>

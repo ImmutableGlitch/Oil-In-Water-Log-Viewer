@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="LogViewer.Views.CustomChart"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" DataContextChanged="UserControl_DataContextChanged">
+    
+    <Grid>
+        <lvc:CartesianChart x:Name="Chart" Grid.Row="0"
+                            DisableAnimations="True"
+                            Hoverable="True"
+                            Foreground="#FF007EB9"
+                            UpdaterTick="Chart_UpdaterTick"
+                            MouseDoubleClick="Chart_MouseDoubleClick"
+                            Series="{Binding SeriesCollection}"
+                            LegendLocation="{Binding LegendLoc}"
+                            DataTooltip="{Binding Tooltip}"
+                            Zoom="{Binding ZoomType}"
+                            Pan="{Binding PanType}"
+                            ZoomingSpeed="0.95">
+
+            <lvc:CartesianChart.AxisX>
+                <lvc:Axis Name="X"
+                          Title="{Binding TitleX}"
+                          Labels="{Binding LabelsX}"
+                          MinValue="{Binding MinX, Mode=TwoWay}"
+                          MaxValue="{Binding MaxX, Mode=TwoWay}"
+                          MinRange="{Binding MinRangeX}"
+                          MaxRange="{Binding MaxRangeX}"
+                          DisableAnimations="True"
+                          Unit="{Binding UnitsX}"
+                          LabelFormatter="{Binding Formatter}">
+                    <lvc:Axis.Separator>
+                        <lvc:Separator x:Name="Sep" StrokeThickness="1" StrokeDashArray="2" Stroke="#666" Step="{Binding StepX}" />
+                    </lvc:Axis.Separator>
+                </lvc:Axis>
+            </lvc:CartesianChart.AxisX>
+
+            <lvc:CartesianChart.AxisY>
+                <lvc:Axis Name="Y"
+                          Title="{Binding TitleY}"
+                          Labels="{Binding LabelsY}"
+                          MinValue="{Binding MinY, Mode=TwoWay}"
+                          MaxValue="{Binding MaxY, Mode=TwoWay}"
+                          MinRange="{Binding MinRangeY}"
+                          MaxRange="{Binding MaxRangeY}"
+                          DisableAnimations="True">
+                    <lvc:Axis.Separator>
+                        <lvc:Separator StrokeThickness="1" StrokeDashArray="2" Stroke="#666" />
+                    </lvc:Axis.Separator>
+                </lvc:Axis>
+            </lvc:CartesianChart.AxisY>
+        </lvc:CartesianChart>
+    </Grid>
+</UserControl>

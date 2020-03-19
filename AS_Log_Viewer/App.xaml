@@ -1,0 +1,24 @@
+﻿<Application x:Name="App"
+             x:Class="LogViewer.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:LogViewer"
+             xmlns:cc="clr-namespace:ConsoleControl.WPF;assembly=ConsoleControl.WPF"
+             Startup="Application_Startup">
+    
+    <Application.Resources>
+        <ResourceDictionary>
+            
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Colors.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/Blue.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/BaseDark.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <cc:ConsoleControl x:Key="GlobalConsoleControl" IsInputEnabled="False" Background="Black" Cursor="None" ScrollViewer.CanContentScroll="True" x:Shared="True" />
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
