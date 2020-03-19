@@ -80,58 +80,62 @@ namespace LogViewer.ViewModels
             // TOD: Need to pass enum to know what data to plot for X and for Y
             int rate = (int)Enum.Parse(typeof(SampleRateEnum), SelectedSampleRate);
 
-            // Arrays, for loop and AddRange used here for best performance
-            int numLogs = Logs.Count;
-            GLineSeries[] lines = new GLineSeries[numLogs];
-            PointCollection collection;
-
-            // For every log
-            for (int i = 0; i < numLogs; i++)
+            // TODO: implement a binary search to find all logs within plottable date range
+            var plottableLogs = new List<BaseLog>();
+            
+            foreach (DataLog log in Logs)
             {
-                var log = Logs[i] as DataLog;
-
-                int numPoints = log.Time.Count;
-                collection = new PointCollection(numPoints);
-
-                // Create an X,Y collection from data in current log
-                for (int j = 0; j < numPoints; j += rate)
+                if (log.DateTimeCreated.Ticks >= _parentVM.MinPlotDate)
                 {
-                    collection.Add(new Point((double)log.Time[j], (double)log.PPM[j]));
+                    if (log.DateTimeCreated.Ticks <= _parentVM.MaxPlotDate) 
+                        plottableLogs.Add(log);
+                    else
+                        break; // This List is sorted, so if current log is greater than MaxPlotDate then search is complete
                 }
-
-                // Create line using the X,Y data collection
-                lines[i] = new GLineSeries
-                {
-                    Title = log.DateTimeCreated.ToString(),
-                    Values = collection.AsGearedValues(),
-                    StrokeThickness = 1,
-                    Fill = Brushes.Transparent,
-                    PointGeometry = null,
-                    DataLabels = false
-                };
-
-                //FilterItems.Add(new SeriesFilter(lines[i], false)); // causing an issue here
             }
 
-            // Add all lines to chart
-            SeriesCollection.AddRange(lines);
+            // Arrays, for loop and AddRange used here for best performance
+            int numLogs = plottableLogs.Count;
+            if(numLogs > 0)
+            {
+                GLineSeries[] lines = new GLineSeries[numLogs];
+                PointCollection collection;
 
-            //((LineSeries)SeriesCollection[0]).Visibility = Visibility.Collapsed;
+                // For every log
+                for (int i = 0; i < numLogs; i++)
+                {
+                    var log = plottableLogs[i] as DataLog;
 
-            // Visibility has to be set after adding to the SeriesCollection
-            //for (int i = 0; i < numLogs; i++)
-            //{
-            //    var hideMe = SeriesCollection[i] as LineSeries;
-            //    hideMe.Visibility = Visibility.Collapsed;
-            //}
+                    int numPoints = log.Time.Count;
+                    collection = new PointCollection(numPoints);
+
+                    // Create an X,Y collection from data in current log
+                    for (int j = 0; j < numPoints; j += rate)
+                    {
+                        collection.Add(new Point((double)log.Time[j], (double)log.PPM[j]));
+                    }
+
+                    // Create line using the X,Y data collection
+                    lines[i] = new GLineSeries
+                    {
+                        Title = log.DateTimeCreated.ToString(),
+                        Values = collection.AsGearedValues(),
+                        StrokeThickness = 1,
+                        Fill = Brushes.Transparent,
+                        PointGeometry = null,
+                        DataLabels = false
+                    };
+                }
+
+                SeriesCollection.AddRange(lines); // Add all lines to chart
+            }
 
         }
 
-        public override void OnPlotRangeChanged()
+        public override void OnPlotRangeChanged(object source, EventArgs e)
         {
             SeriesCollection.Clear();
 
-            //if (Logs.Count > 0)
             CreateSeriesData();
 
             App.GlobalConsole.WriteOutput("Data Logs Plotted...\n", Colors.Gold);

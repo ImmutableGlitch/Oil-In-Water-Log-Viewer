@@ -15,7 +15,9 @@ namespace LogViewer.ViewModels
     class TimelineVM : BaseChartVM
     {
         #region Commands
+
         public RelayCommand UpdatePlotRangeCommand { get { return new RelayCommand(UpdatePlotRange); } }
+        
         #endregion
 
         #region Public Properties
@@ -327,10 +329,10 @@ namespace LogViewer.ViewModels
 
         private void UpdatePlotRange()
         {
-            _parentVM.MinPlotRange = SectionMin;
-            _parentVM.MaxPlotRange = SectionMax;
+            _parentVM.MinPlotDate = SectionMin;
+            _parentVM.MaxPlotDate = SectionMax;
 
-            _parentVM.UpdatePlotRange();
+            _parentVM.OnPlotRangeChanged();
         }
 
         public override void ShowFlyout()
@@ -338,7 +340,7 @@ namespace LogViewer.ViewModels
             throw new NotImplementedException();
         }
 
-        public override void OnPlotRangeChanged()
+        public override void OnPlotRangeChanged(object source, EventArgs e)
         {
             throw new NotImplementedException();
         }

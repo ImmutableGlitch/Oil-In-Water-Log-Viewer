@@ -28,6 +28,11 @@
         <V:CustomChart Grid.Row="0"/>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" H:MarginSetter.Margin="5">
+
+            <ComboBox Height="18" MinHeight="18" FontSize="10"
+                      SelectedItem ="{Binding SelectedDisplayMode}"    
+                      ItemsSource="{Binding DisplayModes}"  />
+            
             <Button Command="{Binding ZoomResetCommand}"  Content="Reset Zoom" />
             <Button Command="{Binding ShowFlyoutCommand}" Content="Data Log Options" Background="#FF781B14"/>
         </StackPanel>

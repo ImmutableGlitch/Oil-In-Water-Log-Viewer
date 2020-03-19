@@ -13,7 +13,6 @@ namespace LogViewer.ViewModels
     {
 
         #region Commands
-        public RelayCommand PlotDataCommand { get { return new RelayCommand(OnPlotRangeChanged); } }
         public RelayCommand ClearAllDataCommand { get { return new RelayCommand(ClearAllData); } }
         public RelayCommand ZoomResetCommand { get { return new RelayCommand(ResetZoom); } }
         public RelayCommand ShowFlyoutCommand { get { return new RelayCommand(ShowFlyout); } }
@@ -220,7 +219,7 @@ namespace LogViewer.ViewModels
         #endregion
 
 
-        public abstract void OnPlotRangeChanged();
+        public abstract void OnPlotRangeChanged(object source, EventArgs e);
 
         public void ClearAllData()
         {

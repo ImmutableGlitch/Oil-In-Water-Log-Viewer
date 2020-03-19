@@ -84,7 +84,7 @@ namespace LogViewer.ViewModels
                         .X(value => value.X)
                         .Y(value => value.Y);
 
-                    OnPlotRangeChanged();
+                    //OnPlotRangeChanged();
                     break;
 
                 case "Concentration":
@@ -104,7 +104,7 @@ namespace LogViewer.ViewModels
                         .X(val => (double)val.DateTime.Ticks)
                         .Y(val => val.Value);
 
-                    OnPlotRangeChanged();
+                    //OnPlotRangeChanged();
                     break;
 
                 default:
@@ -129,7 +129,7 @@ namespace LogViewer.ViewModels
             DataLabels = false
         };
 
-        public override void OnPlotRangeChanged()
+        public override void OnPlotRangeChanged(object source, EventArgs e)
         {
             if (Logs.Count > 0)
             {

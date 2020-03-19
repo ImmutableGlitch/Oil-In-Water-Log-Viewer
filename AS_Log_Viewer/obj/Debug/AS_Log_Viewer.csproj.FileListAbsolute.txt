@@ -52,3 +52,4 @@ E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_View
 E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\obj\Debug\AS_Log_Viewer.csproj.CopyComplete
 E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\obj\Debug\AS_Log_Viewer.exe
 E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\obj\Debug\AS_Log_Viewer.pdb
+E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\obj\Debug\AS_Log_Viewer.csprojAssemblyReference.cache

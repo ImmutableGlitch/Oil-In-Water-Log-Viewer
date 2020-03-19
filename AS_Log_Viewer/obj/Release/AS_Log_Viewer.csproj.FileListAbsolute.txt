@@ -18,7 +18,6 @@ E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_View
 E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\bin\Release\LiveCharts.Wpf.xml
 E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\bin\Release\MahApps.Metro.pdb
 E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\bin\Release\MahApps.Metro.xml
-E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\obj\Release\AS_Log_Viewer.csprojAssemblyReference.cache
 E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\obj\Release\Views\CustomChart.baml
 E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\obj\Release\Views\FileBrowseView.baml
 E:\Hobbies\Uni\Year Four\CSC3032_Project\solLogViewerAdvancedSensors\AS_Log_Viewer\obj\Release\Views\MicroView.baml

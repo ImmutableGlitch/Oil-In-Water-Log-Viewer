@@ -29,13 +29,11 @@
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" H:MarginSetter.Margin="2">
 
-            <Button Command="{Binding PlotDataCommand}"  Content="Plot Data" Background="#FF2A9B25" />
-            <Button Command="{Binding ZoomResetCommand}" Content="Reset Zoom" />
-
             <ComboBox Height="18" MinHeight="18" FontSize="10"
                       SelectedItem ="{Binding SelectedDisplayMode}"    
                       ItemsSource="{Binding DisplayModes}"  />
-
+            
+            <Button Command="{Binding ZoomResetCommand}" Content="Reset Zoom" />
             <Button Command="{Binding ShowFlyoutCommand}" Content="Filters" Background="#FF1A4B7C" BorderBrush="{x:Null}" />
 
         </StackPanel>

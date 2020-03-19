@@ -17,8 +17,17 @@ namespace LogViewer.ViewModels
          * Toggle command availability during tasks
          */
 
-        public delegate void PlotRangeChanged();
-        //public event PlotRangeChanged();
+        #region Events
+        
+        public delegate void PlotRangeChangedEventHandler(object source, EventArgs args);
+        public event PlotRangeChangedEventHandler PlotRangeChanged;
+
+        public virtual void OnPlotRangeChanged()
+        {
+            PlotRangeChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        #endregion
 
         #region Commands
 
@@ -140,23 +149,23 @@ namespace LogViewer.ViewModels
             }
         }
 
-        public double MinPlotRange
+        public double MinPlotDate
         {
-            get { return _minPlotRange; }
+            get { return _minPlotDate; }
             set
             {
-                _minPlotRange = value;
-                RaisePropertyChanged("MinPlotRange");
+                _minPlotDate = value;
+                RaisePropertyChanged("MinPlotDate");
             }
         }
 
-        public double MaxPlotRange
+        public double MaxPlotDate
         {
-            get { return _maxPlotRange; }
+            get { return _maxPlotDate; }
             set
             {
-                _maxPlotRange = value;
-                RaisePropertyChanged("MaxPlotRange");
+                _maxPlotDate = value;
+                RaisePropertyChanged("MaxPlotDate");
             }
         }
 
@@ -178,8 +187,8 @@ namespace LogViewer.ViewModels
 
         bool _consoleFlyoutVisible = false;
 
-        double _minPlotRange;
-        double _maxPlotRange;
+        double _minPlotDate;
+        double _maxPlotDate;
 
         readonly OpenFileDialog fileBrowser = new OpenFileDialog
         {
@@ -191,18 +200,10 @@ namespace LogViewer.ViewModels
         public MainWindowVM()
         {
             TimelineVM = new TimelineVM(this);
-            SpectraVM = new SpectraVM(this);
-            MicroVM = new MicroVM(this);
-            DataVM = new DataVM(this);
-            UltraVM = new UltraVM(this);
-        }
-
-        internal void UpdatePlotRange()
-        {
-            //SpectraVM  = new SpectraVM(this);
-            //MicroVM    = new MicroVM(this);
-            DataVM.OnPlotRangeChanged();
-            //UltraVM    = new UltraVM(this);
+            SpectraVM  = new SpectraVM(this);  PlotRangeChanged += SpectraVM.OnPlotRangeChanged;
+            MicroVM    = new MicroVM(this);    PlotRangeChanged += MicroVM.OnPlotRangeChanged;
+            DataVM     = new DataVM(this);     PlotRangeChanged += DataVM.OnPlotRangeChanged;
+            UltraVM    = new UltraVM(this);    PlotRangeChanged += UltraVM.OnPlotRangeChanged;
         }
 
         private void LoadSpectraFile()

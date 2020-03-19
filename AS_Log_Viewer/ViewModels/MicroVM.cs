@@ -8,6 +8,7 @@ using LogViewer.Models;
 using System.Collections.ObjectModel;
 using System.Collections.Generic;
 using LiveCharts.Geared;
+using System;
 
 namespace LogViewer.ViewModels
 {
@@ -48,7 +49,7 @@ namespace LogViewer.ViewModels
             DataLabels = false
         };
 
-        public override void OnPlotRangeChanged()
+        public override void OnPlotRangeChanged(object source, EventArgs e)
         {
             SeriesCollection.Clear();
 
