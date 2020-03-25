@@ -4,6 +4,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:LogViewer"
              xmlns:cc="clr-namespace:ConsoleControl.WPF;assembly=ConsoleControl.WPF"
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
              Startup="Application_Startup">
     
     <Application.Resources>

@@ -41,8 +41,8 @@
                             Series="{Binding SeriesCollection}"
                             LegendLocation="{Binding LegendLoc}"
                             DataTooltip="{Binding Tooltip}"
-                            Zoom="{Binding ZoomType}"
-                            Pan="{Binding PanType}"
+                            Zoom="{Binding ZoomingMode}"
+                            Pan="{Binding PanningMode}"
                             ZoomingSpeed="0.95">
 
             <lvc:CartesianChart.AxisX>

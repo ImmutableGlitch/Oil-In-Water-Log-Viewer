@@ -204,6 +204,46 @@ namespace LogViewer.ViewModels
             MicroVM    = new MicroVM(this);    PlotRangeChanged += MicroVM.OnPlotRangeChanged;
             DataVM     = new DataVM(this);     PlotRangeChanged += DataVM.OnPlotRangeChanged;
             UltraVM    = new UltraVM(this);    PlotRangeChanged += UltraVM.OnPlotRangeChanged;
+
+            AutoLoadDataFiles();
+        }
+
+        private void AutoLoadDataFiles()
+        {
+            DataVM.Logs.Clear();
+            var timeArray = new List<Point>();
+            DataLog temp;
+
+            var FileNames = new List<string>()
+            {
+                @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\huskey data logs\Small selection\28_Feb_19-12_00_00_Thu_OIW_Data.csv",
+                @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\huskey data logs\Small selection\01_Feb_19-00_00_00_Fri_OIW_Data.csv",
+                @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\huskey data logs\Small selection\01_Feb_19-12_00_00_Fri_OIW_Data.csv",
+                @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\huskey data logs\Small selection\10_Feb_19-00_00_00_Sun_OIW_Data.csv",
+                @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\huskey data logs\Small selection\10_Feb_19-12_00_00_Sun_OIW_Data.csv",
+                @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\huskey data logs\Small selection\10_Mar_19-00_00_00_Sun_OIW_Data.csv",
+                @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\huskey data logs\Small selection\10_Mar_19-12_00_00_Sun_OIW_Data.csv",
+                @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\huskey data logs\Small selection\21_Feb_19-00_00_00_Thu_OIW_Data.csv",
+                @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\huskey data logs\Small selection\21_Feb_19-12_00_00_Thu_OIW_Data.csv",
+                @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\huskey data logs\Small selection\28_Feb_19-00_00_00_Thu_OIW_Data.csv"
+            };
+
+            foreach (var file in FileNames)
+            {
+                temp = new DataLog(file);
+
+                if (temp.ParseFile()) // if log was parsed without errors
+                {
+                    timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 1));
+                    DataVM.Logs.Add(temp);
+                }
+            }
+
+            DataVM.Logs.Sort((x, y) => ((DataLog)x).DateTimeCreated.CompareTo(((DataLog)y).DateTimeCreated));
+
+            TimelineVM.DataTimes = timeArray;
+            TimeChartVisible = Visibility.Visible;
+            DataChartVisible = Visibility.Visible;
         }
 
         private void LoadSpectraFile()

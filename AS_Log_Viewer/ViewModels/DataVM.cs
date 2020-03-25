@@ -7,11 +7,13 @@ using LogViewer.Views;
 using System.Collections.Generic;
 using System;
 using LiveCharts.Geared;
+using LogViewer.Helper;
 
 namespace LogViewer.ViewModels
 {
     class DataVM : BaseChartVM
     {
+
         #region Public Properties
 
         public bool DataFlyoutVisible
@@ -24,22 +26,33 @@ namespace LogViewer.ViewModels
             }
         }
 
-        public string[] SampleRateStrings { get => Enum.GetNames(typeof(SampleRateEnum)); }
-        public string SelectedSampleRate { get; set; }
+        public int SelectedSampleRate
+        {
+            get { return _selectedSampleRate; }
+            set
+            {    _selectedSampleRate = value;
+                RaisePropertyChanged("SelectedSampleRate");
+                UpdateSeriesData();
+            }
+        }
 
         #endregion
 
         #region Private Fields
 
-        bool _dataFlyoutVisible = false;
+        List<DataLog> PlottableLogs = new List<DataLog>();
 
-        private enum SampleRateEnum
-        {
-            Full = 1,
-            High = 5,
-            Medium = 10,
-            Low = 20
-        }
+        private bool _dataFlyoutVisible = false;
+
+        private int _selectedSampleRate;
+
+        //private enum DisplayModeEnum
+        //{
+        //    PPM,
+
+        //} 
+
+        // Have enum of each combination?
 
         #endregion
 
@@ -47,20 +60,19 @@ namespace LogViewer.ViewModels
         {
             _parentVM = parentVM;
 
+            _selectedSampleRate = 10;
             Logs = new List<BaseLog>();
             SeriesCollection = new SeriesCollection();
 
-            SelectedSampleRate = Enum.GetName(typeof(SampleRateEnum), SampleRateEnum.Medium);
-
+            LegendLoc = LegendLocation.None;
             Tooltip = new TimeSeriesTooltip();
             ((TimeSeriesTooltip)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
 
             TitleX = "Time";
             TitleY = "PPM";
-
-            LegendLoc = LegendLocation.None;
-            ZoomType = ZoomingOptions.X;
-            PanType = PanningOptions.X;
+            
+            ZoomingMode = ZoomingOptions.X;
+            PanningMode = PanningOptions.X;
 
             SeriesCollection.Configuration = Mappers.Xy<Point>()
                         .X(value => value.X)
@@ -75,27 +87,31 @@ namespace LogViewer.ViewModels
             ResetZoom();
         }
 
-        private void CreateSeriesData()
+        /// <summary>
+        /// Plot series data obtained from logs on to the chart
+        /// </summary>
+        private void PlotSeriesData()
         {
             // TOD: Need to pass enum to know what data to plot for X and for Y
-            int rate = (int)Enum.Parse(typeof(SampleRateEnum), SelectedSampleRate);
+            int rate = _selectedSampleRate;
 
             // TODO: implement a binary search to find all logs within plottable date range
-            var plottableLogs = new List<BaseLog>();
-            
+            PlottableLogs.Clear();
             foreach (DataLog log in Logs)
             {
                 if (log.DateTimeCreated.Ticks >= _parentVM.MinPlotDate)
                 {
-                    if (log.DateTimeCreated.Ticks <= _parentVM.MaxPlotDate) 
-                        plottableLogs.Add(log);
+                    if (log.DateTimeCreated.Ticks <= _parentVM.MaxPlotDate)
+                        PlottableLogs.Add(log);
                     else
                         break; // This List is sorted, so if current log is greater than MaxPlotDate then search is complete
                 }
             }
 
+            ChangeStrokeColour(true); // Change stroke colour
+
             // Arrays, for loop and AddRange used here for best performance
-            int numLogs = plottableLogs.Count;
+            int numLogs = PlottableLogs.Count;
             if(numLogs > 0)
             {
                 GLineSeries[] lines = new GLineSeries[numLogs];
@@ -104,7 +120,7 @@ namespace LogViewer.ViewModels
                 // For every log
                 for (int i = 0; i < numLogs; i++)
                 {
-                    var log = plottableLogs[i] as DataLog;
+                    var log = PlottableLogs[i] as DataLog;
 
                     int numPoints = log.Time.Count;
                     collection = new PointCollection(numPoints);
@@ -121,6 +137,7 @@ namespace LogViewer.ViewModels
                         Title = log.DateTimeCreated.ToString(),
                         Values = collection.AsGearedValues(),
                         StrokeThickness = 1,
+                        Stroke = ChangeStrokeColour(false),
                         Fill = Brushes.Transparent,
                         PointGeometry = null,
                         DataLabels = false
@@ -130,15 +147,48 @@ namespace LogViewer.ViewModels
                 SeriesCollection.AddRange(lines); // Add all lines to chart
             }
 
+            App.GlobalConsole.WriteOutput("Data Logs Plotted...\n", Colors.Gold);
+        }
+
+        /// <summary>
+        /// Update the existing series data within the chart with new values
+        /// </summary>
+        private void UpdateSeriesData()
+        {
+            // TOD: Need to pass enum to know what data to plot for X and for Y
+            int rate = _selectedSampleRate;
+
+            int numLogs = PlottableLogs.Count;
+            if (numLogs > 0)
+            {
+                PointCollection collection;
+
+                // For every log
+                for (int i = 0; i < numLogs; i++)
+                {
+                    var log = PlottableLogs[i] as DataLog;
+
+                    int numPoints = log.Time.Count;
+                    collection = new PointCollection(numPoints);
+
+                    // Create an X,Y collection from data in current log
+                    for (int j = 0; j < numPoints; j += rate)
+                    {
+                        collection.Add(new Point((double)log.Time[j], (double)log.PPM[j]));
+                    }
+
+                    // Update existing values
+                    SeriesCollection[i].Values = collection.AsGearedValues();
+                }
+            }
+
+            App.GlobalConsole.WriteOutput("Updated Chart for Data Logs...\n", Colors.Gold);
         }
 
         public override void OnPlotRangeChanged(object source, EventArgs e)
         {
             SeriesCollection.Clear();
-
-            CreateSeriesData();
-
-            App.GlobalConsole.WriteOutput("Data Logs Plotted...\n", Colors.Gold);
+            PlotSeriesData();
             ResetZoom();
         }
 

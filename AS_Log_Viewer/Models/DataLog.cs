@@ -13,7 +13,7 @@ namespace LogViewer.Models
     /// </summary>
     public class DataLog : BaseLog
     {
-        #region Fields
+        #region Public Fields
 
         public string FilePath;
         public DateTime DateTimeCreated;
@@ -26,14 +26,6 @@ namespace LogViewer.Models
         public List<string>  State              = new List<string>();
         public List<string>  Comments           = new List<string>();
 
-        //Time
-        //PPM
-        //Flu
-        //Temperature
-        //Average Measurement
-        //State
-        //Comments
-
         #endregion
 
         public DataLog(string filePath)
@@ -43,14 +35,6 @@ namespace LogViewer.Models
 
         public override bool ParseFile()
         {
-            //Time
-            //PPM
-            //Flu
-            //Temperature
-            //Average Measurement
-            //State
-            //Comments
-
             // Open and read file. Parse date/time, reading, dataPoints
             try
             {

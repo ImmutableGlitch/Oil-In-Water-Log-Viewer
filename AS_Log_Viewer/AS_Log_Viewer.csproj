@@ -89,9 +89,12 @@
     <Compile Include="Helper\Bindable.cs" />
     <Compile Include="Helper\MarginSetter.cs" />
     <Compile Include="Helper\RelayCommand.cs" />
+    <Compile Include="Helper\SampleRateConverter.cs" />
     <Compile Include="Helper\SeriesVisibilityToBoolConverter.cs" />
     <Compile Include="Helper\TicksToDateTimeStringConverter.cs" />
     <Compile Include="Helper\TicksToTimeStringConverter.cs" />
+    <Compile Include="Helper\PanModeConverter.cs" />
+    <Compile Include="Helper\ZoomModeConverter.cs" />
     <Compile Include="Models\BaseLog.cs" />
     <Compile Include="Models\DataLog.cs" />
     <Compile Include="Models\MicroLog.cs" />

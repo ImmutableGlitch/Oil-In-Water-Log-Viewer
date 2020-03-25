@@ -73,8 +73,8 @@ namespace LogViewer.ViewModels
 
                     Tooltip = null;
 
-                    ZoomType = ZoomingOptions.Xy;
-                    PanType = PanningOptions.Xy;
+                    ZoomingMode = ZoomingOptions.Xy;
+                    PanningMode = PanningOptions.Xy;
 
                     StepX = Auto;
                     UnitsX = Auto;
@@ -95,8 +95,8 @@ namespace LogViewer.ViewModels
 
                     Tooltip = new DefaultTooltip();
 
-                    ZoomType = ZoomingOptions.X;
-                    PanType = PanningOptions.X;
+                    ZoomingMode = ZoomingOptions.X;
+                    PanningMode = PanningOptions.X;
 
                     SetDayView();
 
@@ -148,7 +148,7 @@ namespace LogViewer.ViewModels
                         var points = new GearedValues<DateTimePoint>();
                         foreach (SpectraLog item in Logs)
                         {
-                            points.Add(new DateTimePoint(item.DateTimeCreated, item.Reading));
+                            points.Add(new DateTimePoint(item.DateTimeCreated, item.Concentration));
                         }
                         CreateSeriesData(points);
                         SeriesCollection.Add(_lineSeries);

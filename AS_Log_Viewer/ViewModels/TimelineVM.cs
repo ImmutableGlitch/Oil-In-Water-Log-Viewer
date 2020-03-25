@@ -264,8 +264,8 @@ namespace LogViewer.ViewModels
             LabelsY = new List<string> { "Ultrasonic", "Data", "Microscopy", "Spectra" };
 
             LegendLoc = LegendLocation.None;
-            ZoomType = ZoomingOptions.X;
-            PanType = PanningOptions.X;
+            ZoomingMode = ZoomingOptions.X;
+            PanningMode = PanningOptions.X;
 
             UsingTimeAxis = true;
 

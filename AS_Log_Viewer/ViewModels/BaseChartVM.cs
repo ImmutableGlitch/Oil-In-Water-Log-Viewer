@@ -21,6 +21,12 @@ namespace LogViewer.ViewModels
         #region Public Properties
 
         public List<BaseLog> Logs { get; set; }
+
+        public string[] SampleRates
+        {
+            get { return new string[4] { "Full", "High", "Medium", "Low" }; }
+        }
+
         public CartesianChart ChartReference { get; set; }
 
         public SeriesCollection SeriesCollection
@@ -41,16 +47,26 @@ namespace LogViewer.ViewModels
             set { _tooltip = value; RaisePropertyChanged("Tooltip"); }
         }
 
-        public ZoomingOptions ZoomType
+        public ZoomingOptions ZoomingMode
         {
-            get { return _zoomType; }
-            set { _zoomType = value; RaisePropertyChanged("ZoomType"); }
+            get { return _zoomingMode; }
+            set { _zoomingMode = value; RaisePropertyChanged("ZoomingMode"); }
         }
 
-        public PanningOptions PanType
+        public string[] ZoomModes
         {
-            get { return _panType; }
-            set { _panType = value; RaisePropertyChanged("PanType"); }
+            get { return new string[4] { "X", "Y", "XY", "None" }; }
+        }
+
+        public PanningOptions PanningMode
+        {
+            get { return _panningMode; }
+            set { _panningMode = value; RaisePropertyChanged("PanningMode"); }
+        }
+
+        public string[] PanModes
+        {
+            get { return new string[4] { "X", "Y", "XY", "None" }; }
         }
 
         public LegendLocation LegendLoc
@@ -194,12 +210,27 @@ namespace LogViewer.ViewModels
         #endregion
 
         #region Private Fields
+        
+        private static readonly List<SolidColorBrush> StrokeColours = new List<SolidColorBrush>
+        {
+            new SolidColorBrush(Color.FromArgb(255,33,149,242)),
+            new SolidColorBrush(Color.FromArgb(255,243,67,54)),
+            new SolidColorBrush(Color.FromArgb(255,254,192,7)),
+            new SolidColorBrush(Color.FromArgb(255,96,125,138)),
+            new SolidColorBrush(Color.FromArgb(255,232,30,99)),
+            new SolidColorBrush(Color.FromArgb(255,76,174,80)),
+            new SolidColorBrush(Color.FromArgb(255,63,81,180)),
+            new SolidColorBrush(Color.FromArgb(255,204,219,57))
+        };
+
+        private static List<SolidColorBrush>.Enumerator StrokeColourEnumerator = StrokeColours.GetEnumerator();
+
         protected MainWindowVM _parentVM;
         SeriesCollection _seriesCollection;
         Func<double, string> _formatter;
         UserControl _tooltip;
-        ZoomingOptions _zoomType;
-        PanningOptions _panType;
+        ZoomingOptions _zoomingMode;
+        PanningOptions _panningMode;
         LegendLocation _legendLoc;
         IList<string> _labelsX;
         IList<string> _labelsY;
@@ -218,6 +249,21 @@ namespace LogViewer.ViewModels
         bool _usingTimeAxis;
         #endregion
 
+        public SolidColorBrush ChangeStrokeColour(bool updateColour)
+        {
+            if (updateColour)
+            {
+                StrokeColourEnumerator.MoveNext();
+            }
+
+            if (StrokeColourEnumerator.Current == null)
+            {
+                StrokeColourEnumerator = StrokeColours.GetEnumerator(); // Reset position
+                StrokeColourEnumerator.MoveNext(); // Select first index
+            }
+
+            return StrokeColourEnumerator.Current;
+        }
 
         public abstract void OnPlotRangeChanged(object source, EventArgs e);
 

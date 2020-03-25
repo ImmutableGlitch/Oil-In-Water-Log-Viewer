@@ -37,11 +37,6 @@ namespace LogViewer.Views
                 {
                     ((GLineSeries)LogList.Items[i]).Visibility = newValue;
                 }
-
-                //foreach (var item in (ObservableCollection<SeriesFilter>)LogList.ItemsSource)
-                //{
-                //    item.ShowSeries = select;
-                //}
             }
         }
 
