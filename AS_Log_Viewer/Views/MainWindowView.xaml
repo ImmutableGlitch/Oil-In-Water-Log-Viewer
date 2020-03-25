@@ -14,12 +14,9 @@
         Title="Log Viewer"
         MinHeight="475" MinWidth="1000" Height="720" Width="1000"
         WindowStartupLocation="CenterScreen" WindowState="Maximized"
-        ResizeMode="CanResizeWithGrip" WindowButtonCommandsOverlayBehavior="Never"
+        ResizeMode="CanResizeWithGrip"
+        WindowButtonCommandsOverlayBehavior="Never" RightWindowCommandsOverlayBehavior="Never"
         Icon="/Images/AS_icon.ico" IconScalingMode="ScaleDownLargerFrame">
-
-    <!--<Window.DataContext>-->
-    <!--<VM:-->
-    <!--</Window.DataContext>-->
 
     <!--Commands in title bar to toggle visibility of charts/views-->
     <METRO:MetroWindow.RightWindowCommands>
@@ -34,10 +31,11 @@
         </METRO:WindowCommands>
     </METRO:MetroWindow.RightWindowCommands>
 
+    <!-- Flyouts for each chart and the console-->
     <METRO:MetroWindow.Flyouts>
         <METRO:FlyoutsControl Name="flyoutsControl">
 
-            <METRO:Flyout Header="Spectra Logs" Position="Right" Theme="Accent" IsOpen="{Binding SpectraVM.SpectraFlyoutVisible}">
+            <METRO:Flyout Header="Spectra Logs" Position="Right" Theme="Dark" IsOpen="{Binding SpectraVM.SpectraFlyoutVisible}">
                 <Grid Width="400" Margin="10">
                     <StackPanel>
                         <TextBlock Text="SpectraFlyout" />
@@ -45,7 +43,7 @@
                 </Grid>
             </METRO:Flyout>
 
-            <METRO:Flyout Header="Microscopy Logs" Position="Right" Theme="Accent" IsOpen="{Binding MicroVM.MicroFlyoutVisible}">
+            <METRO:Flyout Header="Microscopy Logs" Position="Right" Theme="Dark" IsOpen="{Binding MicroVM.MicroFlyoutVisible}">
                 <Grid Width="400" Margin="10">
                     <StackPanel>
                         <TextBlock Text="MicroFlyout" />
@@ -53,11 +51,11 @@
                 </Grid>
             </METRO:Flyout>
 
-            <METRO:Flyout Header="Data Logs" Position="Right" Theme="Accent" IsOpen="{Binding DataVM.DataFlyoutVisible}">
+            <METRO:Flyout Header="Data Logs" Position="Right" Theme="Dark" IsOpen="{Binding DataVM.DataFlyoutVisible}">
                 <V:DataFlyoutView />
             </METRO:Flyout>
 
-            <METRO:Flyout Header="Ultrasonic Logs" Position="Right" Theme="Accent" IsOpen="{Binding UltraVM.UltraFlyoutVisible}">
+            <METRO:Flyout Header="Ultrasonic Logs" Position="Right" Theme="Dark" IsOpen="{Binding UltraVM.UltraFlyoutVisible}">
                 <Grid Width="400" Margin="10">
                     <StackPanel>
                         <TextBlock Text="UltraFlyout" />
@@ -65,7 +63,7 @@
                 </Grid>
             </METRO:Flyout>
 
-            <METRO:Flyout Header="Console" Position="Bottom" Theme="Accent" IsOpen="{Binding ConsoleFlyoutVisible}">
+            <METRO:Flyout Header="Console" Position="Bottom" Theme="Dark" IsOpen="{Binding ConsoleFlyoutVisible}">
                 <V:ConsoleView x:Name="CustomConsole"/>
             </METRO:Flyout>
         </METRO:FlyoutsControl>

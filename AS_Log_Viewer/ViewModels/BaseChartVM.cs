@@ -216,7 +216,6 @@ namespace LogViewer.ViewModels
             new SolidColorBrush(Color.FromArgb(255,33,149,242)),
             new SolidColorBrush(Color.FromArgb(255,243,67,54)),
             new SolidColorBrush(Color.FromArgb(255,254,192,7)),
-            new SolidColorBrush(Color.FromArgb(255,96,125,138)),
             new SolidColorBrush(Color.FromArgb(255,232,30,99)),
             new SolidColorBrush(Color.FromArgb(255,76,174,80)),
             new SolidColorBrush(Color.FromArgb(255,63,81,180)),

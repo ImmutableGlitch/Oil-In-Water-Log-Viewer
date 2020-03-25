@@ -28,7 +28,7 @@
         <V:CustomChart Grid.Row="0"/>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" H:MarginSetter.Margin="5">
-            <Button Command="{Binding ZoomResetCommand}"  Content="Reset Zoom" />
+            <Button Command="{Binding ZoomResetCommand}"  Content="Reset Zoom" Background="#FF125A7A" />
             <Button Command="{Binding ShowFlyoutCommand}" Content="Data Log Options" Background="#FF781B14"/>
         </StackPanel>
 

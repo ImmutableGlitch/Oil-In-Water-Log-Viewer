@@ -32,13 +32,15 @@
                          IsTextSearchEnabled="False" Focusable="False" >
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <METRO:ToggleSwitch Content="{Binding Title}" IsChecked="{Binding Visibility, Converter={StaticResource VisToBool}}"/>
+                            <METRO:ToggleSwitch Content="{Binding Title}"
+                                                IsChecked="{Binding Visibility, Converter={StaticResource VisToBool}}"
+                                                Style="{StaticResource MahApps.Metro.Styles.ToggleSwitch.Win10}"/>
                             <!--<CheckBox Content="{Binding Title}" IsChecked="{Binding Visibility, Converter={StaticResource VisToBool}}"/>-->
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
             </GroupBox>
-            
+
             <!--Log Selection buttons-->
             <UniformGrid Rows="1">
                 <Button Name="btnSelectAll"  Click="SelectAll_Click"  Content="Select All" />
@@ -49,22 +51,6 @@
 
         <UniformGrid Grid.Row="1" H:MarginSetter.Margin="0 2">
             
-            <!--Sample Rate-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                <Label Content="Sample Rate" FontSize="16" Padding="1" Margin="0,0,5,0"/>
-                <ComboBox Padding="2"
-                          SelectedItem="{Binding SelectedSampleRate, Converter={StaticResource SampleRateConverter}}"
-                          ItemsSource="{Binding SampleRates}"/>
-            </StackPanel>
-
-             <!--Display Mode-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                <Label Content="Display Mode" FontSize="16" Padding="1" Margin="0,0,5,0"/>
-                <ComboBox Padding="2"
-                      SelectedItem ="{Binding SelectedDisplayMode}"    
-                      ItemsSource="{Binding DisplayModes}" />
-            </StackPanel>
-
             <!--Zoom Mode-->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
                 <Label Content="Zoom Mode" FontSize="16" Padding="1" Margin="0,0,5,0"/>
@@ -81,8 +67,21 @@
                       ItemsSource="{Binding PanModes}" />
             </StackPanel>
             
-            
-            <!--<ToggleButton Content="Just a toggle button" />-->
+            <!--Sample Rate-->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                <Label Content="Sample Rate" FontSize="16" Padding="1" Margin="0,0,5,0"/>
+                <ComboBox Padding="2"
+                          SelectedItem="{Binding SelectedSampleRate, Converter={StaticResource SampleRateConverter}}"
+                          ItemsSource="{Binding SampleRates}"/>
+            </StackPanel>
+
+             <!--Display Mode-->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                <Label Content="Display Mode" FontSize="16" Padding="1" Margin="0,0,5,0"/>
+                <ComboBox Padding="2"
+                      SelectedItem ="{Binding SelectedDisplayMode}"    
+                      ItemsSource="{Binding DisplayModes}" />
+            </StackPanel>
             
         </UniformGrid>
     </Grid>

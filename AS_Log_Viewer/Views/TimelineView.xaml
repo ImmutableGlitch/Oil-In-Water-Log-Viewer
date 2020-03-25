@@ -122,7 +122,6 @@
                                       Culture="en-GB" FirstDayOfWeek="Monday" SelectedTimeFormat="Short"
                                       SelectedDate="{Binding SectionMin, Mode=TwoWay, Converter={StaticResource ConvertTicks}}"
                                       />
-                <!--DisplayDate="{Binding SelectedDate, ElementName=TimePickerMin}"-->
 
                 <Button Command="{Binding ZoomResetCommand}" Content="Reset Zoom" Background="#FF125A7A" Margin="5,0" />
                 <Button Command="{Binding UpdatePlotRangeCommand}" Content="Update Plot Range" Background="#FF157E24"  Margin="5,0" />
@@ -131,13 +130,6 @@
                                       Culture="en-GB" FirstDayOfWeek="Monday" SelectedTimeFormat="Short"
                                       SelectedDate="{Binding SectionMax, Mode=TwoWay, Converter={StaticResource ConvertTicks}}"
                                       />
-                <!--DisplayDate="{Binding SelectedDate, ElementName=TimePickerMax}"-->
-
-                <!--<metro:ToggleSwitch x:Name="enabledSwitch"
-                                       IsChecked="True"
-                                       OffLabel="Nay"
-                                       OnLabel="Yay"
-                                       Style="{StaticResource MahApps.Metro.Styles.ToggleSwitch.Win10}" />-->
             </StackPanel>
         </Grid>
 
