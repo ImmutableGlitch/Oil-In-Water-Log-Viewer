@@ -13,7 +13,6 @@ namespace LogViewer.ViewModels
     {
 
         #region Commands
-        public RelayCommand ClearAllDataCommand { get { return new RelayCommand(ClearAllData); } }
         public RelayCommand ZoomResetCommand { get { return new RelayCommand(ResetZoom); } }
         public RelayCommand ShowFlyoutCommand { get { return new RelayCommand(ShowFlyout); } }
         #endregion
@@ -265,11 +264,6 @@ namespace LogViewer.ViewModels
         }
 
         public abstract void OnPlotRangeChanged(object source, EventArgs e);
-
-        public void ClearAllData()
-        {
-            SeriesCollection.Clear();
-        }
 
         public abstract void ResetZoom();
         public abstract void ShowFlyout();

@@ -104,28 +104,28 @@
                                                 AncestorType={x:Type V:MainWindowView}}}"/>
 
                 <UniformGrid Grid.Row="1">
-                    <V:SpectraView x:Name="SpectraView"
+                    <V:ChartView x:Name="SpectraView"
                                    DataContext="{Binding SpectraVM}" 
                                    Visibility="{Binding Path=DataContext.SpectraChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
                                                 AncestorType={x:Type V:MainWindowView}}}"/>
 
-                    <V:MicroView x:Name="MicroView"
+                    <V:ChartView x:Name="MicroView"
                                  DataContext="{Binding MicroVM}"
                                  Visibility="{Binding Path=DataContext.MicroChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
                                                 AncestorType={x:Type V:MainWindowView}}}"/>
 
-                    <V:DataView x:Name="DataView"
+                    <V:ChartView x:Name="DataView"
                                 DataContext="{Binding DataVM}"
                                 Visibility="{Binding Path=DataContext.DataChartVisible,
                                                 Mode=OneWay,
                                                 RelativeSource={RelativeSource FindAncestor,
                                                 AncestorType={x:Type V:MainWindowView}}}"/>
 
-                    <V:UltraView x:Name="UltraView"
+                    <V:ChartView x:Name="UltraView"
                                  DataContext="{Binding UltraVM}" 
                                  Visibility="{Binding Path=DataContext.UltraChartVisible,
                                                 Mode=OneWay,

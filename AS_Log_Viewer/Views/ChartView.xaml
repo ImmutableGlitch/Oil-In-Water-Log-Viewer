@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="LogViewer.Views.DataView"
+﻿<UserControl x:Class="LogViewer.Views.ChartView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -29,7 +29,7 @@
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" H:MarginSetter.Margin="5">
             <Button Command="{Binding ZoomResetCommand}"  Content="Reset Zoom" Background="#FF125A7A" />
-            <Button Command="{Binding ShowFlyoutCommand}" Content="Data Log Options" Background="#FF781B14"/>
+            <Button Command="{Binding ShowFlyoutCommand}" Content="{Binding OptionsButton, FallbackValue=Options}" Background="#FF781B14"/>
         </StackPanel>
 
     </Grid>

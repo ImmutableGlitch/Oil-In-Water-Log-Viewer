@@ -24,6 +24,8 @@ namespace LogViewer.ViewModels
             }
         }
 
+        public string OptionsButton { get { return "Microscopy Log Options"; } }
+
         private GLineSeries DataSeries;
         bool _microFlyoutVisible = false;
 

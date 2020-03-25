@@ -24,6 +24,8 @@ namespace LogViewer.ViewModels
             }
         }
 
+        public string OptionsButton { get { return "Ultrasonic Log Options"; } }
+
         GLineSeries DataSeries;
         bool _ultraFlyoutVisible = false;
 

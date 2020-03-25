@@ -26,6 +26,8 @@ namespace LogViewer.ViewModels
             }
         }
 
+        public string OptionsButton { get { return "Data Log Options"; } }
+
         public int SelectedSampleRate
         {
             get { return _selectedSampleRate; }

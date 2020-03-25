@@ -3,11 +3,11 @@
 namespace LogViewer.Views
 {
     /// <summary>
-    /// Interaction logic for SpectraView.xaml
+    /// Interaction logic for ChartView.xaml
     /// </summary>
-    public partial class SpectraView : UserControl
+    public partial class ChartView : UserControl
     {
-        public SpectraView()
+        public ChartView()
         {
             InitializeComponent();
         }

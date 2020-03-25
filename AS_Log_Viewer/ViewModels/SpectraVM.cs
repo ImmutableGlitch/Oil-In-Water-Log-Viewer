@@ -27,6 +27,8 @@ namespace LogViewer.ViewModels
             }
         }
 
+        public string OptionsButton { get { return "Spectra Log Options"; } }
+
         public string[] DisplayModes { get; set; }
 
         public string SelectedDisplayMode

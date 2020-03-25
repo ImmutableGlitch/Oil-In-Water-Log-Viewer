@@ -110,14 +110,14 @@
     <Compile Include="Views\ConsoleView.xaml.cs">
       <DependentUpon>ConsoleView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\CustomChart.xaml.cs">
+    <Compile Include="Views\Controls\CustomChart.xaml.cs">
       <DependentUpon>CustomChart.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\DataFlyoutView.xaml.cs">
+    <Compile Include="Views\Flyouts\DataFlyoutView.xaml.cs">
       <DependentUpon>DataFlyoutView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\DataView.xaml.cs">
-      <DependentUpon>DataView.xaml</DependentUpon>
+    <Compile Include="Views\ChartView.xaml.cs">
+      <DependentUpon>ChartView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\FileBrowseView.xaml.cs">
       <DependentUpon>FileBrowseView.xaml</DependentUpon>
@@ -125,20 +125,11 @@
     <Compile Include="Views\MainWindowView.xaml.cs">
       <DependentUpon>MainWindowView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\MicroView.xaml.cs">
-      <DependentUpon>MicroView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\SpectraView.xaml.cs">
-      <DependentUpon>SpectraView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Views\TimelineView.xaml.cs">
       <DependentUpon>TimelineView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\TimeSeriesTooltip.xaml.cs">
+    <Compile Include="Views\Controls\TimeSeriesTooltip.xaml.cs">
       <DependentUpon>TimeSeriesTooltip.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\UltraView.xaml.cs">
-      <DependentUpon>UltraView.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -183,15 +174,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\CustomChart.xaml">
+    <Page Include="Views\Controls\CustomChart.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\DataFlyoutView.xaml">
+    <Page Include="Views\Flyouts\DataFlyoutView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\DataView.xaml">
+    <Page Include="Views\ChartView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -203,23 +194,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\MicroView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\SpectraView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Views\TimelineView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\TimeSeriesTooltip.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\UltraView.xaml">
+    <Page Include="Views\Controls\TimeSeriesTooltip.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
