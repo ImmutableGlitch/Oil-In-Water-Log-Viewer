@@ -102,6 +102,7 @@
     <Compile Include="Models\UltraLog.cs" />
     <Compile Include="ViewModels\BaseChartVM.cs" />
     <Compile Include="ViewModels\DataVM.cs" />
+    <Compile Include="ViewModels\LogFeature.cs" />
     <Compile Include="ViewModels\MainWindowVM.cs" />
     <Compile Include="ViewModels\MicroVM.cs" />
     <Compile Include="ViewModels\SpectraVM.cs" />

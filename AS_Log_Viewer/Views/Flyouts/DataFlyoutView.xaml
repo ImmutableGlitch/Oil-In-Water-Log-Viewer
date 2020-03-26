@@ -7,7 +7,7 @@
              xmlns:H="clr-namespace:LogViewer.Helper"
              mc:Ignorable="d" 
              d:DesignHeight="1080" d:DesignWidth="450"
-             DataContext="{Binding DataVM}">
+             DataContext="{Binding DataVM}" ScrollViewer.CanContentScroll="True">
 
     <UserControl.Resources>
         <H:SeriesVisibilityToBoolConverter x:Key="VisToBool" />
@@ -16,73 +16,101 @@
         <H:SampleRateConverter x:Key="SampleRateConverter" />
     </UserControl.Resources>
 
-    <Grid Width="400" Margin="10">
+    <Grid Width="400" Margin="2">
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        
-        <StackPanel Grid.Row="0" H:MarginSetter.Margin="0 10">
 
-            <!--List of Logs-->
-            <GroupBox Height="400" Header="Log Filter" ScrollViewer.CanContentScroll="True">
-                <ListBox x:Name="LogList" ItemsSource="{Binding SeriesCollection}" 
+        <UniformGrid Grid.Row="0" HorizontalAlignment="Center" H:MarginSetter.Margin="10 0">
+
+            <Label Content="Zoom Mode"   FontSize="16" Padding="1" />
+            <Label Content="Pan Mode"    FontSize="16" Padding="1" />
+            <Label Content="Sample Rate" FontSize="16" Padding="1" />
+
+            <!--Zoom Mode-->
+            <ComboBox Padding="2" 
+                      SelectedItem ="{Binding ZoomingMode, Converter={StaticResource ZoomConverter}}"    
+                      ItemsSource="{Binding ZoomModes}" />
+
+            <!--Pan Mode-->
+            <ComboBox Padding="2" 
+                      SelectedItem ="{Binding PanningMode, Converter={StaticResource PanConverter}}"
+                      ItemsSource="{Binding PanModes}" />
+
+            <!--Sample Rate-->
+            <ComboBox Padding="2" 
+                          SelectedItem="{Binding SelectedSampleRate, Converter={StaticResource SampleRateConverter}}"
+                          ItemsSource="{Binding SampleRates}" />
+
+        </UniformGrid>
+
+        <GroupBox Grid.Row="1" Height="400" Header="Log Filter">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!--List of Logs-->
+                <ListBox x:Name="LogList" Grid.Row="0" ItemsSource="{Binding SeriesCollection}" 
                          HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                          SelectionMode="Extended" SelectionChanged="ListBox_SelectionChanged" 
-                         IsTextSearchEnabled="False" Focusable="False" >
+                         IsTextSearchEnabled="False" Focusable="False"
+                         ScrollViewer.CanContentScroll="True"
+                         ScrollViewer.VerticalScrollBarVisibility="Visible">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <METRO:ToggleSwitch Content="{Binding Title}"
                                                 IsChecked="{Binding Visibility, Converter={StaticResource VisToBool}}"
-                                                Style="{StaticResource MahApps.Metro.Styles.ToggleSwitch.Win10}"/>
-                            <!--<CheckBox Content="{Binding Title}" IsChecked="{Binding Visibility, Converter={StaticResource VisToBool}}"/>-->
+                                                Style="{StaticResource MahApps.Metro.Styles.ToggleSwitch.Win10}" />
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-            </GroupBox>
+                <!--Log Selection buttons-->
+                <UniformGrid Grid.Row="1" Rows="2">
+                    <Button Name="btnSelectAll"  Click="SelectAll_Click"  Content="Select All" />
+                    <Button Name="btnSelectNone" Click="SelectNone_Click" Content="Select None" />
+                    <Button Name="btnSelectPrevious" Content="Select Previous 5" />
+                    <Button Name="btnSelectNext" Content="Select Next 5" />
+                </UniformGrid>
+            </Grid>
+        </GroupBox>
 
-            <!--Log Selection buttons-->
-            <UniformGrid Rows="1">
-                <Button Name="btnSelectAll"  Click="SelectAll_Click"  Content="Select All" />
-                <Button Name="btnSelectNone" Click="SelectNone_Click" Content="Select None" />
-            </UniformGrid>
+        <GroupBox Grid.Row="2" Height="200" Header="Log Features" Margin="0,5,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-        </StackPanel>
+                <!--Display Mode-->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" >
+                    <Label Content="Display Mode" FontSize="16" Padding="1" Margin="0,0,5,0"/>
+                    <ComboBox Padding="2"
+                          SelectedItem="{Binding SelectedDisplayMode}"
+                          ItemsSource="{Binding DisplayModes}" />
+                </StackPanel>
 
-        <UniformGrid Grid.Row="1" H:MarginSetter.Margin="0 2">
-            
-            <!--Zoom Mode-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                <Label Content="Zoom Mode" FontSize="16" Padding="1" Margin="0,0,5,0"/>
-                <ComboBox Padding="2"
-                      SelectedItem ="{Binding ZoomingMode, Converter={StaticResource ZoomConverter}}"    
-                      ItemsSource="{Binding ZoomModes}" />
-            </StackPanel>
-
-            <!--Pan Mode-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                <Label Content="Pan Mode" FontSize="16" Padding="1" Margin="0,0,5,0"/>
-                <ComboBox Padding="2"
-                      SelectedItem ="{Binding PanningMode, Converter={StaticResource PanConverter}}"
-                      ItemsSource="{Binding PanModes}" />
-            </StackPanel>
-            
-            <!--Sample Rate-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                <Label Content="Sample Rate" FontSize="16" Padding="1" Margin="0,0,5,0"/>
-                <ComboBox Padding="2"
-                          SelectedItem="{Binding SelectedSampleRate, Converter={StaticResource SampleRateConverter}}"
-                          ItemsSource="{Binding SampleRates}"/>
-            </StackPanel>
-
-             <!--Display Mode-->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                <Label Content="Display Mode" FontSize="16" Padding="1" Margin="0,0,5,0"/>
-                <ComboBox Padding="2"
-                      SelectedItem ="{Binding SelectedDisplayMode}"    
-                      ItemsSource="{Binding DisplayModes}" />
-            </StackPanel>
-            
-        </UniformGrid>
+                <!--TODO: change selectionMode based on the displayMode-->
+                <!--List of Log Features-->
+                <ListBox x:Name="FeatureList" Grid.Row="1" ItemsSource="{Binding LogFeatures}" 
+                         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                         SelectionMode="Extended"
+                         IsTextSearchEnabled="False" Focusable="False"
+                         ScrollViewer.CanContentScroll="True"
+                         ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <METRO:ToggleSwitch Content="{Binding FeatureName}"
+                                                IsChecked="{Binding IsEnabled}"
+                                                Style="{StaticResource MahApps.Metro.Styles.ToggleSwitch.Win10}"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                
+            </Grid>
+        </GroupBox>
     </Grid>
 </UserControl>

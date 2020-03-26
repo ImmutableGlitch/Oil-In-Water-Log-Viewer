@@ -121,7 +121,7 @@
                 <METRO:DateTimePicker x:Name="TimePickerMin" Background="#FF4B4B4B" Margin="0,0,30,0"
                                       Culture="en-GB" FirstDayOfWeek="Monday" SelectedTimeFormat="Short"
                                       SelectedDate="{Binding SectionMin, Mode=TwoWay, Converter={StaticResource ConvertTicks}}"
-                                      />
+                                      DisplayDate="{Binding SectionMin, Mode=OneTime, Converter={StaticResource ConvertTicks}}" />
 
                 <Button Command="{Binding ZoomResetCommand}" Content="Reset Zoom" Background="#FF125A7A" Margin="5,0" />
                 <Button Command="{Binding UpdatePlotRangeCommand}" Content="Update Plot Range" Background="#FF157E24"  Margin="5,0" />
@@ -129,7 +129,7 @@
                 <METRO:DateTimePicker x:Name="TimePickerMax" Background="#FF4B4B4B" Margin="30,0,0,0"
                                       Culture="en-GB" FirstDayOfWeek="Monday" SelectedTimeFormat="Short"
                                       SelectedDate="{Binding SectionMax, Mode=TwoWay, Converter={StaticResource ConvertTicks}}"
-                                      />
+                                      DisplayDate="{Binding SectionMax, Mode=OneTime, Converter={StaticResource ConvertTicks}}" />
             </StackPanel>
         </Grid>
 
