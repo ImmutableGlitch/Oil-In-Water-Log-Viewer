@@ -10,6 +10,7 @@ using LiveCharts.Defaults;
 using System;
 using System.Collections.Generic;
 using LiveCharts.Geared;
+using LogViewer.Views;
 
 namespace LogViewer.ViewModels
 {
@@ -29,7 +30,7 @@ namespace LogViewer.ViewModels
 
         public string OptionsButton { get { return "Spectra Log Options"; } }
 
-        public string[] DisplayModes { get; set; }
+        public string[] DisplayModes { get { return new string[] { "Over Time", "Stacked" }; } }
 
         public string SelectedDisplayMode
         {
@@ -37,16 +38,20 @@ namespace LogViewer.ViewModels
             set
             {
                 _selectedDisplayMode = value;
-                DisplayModeChanged(value);
+                RefreshChartData();
             }
         }
 
         #endregion
 
         #region Private Fields
-        string _selectedDisplayMode;
-        GLineSeries _lineSeries;
-        bool _spectraFlyoutVisible = false;
+        
+        private List<SpectraLog> PlottableLogs = new List<SpectraLog>();
+
+        private string _selectedDisplayMode;
+
+        private bool _spectraFlyoutVisible = false;
+
         #endregion
 
         public SpectraVM(MainWindowVM parentVM)
@@ -54,144 +59,225 @@ namespace LogViewer.ViewModels
             _parentVM = parentVM;
 
             Logs = new List<BaseLog>();
-            SeriesCollection = new SeriesCollection();
-
-            DisplayModes = new string[] { "Wavelength", "Concentration" };
-            SelectedDisplayMode = DisplayModes[1]; // TODO: use enum instead?
-        }
-
-        void DisplayModeChanged(string mode)
-        {
-            SeriesCollection.Clear();
-            ResetZoom();
-
-            switch (mode)
+            SeriesCollection = new SeriesCollection
             {
-                case "Wavelength":
-                    UsingTimeAxis = false;
-
-                    TitleX = "Wavelength";
-                    TitleY = "Intensity";
-
-                    Tooltip = null;
-
-                    ZoomingMode = ZoomingOptions.Xy;
-                    PanningMode = PanningOptions.Xy;
-
-                    StepX = Auto;
-                    UnitsX = Auto;
-                    Formatter = null;
-
-                    SeriesCollection.Configuration = Mappers.Xy<Point>()
+                Configuration = Mappers.Xy<Point>()
                         .X(value => value.X)
-                        .Y(value => value.Y);
+                        .Y(value => value.Y)
+            };
 
-                    //OnPlotRangeChanged();
-                    break;
+            LegendLoc = LegendLocation.None;
+            Tooltip = new TooltipOverTime();
+            ((TooltipOverTime)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
 
-                case "Concentration":
-                    UsingTimeAxis = true;
+            TitleX = "Time";
+            TitleY = "PPM";
 
-                    TitleX = "Time";
-                    TitleY = "Concentration";
+            ZoomingMode = ZoomingOptions.X;
+            PanningMode = PanningOptions.X;
 
-                    Tooltip = new DefaultTooltip();
-
-                    ZoomingMode = ZoomingOptions.X;
-                    PanningMode = PanningOptions.X;
-
-                    SetDayView();
-
-                    SeriesCollection.Configuration = Mappers.Xy<DateTimePoint>()
-                        .X(val => (double)val.DateTime.Ticks)
-                        .Y(val => val.Value);
-
-                    //OnPlotRangeChanged();
-                    break;
-
-                default:
-                    break;
-            }
+            //SelectedDisplayMode = DisplayModes[1]; // Stacked (Shows spectra curve)
+            SelectedDisplayMode = DisplayModes[0];
         }
-
-        void CreateSeriesData(PointCollection data) => _lineSeries = new GLineSeries
-        {
-            Values = data.AsGearedValues(),
-            StrokeThickness = 1,
-            Fill = Brushes.Transparent,
-            PointGeometrySize = 0,
-            DataLabels = false
-        };
-
-        void CreateSeriesData(GearedValues<DateTimePoint> data) => _lineSeries = new GLineSeries
-        {
-            Values = data.AsGearedValues(),
-            StrokeThickness = 1,
-            Foreground = Brushes.White,
-            DataLabels = false
-        };
-
         public override void OnPlotRangeChanged(object source, EventArgs e)
         {
-            if (Logs.Count > 0)
+            SeriesCollection.Clear();
+            DeterminePlottableLogs();
+
+            PlotLogFeature(true);
+            ResetZoom();
+        }
+
+        private void PlotLogFeature(bool isInitialPlot)
+        {
+            if (isInitialPlot) ChangeStrokeColour(true); // Change stroke colour
+
+            // Arrays, for loop and AddRange used here for best performance
+            int numLogs = PlottableLogs.Count;
+            if (numLogs > 0)
             {
-                SeriesCollection.Clear();
+                GLineSeries[] lines = new GLineSeries[0];
+                //= new GLineSeries[numLogs];
+                PointCollection collection = new PointCollection();
 
                 switch (SelectedDisplayMode)
                 {
-                    case "Wavelength":
-                        foreach (SpectraLog item in Logs)
+                    case "Over Time":
+                        
+                        lines = new GLineSeries[1];
+
+                        // For every log
+                        for (int i = 0; i < numLogs; i++)
                         {
-                            CreateSeriesData(item.Series_Wavelength_Reading);
-                            SeriesCollection.Add(_lineSeries);
+                            var log = PlottableLogs[i] as SpectraLog;
+                            collection.Add(new Point(log.DateTimeCreated.Ticks, log.Concentration));
                         }
+
+                        // Create line using the X,Y collection
+                        if (isInitialPlot)
+                        {
+                            lines[0] = new GLineSeries
+                            {
+                                Title = "Concentration over Time",
+                                Values = collection.AsGearedValues(),
+                                StrokeThickness = 1,
+                                Stroke = ChangeStrokeColour(false),
+                                Fill = Brushes.Transparent,
+                                PointGeometry = null,
+                                DataLabels = false
+                            };
+                        }
+                        else
+                        {
+                            // Update existing values
+                            SeriesCollection[0].Values = collection.AsGearedValues();
+                        }
+
                         break;
-                    case "Concentration":
-                        var points = new GearedValues<DateTimePoint>();
-                        foreach (SpectraLog item in Logs)
+
+                    case "Stacked":
+                        
+                        lines = new GLineSeries[numLogs];
+
+                        // For every log
+                        for (int i = 0; i < numLogs; i++)
                         {
-                            points.Add(new DateTimePoint(item.DateTimeCreated, item.Concentration));
+                            var log = PlottableLogs[i] as SpectraLog;
+
+                            collection = log.Series_Wavelength_Reading;
+
+                            // Create line using the X,Y collection
+                            if (isInitialPlot)
+                            {
+                                lines[i] = new GLineSeries
+                                {
+                                    Title = log.DateTimeCreated.ToString(),
+                                    Values = collection.AsGearedValues(),
+                                    StrokeThickness = 1,
+                                    Stroke = ChangeStrokeColour(false),
+                                    Fill = Brushes.Transparent,
+                                    PointGeometry = null,
+                                    DataLabels = false
+                                };
+                            }
+                            else
+                            {
+                                // Update existing values
+                                SeriesCollection[i].Values = collection.AsGearedValues();
+                            }
                         }
-                        CreateSeriesData(points);
-                        SeriesCollection.Add(_lineSeries);
+
                         break;
                     default:
                         break;
                 }
 
-                Console.WriteLine("Spectra Logs Plotted...");
-                ResetZoom();
+                if (isInitialPlot) SeriesCollection.AddRange(lines); // Add all lines to chart
             }
 
+            App.GlobalConsole.WriteOutput("Spectra Logs Plotted...\n", Colors.Gold);
+        }
+        
+        private void DeterminePlottableLogs()
+        {
+            // TODO: implement a binary search to find all logs within plottable date range
+            PlottableLogs.Clear();
+            foreach (SpectraLog log in Logs)
+            {
+                if (log.DateTimeCreated.Ticks >= _parentVM.MinPlotDate)
+                {
+                    if (log.DateTimeCreated.Ticks <= _parentVM.MaxPlotDate)
+                        PlottableLogs.Add(log);
+                    else
+                        break; // This List is sorted, so if current log is greater than MaxPlotDate then search is complete
+                }
+            }
+        }
+
+        void RefreshChartData()
+        {
+            switch (SelectedDisplayMode)
+            {
+                case "Over Time":
+
+                    UsingTimeAxis = true;
+
+                    TitleX = "Time";
+                    TitleY = "PPM";
+
+                    LegendLoc = LegendLocation.None;
+                    Tooltip = new TooltipOverTime();
+                    ((TooltipOverTime)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
+
+                    ZoomingMode = ZoomingOptions.X;
+                    PanningMode = PanningOptions.X;
+
+                    SeriesCollection.Configuration = Mappers.Xy<Point>()
+                        .X(value => new DateTime((long)value.X).Ticks)
+                        .Y(value => value.Y);
+
+                    PlotLogFeature(false);
+
+                    break;
+
+                case "Stacked":
+                    //UsingTimeAxis = false;
+
+                    //TitleX = "Wavelength";
+                    //TitleY = "Intensity";
+
+                    //Tooltip = null;
+
+                    //ZoomingMode = ZoomingOptions.Xy;
+                    //PanningMode = PanningOptions.Xy;
+
+                    //StepX = Auto;
+                    //UnitsX = Auto;
+                    //Formatter = null;
+
+                    //SeriesCollection.Configuration = Mappers.Xy<Point>()
+                    //    .X(value => value.X)
+                    //    .Y(value => value.Y);
+
+                    ////OnPlotRangeChanged();
+                    //ResetZoom();
+                    break;
+
+                default:
+                    break;
+            }
+
+            ResetZoom();
         }
 
         public override void ResetZoom()
         {
-            switch (SelectedDisplayMode)
-            {
-                case "Wavelength":
-                    MinX = 370;
-                    MaxX = 1050;
-                    MaxRangeX = MaxX - MinX;
-                    MinY = 0;
-                    MaxY = Auto;
-                    break;
+            MinX = Auto;
+            MaxX = Auto;
 
-                case "Concentration":
-                    MinX = Auto;
-                    MaxX = Auto;
-                    MaxRangeX = Auto;
-                    MinY = 0;
-                    MaxY = Auto;
-                    break;
+            MinY = 0;
+            MaxY = Auto;
 
-                    //default:
-                    //    MinX = double.NaN;
-                    //    MaxX = double.NaN;
-                    //    MinY = double.NaN;
-                    //    MaxY = double.NaN;
-                    //    break;
-            }
+
+            //switch (SelectedDisplayMode)
+            //{
+            //    case "Over Time":
+            //        MinX      = Auto;
+            //        MaxX      = Auto;
+            //        MinRangeX = TimeSpan.FromMinutes(15).Ticks;
+            //        MaxRangeX = Auto;
+            //        MinY      = 0;
+            //        MaxY      = Auto;
+            //        break;
+
+            //    case "Stacked":
+            //        MinX      = 370;
+            //        MaxX      = 1050;
+            //        MaxRangeX = Auto;
+            //        MinY      = 0;
+            //        MaxY      = Auto;
+            //        break;
+            //}
         }
 
         public override void ShowFlyout()

@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using LiveCharts.Geared;
+﻿using LiveCharts.Geared;
 using System.Windows;
 using System.Windows.Controls;
+using LogViewer.ViewModels;
 
 namespace LogViewer.Views
 {
@@ -12,48 +10,51 @@ namespace LogViewer.Views
     /// </summary>
     public partial class DataFlyoutView : UserControl
     {
+        DataVM viewModel;
         public DataFlyoutView()
         {
             InitializeComponent();
         }
 
+        private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            viewModel = (DataVM)DataContext;
+        }
+
         private void SelectAll_Click(object sender, RoutedEventArgs e)
         {
-            ItemSelection(true);
+            LogList.SelectAll();
+            viewModel.ResetZoom();
         }
 
         private void SelectNone_Click(object sender, RoutedEventArgs e)
         {
-            ItemSelection(false);
+            LogList.UnselectAll();
+            viewModel.ResetZoom();
         }
 
-        private void ItemSelection(bool select)
+        private void SelectPrevious_Click(object sender, RoutedEventArgs e)
         {
-            if (LogList.Items != null)
+            if (LogList.HasItems)
             {
-                var newValue = select == true ? Visibility.Visible : Visibility.Hidden;
-
-                for (int i = 0; i < LogList.Items.Count; i++)
-                {
-                    ((GLineSeries)LogList.Items[i]).Visibility = newValue;
-                }
+                if(LogList.SelectedIndex > 0) LogList.SelectedIndex--;
+                viewModel.ResetZoom();
             }
         }
 
-        private void ListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void SelectNext_Click(object sender, RoutedEventArgs e)
         {
-            Console.WriteLine("\n\tSelection has changed...");
-
-            //var list = (ListBox)sender;
-
-            //if (list.SelectedItems.Count > 0)
-            //{
-            //    foreach (var item in list.SelectedItems)
-            //    {
-            //        var series = item as LineSeries;
-            //        Console.WriteLine("Selected item is {0}", series.Title);
-            //    }
-            //}
+            if (LogList.HasItems)
+            {
+                LogList.SelectedIndex++;
+                viewModel.ResetZoom();
+            }
         }
+
+        private void FeatureList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (LogList.Items != null) viewModel?.FeatureSelected();
+        }
+
     }
 }

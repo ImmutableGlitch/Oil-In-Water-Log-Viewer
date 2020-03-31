@@ -153,7 +153,7 @@ namespace LogViewer.ViewModels
                     SpectraSeries.Values = _spectraTimes.AsGearedValues();
                 }
 
-                ResetZoom();
+                CalculateSectionPositions(_spectraTimes);
             }
         }
 
@@ -174,7 +174,7 @@ namespace LogViewer.ViewModels
                     MicroSeries.Values = _microTimes.AsGearedValues();
                 }
 
-                ResetZoom();
+                CalculateSectionPositions(_microTimes);
             }
         }
 
@@ -196,8 +196,6 @@ namespace LogViewer.ViewModels
                 }
 
                 CalculateSectionPositions(_dataTimes);
-                UpdatePlotRange(); // Use default position of section as the plot range
-                ResetZoom();
             }
         }
 
@@ -218,7 +216,7 @@ namespace LogViewer.ViewModels
                     UltraSeries.Values = _ultraTimes.AsGearedValues();
                 }
 
-                ResetZoom();
+                CalculateSectionPositions(_ultraTimes);
             }
         }
 
@@ -255,8 +253,8 @@ namespace LogViewer.ViewModels
                         .Y(value => value.Y)
             };
 
-            Tooltip = new TimeSeriesTooltip();
-            ((TimeSeriesTooltip)(Tooltip)).SelectionMode = TooltipSelectionMode.OnlySender;
+            Tooltip = new TooltipOverTime();
+            ((TooltipOverTime)(Tooltip)).SelectionMode = TooltipSelectionMode.OnlySender;
 
             TitleX = "Time";
             TitleY = "";
@@ -273,8 +271,6 @@ namespace LogViewer.ViewModels
             MaxRangeX = Auto;
             MinRangeY = Auto;
             MaxRangeY = Auto;
-
-            ResetZoom();
         }
 
         private GScatterSeries CreateSeriesData(string seriesTitle, List<Point> points)
@@ -315,12 +311,13 @@ namespace LogViewer.ViewModels
             RaisePropertyChanged("SectionMax");
             RaisePropertyChanged("SectionMiddle");
             RaisePropertyChanged("SectionMiddleWidth");
+
+            UpdatePlotRange(); // Use default position of section as the plot range
+            ResetZoom();
         }
 
         public override void ResetZoom()
         {
-            if (UsingTimeAxis) SetMonthView(); // Setting large range before zoom reset will improve performance
-
             MinX = Auto;
             MaxX = Auto;
             MinY = 0;

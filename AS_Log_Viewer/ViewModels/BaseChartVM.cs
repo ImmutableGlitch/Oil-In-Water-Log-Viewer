@@ -266,12 +266,16 @@ namespace LogViewer.ViewModels
         public abstract void OnPlotRangeChanged(object source, EventArgs e);
 
         public abstract void ResetZoom();
+
         public abstract void ShowFlyout();
 
         public void ZoomIn() { }
 
         public void ZoomOut() { }
 
+        /// <summary>
+        /// Called when Chart is Updated
+        /// </summary>
         public void CalculateSeparatorX()
         {
             if (UsingTimeAxis)

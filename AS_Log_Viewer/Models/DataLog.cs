@@ -15,14 +15,15 @@ namespace LogViewer.Models
     {
         #region Public Fields
 
-        public string FilePath;
+        public string   FilePath;
         public DateTime DateTimeCreated;
+        public int      NumberOfDataPoints;
 
         public List<dynamic> Time               = new List<dynamic>();
         public List<dynamic> PPM                = new List<dynamic>();
-        public List<int>     Flu                = new List<int>();
-        public List<double>  Temperature        = new List<double>();
-        public List<double>  AverageMeasurement = new List<double>();
+        public List<dynamic> Flu                = new List<dynamic>();
+        public List<dynamic> Temperature        = new List<dynamic>();
+        public List<dynamic> AverageMeasurement = new List<dynamic>();
         public List<string>  State              = new List<string>();
         public List<string>  Comments           = new List<string>();
 
@@ -50,14 +51,6 @@ namespace LogViewer.Models
                 var timeFound = Regex.Split(FilePath, @"(\d\d_\d\d_\d\d)")[1];
                 DateTimeCreated = DateTime.ParseExact(dateFound + timeFound, "dd_MMM_yyHH_mm_ss", CultureInfo.InvariantCulture);
 
-                // Plots all logs on the same day
-                //dateFound = "01_Jan_00";
-
-                // TODO: if swapping view from timeline series to 24 hour stacked,
-                // the ticks for X will all be need to be recalculated before plotting.
-                // double stackedDate = 01_Jan_00 in ticks
-                // X = X - (X - stackedDate)
-
                 var measurementIndex = Array.IndexOf(rawDataLines, "--,") + 2;
                 if (measurementIndex != -1) // If measurements line found
                 {
@@ -65,6 +58,7 @@ namespace LogViewer.Models
                     {
                         for (int i = measurementIndex; i < count; i += 60) // Takes every 60th item which should mean every minute
                         {
+                            NumberOfDataPoints++;
                             var splitData = rawDataLines[i].Split(',');
 
                             Time.Add(DateTime.ParseExact(dateFound + splitData[0], "dd_MMM_yyH':'mm':'ss", CultureInfo.InvariantCulture).Ticks);
@@ -76,6 +70,7 @@ namespace LogViewer.Models
                             Flu.Add((int)data);
 
                             double.TryParse(splitData[4], out data);
+                            //double.TryParse(splitData[9], out data); // Huskey logs use a different format!
                             Temperature.Add(data);
 
                             double.TryParse(splitData[5], out data);
@@ -85,7 +80,7 @@ namespace LogViewer.Models
                             Comments.Add(splitData[7]); // Grabs first comment only
                         }
                     }
-                    catch (FormatException)
+                    catch (Exception)
                     {
                         Console.WriteLine("Unable to parse data points: {0}", FilePath);
                         App.GlobalConsole.WriteOutput("Unable to parse data points: " + FilePath + "\n", Colors.Red);

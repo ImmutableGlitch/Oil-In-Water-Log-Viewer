@@ -7,13 +7,34 @@
              xmlns:H="clr-namespace:LogViewer.Helper"
              mc:Ignorable="d" 
              d:DesignHeight="1080" d:DesignWidth="450"
-             DataContext="{Binding DataVM}" ScrollViewer.CanContentScroll="True">
+             DataContext="{Binding DataVM}" DataContextChanged="UserControl_DataContextChanged" ScrollViewer.CanContentScroll="True">
 
     <UserControl.Resources>
         <H:SeriesVisibilityToBoolConverter x:Key="VisToBool" />
         <H:ZoomModeConverter x:Key="ZoomConverter" />
         <H:PanModeConverter x:Key="PanConverter" />
         <H:SampleRateConverter x:Key="SampleRateConverter" />
+
+        <Style TargetType="{x:Type ListBoxItem}" x:Key="LogListStyle">
+            <Setter Property="IsSelected" Value="{Binding Visibility, Converter={StaticResource VisToBool}}" />
+            
+            <!--This will prevent colours being applied to selected items-->
+            <Style.Resources>
+                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" />
+                <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" />
+            </Style.Resources>
+        </Style>
+
+        <Style TargetType="{x:Type ListBoxItem}" x:Key="FeatureListStyle">
+            <Setter Property="IsSelected" Value="{Binding IsEnabled}" />
+
+            <!--This will prevent colours being applied to selected items-->
+            <Style.Resources>
+                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" />
+                <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" />
+            </Style.Resources>
+        </Style>
+
     </UserControl.Resources>
 
     <Grid Width="400" Margin="2">
@@ -23,6 +44,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
+        <!--Dropdown Options-->
         <UniformGrid Grid.Row="0" HorizontalAlignment="Center" H:MarginSetter.Margin="10 0">
 
             <Label Content="Zoom Mode"   FontSize="16" Padding="1" />
@@ -46,38 +68,45 @@
 
         </UniformGrid>
 
+        <!--Log List-->
         <GroupBox Grid.Row="1" Height="400" Header="Log Filter">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
+                <!--Log Selection buttons-->
+                <UniformGrid Grid.Row="0" Rows="2">
+                    <Button Name="btnSelectAll"  Click="SelectAll_Click"  Content="Select All" />
+                    <Button Name="btnSelectNone" Click="SelectNone_Click" Content="Select None" />
+                    <Button Name="btnSelectPrevious" Click="SelectPrevious_Click" Content="Select Previous" />
+                    <Button Name="btnSelectNext" Click="SelectNext_Click" Content="Select Next" />
+                </UniformGrid>
+                
                 <!--List of Logs-->
-                <ListBox x:Name="LogList" Grid.Row="0" ItemsSource="{Binding SeriesCollection}" 
-                         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                         SelectionMode="Extended" SelectionChanged="ListBox_SelectionChanged" 
+                <ListBox x:Name="LogList" Grid.Row="1" Width="Auto" ItemsSource="{Binding SeriesCollection}" 
+                         ItemContainerStyle="{StaticResource LogListStyle}"
+                         HorizontalContentAlignment="Left" VerticalContentAlignment="Center"
+                         SelectionMode="Multiple" 
                          IsTextSearchEnabled="False" Focusable="False"
                          ScrollViewer.CanContentScroll="True"
                          ScrollViewer.VerticalScrollBarVisibility="Visible">
+
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <METRO:ToggleSwitch Content="{Binding Title}"
+                            <METRO:ToggleSwitch Content="{Binding Title}" Foreground="{Binding Stroke}"
                                                 IsChecked="{Binding Visibility, Converter={StaticResource VisToBool}}"
                                                 Style="{StaticResource MahApps.Metro.Styles.ToggleSwitch.Win10}" />
                         </DataTemplate>
                     </ListBox.ItemTemplate>
+                    
                 </ListBox>
-                <!--Log Selection buttons-->
-                <UniformGrid Grid.Row="1" Rows="2">
-                    <Button Name="btnSelectAll"  Click="SelectAll_Click"  Content="Select All" />
-                    <Button Name="btnSelectNone" Click="SelectNone_Click" Content="Select None" />
-                    <Button Name="btnSelectPrevious" Content="Select Previous 5" />
-                    <Button Name="btnSelectNext" Content="Select Next 5" />
-                </UniformGrid>
+                
             </Grid>
         </GroupBox>
 
+        <!--Feature List-->
         <GroupBox Grid.Row="2" Height="200" Header="Log Features" Margin="0,5,0,0">
             <Grid>
                 <Grid.RowDefinitions>
@@ -93,14 +122,21 @@
                           ItemsSource="{Binding DisplayModes}" />
                 </StackPanel>
 
-                <!--TODO: change selectionMode based on the displayMode-->
+                
+                
+                                        <!--TODO: change selectionMode based on the displayMode-->
+                
+                
+                
                 <!--List of Log Features-->
                 <ListBox x:Name="FeatureList" Grid.Row="1" ItemsSource="{Binding LogFeatures}" 
-                         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                         SelectionMode="Extended"
-                         IsTextSearchEnabled="False" Focusable="False"
+                         ItemContainerStyle="{StaticResource FeatureListStyle}"
+                         HorizontalContentAlignment="Left" VerticalContentAlignment="Center"
+                         SelectionMode="Multiple" SelectionChanged="FeatureList_SelectionChanged"
+                         IsTextSearchEnabled="False" Focusable="True"
                          ScrollViewer.CanContentScroll="True"
                          ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <METRO:ToggleSwitch Content="{Binding FeatureName}"
@@ -108,6 +144,7 @@
                                                 Style="{StaticResource MahApps.Metro.Styles.ToggleSwitch.Win10}"/>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
+                    
                 </ListBox>
                 
             </Grid>

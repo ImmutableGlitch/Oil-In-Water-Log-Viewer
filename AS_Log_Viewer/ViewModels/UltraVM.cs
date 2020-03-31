@@ -61,7 +61,7 @@ namespace LogViewer.ViewModels
         {
             if (UsingTimeAxis) SetMonthView(); // Setting large range before zoom reset will improve performance
 
-            MinX = 11000;
+            MinX = Auto;
             MaxX = Auto;
             MinY = 0;
             MaxY = Auto;

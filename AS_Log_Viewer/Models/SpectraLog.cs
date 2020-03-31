@@ -18,13 +18,9 @@ namespace LogViewer.Models
         public string FilePath;
         public DateTime DateTimeCreated;
 
-        public double Concentration;
-        public string ConcentrationUnits;
-        public PointCollection Series_Wavelength_Reading; // Break this up into separate features?
-            //DateTimeCreated = new DateTime();
-            //Reading = 0;
-            //ReadingUnits = "ppm";
-            //Series_Wavelength_Reading = new PointCollection();
+        public double Concentration = 0;
+        public string ConcentrationUnits = "PPM";
+        public PointCollection Series_Wavelength_Reading = new PointCollection();
 
         #endregion
 
@@ -49,13 +45,16 @@ namespace LogViewer.Models
                 {
                     Console.WriteLine("Invalid Date/Time for file: {0}", FilePath);
                     App.GlobalConsole.WriteOutput("Invalid Date/Time for file: " + FilePath + "\n", Colors.Red);
+
                     return false;
                 }
-                finally
+
+                // Continue if above parsed without errors
+                try
                 {
                     var SecondLine = rawDataLines[1].Split(',');
                     Concentration = double.Parse(SecondLine[4].Substring(8)); // Use 5th item, ignore 8 chars
-                    ConcentrationUnits = SecondLine[5].Substring(6); // Use 6th item, ignore 6 chars
+                    ConcentrationUnits = SecondLine[5].Substring(6).ToUpper(); // Use 6th item, ignore 6 chars
 
                     // Extract wavelength and reading which is line 6 onwards
                     for (int i = 5; i < rawDataLines.Length; i += 30)
@@ -63,12 +62,20 @@ namespace LogViewer.Models
                         Series_Wavelength_Reading.Add(Point.Parse(rawDataLines[i]));
                     }
                 }
+                catch (Exception)
+                {
+                    Console.WriteLine("Unable to parse data points: {0}", FilePath);
+                    App.GlobalConsole.WriteOutput("Unable to parse data points: " + FilePath + "\n", Colors.Red);
+
+                    return false;
+                }
 
             }
             catch (IOException)
             {
-                Console.WriteLine("Unable to parse open file: {0}", FilePath);
-                App.GlobalConsole.WriteOutput("Unable to parse open file: " + FilePath + "\n", Colors.Red);
+                Console.WriteLine("Unable to parse file as it appears to be open: {0}", FilePath);
+                App.GlobalConsole.WriteOutput("Unable to parse file as it appears to be open: " + FilePath + "\n", Colors.Red);
+
                 return false;
             }
 

@@ -5,14 +5,14 @@ using LiveCharts.Wpf;
 namespace LogViewer.Views
 {
     /// <summary>
-    /// Interaction logic for TimeSeriesTooltip.xaml
+    /// Interaction logic for TooltipOverTime.xaml
     /// </summary>
-    public partial class TimeSeriesTooltip : IChartTooltip
+    public partial class TooltipOverTime : IChartTooltip
     {
         private TooltipData _data;
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public TimeSeriesTooltip()
+        public TooltipOverTime()
         {
             InitializeComponent();
             DataContext = this;

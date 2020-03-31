@@ -1,0 +1,52 @@
+﻿<UserControl x:Class="LogViewer.Views.TooltipStacked"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             xmlns:H="clr-namespace:LogViewer.Helper"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             Background="#E4555555" Padding="20 10" BorderThickness="2" BorderBrush="#555555">
+
+    <UserControl.Resources>
+        <H:SeriesTitleToDateStringConverter x:Key="TitleConverter"/>
+        <H:TicksToTimeStringConverter x:Key="TimeConverter"/>
+    </UserControl.Resources>
+
+    <ItemsControl ItemsSource="{Binding Data.Points}" Grid.IsSharedSizeScope="True">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="{x:Type lvc:DataPointViewModel}">
+
+
+                <Grid HorizontalAlignment="Center">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <!--Series Colour-->
+                        <Rectangle Height="15" Width="15"
+                                   Stroke="{Binding Series.Stroke}" Fill="{Binding Series.Stroke}"/>
+
+                        <!--Y value of data point-->
+                        <TextBlock x:Name="TextblockY" Margin="5 0 0 0" Foreground="White"
+                                   Text="{Binding ChartPoint.Y, StringFormat={}{0:F}}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal">
+                        <!--Title of series-->
+                        <TextBlock Foreground="White"
+                                   Text="{Binding Series.Title, Converter={StaticResource TitleConverter}}"/>
+
+                        <!--X value of data point-->
+                        <TextBlock Foreground="White"
+                                   Text="{Binding ChartPoint.X, Converter={StaticResource TimeConverter}}"/>
+                    </StackPanel>
+                    
+                </Grid>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

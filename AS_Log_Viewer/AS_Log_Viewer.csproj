@@ -37,6 +37,9 @@
   <PropertyGroup>
     <StartupObject>LogViewer.App</StartupObject>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Images\AS_icon.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="ConsoleControl.WPF, Version=1.2.1.0, Culture=neutral, PublicKeyToken=bb812711dbc508e1, processorArchitecture=MSIL">
       <HintPath>..\packages\ConsoleControl.WPF.1.2.1\lib\net40-client\ConsoleControl.WPF.dll</HintPath>
@@ -92,6 +95,7 @@
     <Compile Include="Helper\SampleRateConverter.cs" />
     <Compile Include="Helper\SeriesVisibilityToBoolConverter.cs" />
     <Compile Include="Helper\TicksToDateTimeStringConverter.cs" />
+    <Compile Include="Helper\SeriesTitleToDateStringConverter.cs" />
     <Compile Include="Helper\TicksToTimeStringConverter.cs" />
     <Compile Include="Helper\PanModeConverter.cs" />
     <Compile Include="Helper\ZoomModeConverter.cs" />
@@ -114,6 +118,9 @@
     <Compile Include="Views\Controls\CustomChart.xaml.cs">
       <DependentUpon>CustomChart.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Controls\TooltipStacked.xaml.cs">
+      <DependentUpon>TooltipStacked.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Flyouts\DataFlyoutView.xaml.cs">
       <DependentUpon>DataFlyoutView.xaml</DependentUpon>
     </Compile>
@@ -129,8 +136,8 @@
     <Compile Include="Views\TimelineView.xaml.cs">
       <DependentUpon>TimelineView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Controls\TimeSeriesTooltip.xaml.cs">
-      <DependentUpon>TimeSeriesTooltip.xaml</DependentUpon>
+    <Compile Include="Views\Controls\TooltipOverTime.xaml.cs">
+      <DependentUpon>TooltipOverTime.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -179,6 +186,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\Controls\TooltipStacked.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Flyouts\DataFlyoutView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -199,10 +210,13 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Controls\TimeSeriesTooltip.xaml">
+    <Page Include="Views\Controls\TooltipOverTime.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>xcopy "$(TargetDir)*" "E:\Data\NetworkSharedFolder\Programs\LogViewerRelease\" /s /i /y</PostBuildEvent>
+  </PropertyGroup>
 </Project>

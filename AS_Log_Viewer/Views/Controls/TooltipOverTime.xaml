@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="LogViewer.Views.TimeSeriesTooltip"
+﻿<UserControl x:Class="LogViewer.Views.TooltipOverTime"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -30,36 +30,14 @@
                                    Stroke="{Binding Series.Stroke}" Fill="{Binding Series.Stroke}"/>
 
                         <!--Y value of data point-->
-                        <TextBlock x:Name="TextblockY"
-                            Margin="5 0 0 0" Foreground="White"
+                        <TextBlock x:Name="TextblockY" Margin="5 0 0 0" Foreground="White"
                                    Text="{Binding ChartPoint.Y, StringFormat={}{0:F}}"/>
                     </StackPanel>
 
                     <!--X value of data point-->
                     <TextBlock Grid.Row="1" Foreground="White"
-                                Text="{Binding ChartPoint.X, StringFormat={}{0}, Converter={StaticResource DateTimeConverter}}"/>
+                               Text="{Binding ChartPoint.X, StringFormat={}{0}, Converter={StaticResource DateTimeConverter}}"/>
                 </Grid>
-
-                <!-- Single-line version -->
-                <!--<Grid Margin="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>-->
-
-                <!--Series Colour-->
-                <!--<Rectangle Grid.Column="0" Stroke="{Binding Series.Stroke}" Fill="{Binding Series.Stroke}"
-                               Height="15" Width="15"/>-->
-                <!--Y value of data point-->
-                <!--<TextBlock Grid.Column="1" 
-                               Margin="5 0 0 0" VerticalAlignment="Center" Foreground="White"
-                               Text="{Binding ChartPoint.Y, StringFormat={}{0:F}}"/>-->
-                <!--X value of data point-->
-                <!--<TextBlock Grid.Column="2" 
-                               Margin="5 0 0 0" VerticalAlignment="Center" Foreground="White"
-                               Text="{Binding ChartPoint.X, StringFormat=Time:{}{0}, Converter={StaticResource DateTimeConverter}}"/>-->
-                <!--</Grid>-->
 
                 <DataTemplate.Triggers>
                     <!--The Y value should not be shown when the tooltip is used in TimelineView-->
@@ -72,6 +50,10 @@
                     </DataTrigger>
 
                     <DataTrigger Binding="{Binding Series.Title}" Value="DataTimes">
+                        <Setter TargetName="TextblockY" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+
+                    <DataTrigger Binding="{Binding Series.Title}" Value="UltrasonicTimes">
                         <Setter TargetName="TextblockY" Property="Visibility" Value="Collapsed"/>
                     </DataTrigger>
 
