@@ -2,7 +2,7 @@
 using LiveCharts;
 using LiveCharts.Wpf;
 
-namespace LogViewer.Views
+namespace LogViewer.Views.Controls
 {
     /// <summary>
     /// Interaction logic for TooltipStacked.xaml

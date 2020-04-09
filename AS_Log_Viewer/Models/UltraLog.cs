@@ -14,7 +14,7 @@ namespace LogViewer.Models
     {
         #region Properties
         public string FilePath { get; private set; }
-        public DateTime DateTimeCreated { get; private set; }
+        public override DateTime DateTimeCreated { get; set; }
         public int Temperature { get; private set; }
         public int Frequency { get; private set; }
         public int Sensitivity { get; private set; }

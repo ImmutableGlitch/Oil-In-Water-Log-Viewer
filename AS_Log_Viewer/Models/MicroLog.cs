@@ -14,7 +14,7 @@ namespace LogViewer.Models
         #region Single Values
 
         public string FilePath;
-        public DateTime DateTimeCreated;
+        public override DateTime DateTimeCreated { get; set; }
         public int NumImages;
         public int UserLevel;
         public int NumberOfDaysForImagesToBeKept;

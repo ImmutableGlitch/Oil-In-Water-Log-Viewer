@@ -8,12 +8,12 @@ using System.Collections.Generic;
 using System;
 using LiveCharts.Geared;
 using System.Collections.ObjectModel;
+using LogViewer.Views.Controls;
 
 namespace LogViewer.ViewModels
 {
     class DataVM : BaseChartVM
     {
-
         #region Public Properties
 
         public bool DataFlyoutVisible
@@ -26,44 +26,17 @@ namespace LogViewer.ViewModels
             }
         }
 
-        public string OptionsButton { get { return "Data Log Options"; } }
-
-        public int SelectedSampleRate
-        {
-            get { return _selectedSampleRate; }
-            set
-            {    _selectedSampleRate = value;
-                RaisePropertyChanged("SelectedSampleRate");
-                RefreshChartData();
-            }
-        }
-
-        public string[] DisplayModes { get { return new string[] { "Over Time", "Stacked" }; } }
-
-        public string SelectedDisplayMode
-        {
-            get { return _selectedDisplayMode; }
-            set 
-            {
-                _selectedDisplayMode = value;
-                RaisePropertyChanged("SelectedDisplayMode");
-                RefreshChartData();
-            }
-        }
-
-        public ObservableCollection<LogFeature> LogFeatures { get; set; }
+        public string OptionsButton { get { return "Data Log Options"; } } // TODO: have this as flyout datatrigger instead
 
         #endregion
 
         #region Private Fields
 
-        private List<DataLog> PlottableLogs = new List<DataLog>();
-
         private bool _dataFlyoutVisible = false;
 
-        private int _selectedSampleRate = 10;
+        private LiveCharts.Wpf.Axis additionalAxis;
 
-        private string _selectedDisplayMode;
+        private bool AxisAdded = false;
 
         #endregion
 
@@ -76,24 +49,45 @@ namespace LogViewer.ViewModels
             LogFeatures = new ObservableCollection<LogFeature>
             {
                 new LogFeature("PPM", true),
-                new LogFeature("Temperature", true)
+                new LogFeature("Flu", false),
+                new LogFeature("Temperature ºC", false),
+                new LogFeature("State", false),
+                new LogFeature("Comment", false)
             };
 
-            SeriesCollection = new SeriesCollection
-            {
-                Configuration = Mappers.Xy<Point>()
-                        .X(value => value.X)
-                        .Y(value => value.Y)
-            };
+            CreateAdditionalAxis();
 
-            ZoomingMode = ZoomingOptions.X;
-            PanningMode = PanningOptions.X;
-
+            _displayModes.Add("Config");
             SelectedDisplayMode = DisplayModes[0]; // Over Time
+        }
+
+        /// <summary>
+        /// Additional Y Axis used to plot and scale flu values as they are very large compared to other features
+        /// </summary>
+        private void CreateAdditionalAxis()
+        {
+            additionalAxis = new LiveCharts.Wpf.Axis
+            {
+                Title = "Flu",
+                Foreground = new SolidColorBrush(Color.FromRgb(86, 91, 114)),
+                IsMerged = true,
+                MinValue = 0
+            };
+
+            additionalAxis.Separator.Stroke = new SolidColorBrush(Color.FromRgb(86, 91, 114));
+            additionalAxis.Separator.StrokeThickness = 1;
+            additionalAxis.Separator.StrokeDashArray = new DoubleCollection { 2 };
+            additionalAxis.Separator.IsEnabled = false;
         }
 
         public override void OnPlotRangeChanged(object source, EventArgs e)
         {
+            if (!AxisAdded)
+            {
+                ChartReference.AxisY.Add(additionalAxis);
+                AxisAdded = true;
+            }
+
             DeterminePlottableLogs();
             RefreshChartData();
         }
@@ -101,11 +95,10 @@ namespace LogViewer.ViewModels
         /// <summary>
         /// Plot series data obtained from logs on to the chart
         /// </summary>
-        /// <param name="featureNameX"></param>
-        /// <param name="featureNameY"></param>
-        private void PlotLogFeature(string featureNameX, string featureNameY)
+        /// <param name="featureName"></param>
+        private void PlotLogFeature(string featureName)
         {
-            ChangeStrokeColour(true); // Give all lines the same colour
+            CustomStrokeColour(true); // Give all lines the same colour
 
             // Arrays, for loop and AddRange used here for best performance
             int numLogs = PlottableLogs.Count;
@@ -113,6 +106,7 @@ namespace LogViewer.ViewModels
             {
                 GLineSeries[] lines = new GLineSeries[numLogs];
                 PointCollection collection;
+                int axisToUse = 0;
 
                 // For every log
                 for (int i = 0; i < numLogs; i++)
@@ -120,36 +114,42 @@ namespace LogViewer.ViewModels
                     var log = PlottableLogs[i] as DataLog;
                     collection = new PointCollection(log.NumberOfDataPoints);
 
-                    List<dynamic> featureX = new List<dynamic>();
+                    List<dynamic> featureX = log.Time;
                     List<dynamic> featureY = new List<dynamic>();
 
-                    switch (featureNameX)
-                    {
-                        case "Time":
-                            featureX = log.Time;
-                            break;
-                        case "Time Stacked":
-                            featureX = log.Time;
-                            if (i % 2 == 0) ChangeStrokeColour(true); // Change line colour every two Datalogs(24 hours)
-                            break;
-                        default:
-                            break;
-                    }
-
-                    switch (featureNameY)
+                    switch (featureName)
                     {
                         case "PPM":
                             featureY = log.PPM;
+                            axisToUse = 0;
                             break;
-                        case "Temperature":
+                        case "Flu":
+                            featureY = log.Flu;
+                            axisToUse = 1;
+                            break;
+                        case "Temperature ºC":
                             featureY = log.Temperature;
+                            axisToUse = 0;
+                            break;
+                        case "State":
+                            featureY = log.State;
+                            axisToUse = 0;
+                            break;
+                        case "Comment":
+                            featureY = log.Comment;
+                            axisToUse = 0; 
                             break;
                         default:
                             break;
                     }
 
+                    SolidColorBrush fillColour;
+
                     if (SelectedDisplayMode == DisplayModes[0]) // Over Time
                     {
+                        fillColour = CustomStrokeColour(false).CloneCurrentValue();
+                        fillColour.Opacity = 0.1;
+
                         // Create an X,Y collection from data in current log
                         for (int j = 0; j < log.NumberOfDataPoints; j += _selectedSampleRate)
                         {
@@ -158,6 +158,11 @@ namespace LogViewer.ViewModels
                     }
                     else // Stacked
                     {
+                        fillColour = Brushes.Transparent;
+
+                        // Change line colour every two Datalogs(24 hours)
+                        if (i % 2 == 0) CustomStrokeColour(true);
+
                         // Create an X,Y collection from data in current log
                         for (int j = 0; j < log.NumberOfDataPoints; j += _selectedSampleRate)
                         {
@@ -173,39 +178,23 @@ namespace LogViewer.ViewModels
                     // Create line series using the X,Y collection
                     lines[i] = new GLineSeries
                     {
-                        Title = log.DateTimeCreated.ToString() + " " + featureNameY,
+                        Title = log.DateTimeCreated.ToString() + " " + featureName,
                         Values = collection.AsGearedValues(),
                         StrokeThickness = 1,
-                        Stroke = ChangeStrokeColour(false),
-                        Fill = Brushes.Transparent,
+                        Stroke = CustomStrokeColour(false),
+                        Fill = fillColour,
                         PointGeometry = null,
-                        DataLabels = false
+                        DataLabels = false,
+                        ScalesYAt = axisToUse
                     };
                 }
 
                 SeriesCollection.AddRange(lines); // Add all lines to chart
-            }
-
-            App.GlobalConsole.WriteOutput("Data Logs Plotted...\n", Colors.Gold);
-        }
-
-        private void DeterminePlottableLogs()
-        {
-            // TODO: implement a binary search to find all logs within plottable date range
-            PlottableLogs.Clear();
-            foreach (DataLog log in Logs)
-            {
-                if (log.DateTimeCreated.Ticks >= _parentVM.MinPlotDate)
-                {
-                    if (log.DateTimeCreated.Ticks <= _parentVM.MaxPlotDate)
-                        PlottableLogs.Add(log);
-                    else // This List is sorted, so if current log is greater than MaxPlotDate then search is complete
-                        break; 
-                }
+                App.GlobalConsole.WriteOutput(numLogs + " Data Logs Plotted...\n", Colors.Gold);
             }
         }
 
-        private void RefreshChartData()
+        public override void RefreshChartData()
         {
             SeriesCollection.Clear();
 
@@ -216,13 +205,12 @@ namespace LogViewer.ViewModels
                     UsingTimeAxis = true;
 
                     TitleX = "Time";
-                    TitleY = "PPM";
+                    TitleY = "";
 
-                    LegendLoc = LegendLocation.None;
                     Tooltip = new TooltipOverTime();
                     ((TooltipOverTime)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
 
-                    MinRangeX = TimeSpan.FromHours(1).Ticks; // Max zoom to show 1 hour range
+                    MinRangeX = TimeSpan.FromMinutes(5).Ticks; // Max zoom to show 5 minute range
                     MaxRangeX = Auto;
                     MinRangeY = Auto;
                     MaxRangeY = Auto;
@@ -230,7 +218,7 @@ namespace LogViewer.ViewModels
                     // Plot each selected feature
                     foreach (var feature in LogFeatures)
                     {
-                        if (feature.IsEnabled) PlotLogFeature("Time", feature.FeatureName);
+                        if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
                     }
 
                     break;
@@ -239,14 +227,11 @@ namespace LogViewer.ViewModels
 
                     UsingTimeAxis = true;
 
-                    TitleX = "Time Stacked";
-                    TitleY = "PPM"; // TODO: link this to axis name
+                    TitleX = "24 hours Stacked";
+                    TitleY = "";
 
-                    LegendLoc = LegendLocation.None;
                     Tooltip = new TooltipStacked();
                     ((TooltipStacked)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
-
-                                // TODO: disable pan and zoom for stacked data
 
                     MinRangeX = TimeSpan.FromHours(1).Ticks; // Max zoom to show 1 hour range
                     MaxRangeX = Auto;
@@ -256,34 +241,82 @@ namespace LogViewer.ViewModels
                     // Plot each selected feature
                     foreach (var feature in LogFeatures)
                     {
-                        if (feature.IsEnabled) PlotLogFeature("Time Stacked", feature.FeatureName);
+                        if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
                     }
 
                     break;
             }
 
-            ResetZoom();
-        }
-
-        public void FeatureSelected()
-        {
-            RefreshChartData();
+            ResetZoom(); // TODO: is this resetZoom needed?
         }
 
         public override void ResetZoom()
         {
-            SetMonthView();
+            // Always using Time axis
+            SetMonthView(); // TODO: Check if this is needed
 
             MinX = Auto;
             MaxX = Auto;
 
             MinY = 0;
             MaxY = Auto;
+
+            if (AxisAdded)
+            {
+                ChartReference.AxisY[1].MinValue = 0;
+                ChartReference.AxisY[1].MaxValue = Auto;
+            }
+
         }
 
         public override void ShowFlyout()
         {
             DataFlyoutVisible = !DataFlyoutVisible;
+        }
+
+        /// <summary>
+        /// This will enable/disable certain features after changing Display Mode.
+        /// </summary>
+        public override void ValidateFeatures()
+        {
+            //LogFeatures = new ObservableCollection<LogFeature>
+            //{
+            //    new LogFeature("PPM", true),
+            //    new LogFeature("Flu", false),
+            //    new LogFeature("Temperature ºC", false),
+            //    new LogFeature("State", false),
+            //    new LogFeature("Comment", false)
+            //};
+
+            switch (SelectedDisplayMode)
+            {
+                case "Over Time":
+                    // Enable only first 3 features for this mode.
+                    LogFeatures[0].FeatureEnabled = true;
+                    LogFeatures[1].FeatureEnabled = true;
+                    LogFeatures[2].FeatureEnabled = true;
+                    LogFeatures[3].FeatureEnabled = false;
+                    LogFeatures[4].FeatureEnabled = false;
+                    break;
+
+                case "Stacked":
+                    // Enable only first 3 features for this mode.
+                    LogFeatures[0].FeatureEnabled = true;
+                    LogFeatures[1].FeatureEnabled = true;
+                    LogFeatures[2].FeatureEnabled = true;
+                    LogFeatures[3].FeatureEnabled = false;
+                    LogFeatures[4].FeatureEnabled = false;
+                    break;
+
+                case "Config":
+                    // Disable all features for this mode.
+                    LogFeatures[0].FeatureEnabled = false;
+                    LogFeatures[1].FeatureEnabled = false;
+                    LogFeatures[2].FeatureEnabled = false;
+                    LogFeatures[3].FeatureEnabled = false;
+                    LogFeatures[4].FeatureEnabled = false;
+                    break;
+            }
         }
     }
 }

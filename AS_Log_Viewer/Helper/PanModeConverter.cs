@@ -20,7 +20,7 @@ namespace LogViewer.Helper
                 case PanningOptions.Xy:
                     return "XY";
                 default:
-                    throw new ArgumentOutOfRangeException();
+                    return "X";
             }
         }
 
@@ -37,7 +37,7 @@ namespace LogViewer.Helper
                 case "XY":
                     return PanningOptions.Xy;
                 default:
-                    throw new ArgumentOutOfRangeException();
+                    return PanningOptions.X;
             }
         }
     }

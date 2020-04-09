@@ -3,34 +3,29 @@ using System.Windows;
 using System.Windows.Controls;
 using LogViewer.ViewModels;
 
-namespace LogViewer.Views
+namespace LogViewer.Views.Controls
 {
-    /// <summary>
-    /// Interaction logic for DataFlyoutView.xaml
-    /// </summary>
-    public partial class DataFlyoutView : UserControl
+    public partial class CustomFlyoutView : UserControl
     {
-        DataVM viewModel;
-        public DataFlyoutView()
+        BaseChartVM viewModel;
+        public CustomFlyoutView()
         {
             InitializeComponent();
         }
 
         private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
-            viewModel = (DataVM)DataContext;
+            viewModel = (BaseChartVM)DataContext;
         }
 
         private void SelectAll_Click(object sender, RoutedEventArgs e)
         {
             LogList.SelectAll();
-            viewModel.ResetZoom();
         }
 
         private void SelectNone_Click(object sender, RoutedEventArgs e)
         {
             LogList.UnselectAll();
-            viewModel.ResetZoom();
         }
 
         private void SelectPrevious_Click(object sender, RoutedEventArgs e)
@@ -38,23 +33,17 @@ namespace LogViewer.Views
             if (LogList.HasItems)
             {
                 if(LogList.SelectedIndex > 0) LogList.SelectedIndex--;
-                viewModel.ResetZoom();
             }
         }
 
         private void SelectNext_Click(object sender, RoutedEventArgs e)
         {
-            if (LogList.HasItems)
-            {
-                LogList.SelectedIndex++;
-                viewModel.ResetZoom();
-            }
+            if (LogList.HasItems) LogList.SelectedIndex++;
         }
 
         private void FeatureList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (LogList.Items != null) viewModel?.FeatureSelected();
+            viewModel?.RefreshChartData();
         }
-
     }
 }

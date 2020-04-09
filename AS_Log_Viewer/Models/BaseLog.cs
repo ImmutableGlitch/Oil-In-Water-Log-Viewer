@@ -8,6 +8,9 @@ namespace LogViewer.Models
 {
     public abstract class BaseLog
     {
+
+        public abstract DateTime DateTimeCreated { get; set; }
+
         public BaseLog()
         {
 

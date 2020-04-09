@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="LogViewer.Views.TooltipOverTime"
+﻿<UserControl x:Class="LogViewer.Views.Controls.TooltipOverTime"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -50,10 +50,6 @@
                     </DataTrigger>
 
                     <DataTrigger Binding="{Binding Series.Title}" Value="DataTimes">
-                        <Setter TargetName="TextblockY" Property="Visibility" Value="Collapsed"/>
-                    </DataTrigger>
-
-                    <DataTrigger Binding="{Binding Series.Title}" Value="UltrasonicTimes">
                         <Setter TargetName="TextblockY" Property="Visibility" Value="Collapsed"/>
                     </DataTrigger>
 

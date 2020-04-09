@@ -3,6 +3,7 @@ using LogViewer.Models;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Media;
 
@@ -10,13 +11,6 @@ namespace LogViewer.ViewModels
 {
     class MainWindowVM : Bindable
     {
-        /* TODO:
-         * 
-         * Full Parse and validation of each Log type!
-         * Validate imported logs as correct type
-         * Toggle command availability during tasks
-         */
-
         #region Events
         
         public delegate void PlotRangeChangedEventHandler(object source, EventArgs args);
@@ -24,6 +18,7 @@ namespace LogViewer.ViewModels
 
         public virtual void OnPlotRangeChanged()
         {
+            // TODO: use BackgroundWorker
             PlotRangeChanged?.Invoke(this, EventArgs.Empty);
         }
 
@@ -173,17 +168,17 @@ namespace LogViewer.ViewModels
 
         #region Private Fields
 
-        SpectraVM _spectraVM;
-        MicroVM _microVM;
-        DataVM _dataVM;
-        UltraVM _ultraVM;
+        SpectraVM  _spectraVM;
+        MicroVM    _microVM;
+        DataVM     _dataVM;
+        UltraVM    _ultraVM;
         TimelineVM _timelineVM;
 
         Visibility _spectraChartVisible = Visibility.Collapsed;
-        Visibility _microChartVisible = Visibility.Collapsed;
-        Visibility _dataChartVisible = Visibility.Collapsed;
-        Visibility _ultraChartVisible = Visibility.Collapsed;
-        Visibility _timeChartVisible = Visibility.Collapsed;
+        Visibility _microChartVisible   = Visibility.Collapsed;
+        Visibility _dataChartVisible    = Visibility.Collapsed;
+        Visibility _ultraChartVisible   = Visibility.Collapsed;
+        Visibility _timeChartVisible    = Visibility.Collapsed;
 
         bool _consoleFlyoutVisible = false;
 
@@ -192,7 +187,8 @@ namespace LogViewer.ViewModels
 
         readonly OpenFileDialog fileBrowser = new OpenFileDialog
         {
-            Multiselect = true
+            Multiselect = true,
+            Filter = "CSV files (*.csv)|*.csv"
         };
 
         #endregion
@@ -206,32 +202,92 @@ namespace LogViewer.ViewModels
             UltraVM    = new UltraVM(this);    PlotRangeChanged += UltraVM.OnPlotRangeChanged;
         }
 
+        private void Worker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+        }
+
+        private void Worker_ProgressChanged(object sender, ProgressChangedEventArgs e)
+        {
+        }
+
+        private void Worker_DoWork(object sender, DoWorkEventArgs e)
+        {
+        }
+
+        //private void LoadSpectraFile()
+        //{
+        //    if (fileBrowser.ShowDialog() == true)
+        //    {
+
+        //        BackgroundWorker worker = new BackgroundWorker
+        //        {
+        //            WorkerReportsProgress = true
+        //        };
+
+        //        worker.DoWork += Worker_DoWork; ;
+        //        worker.ProgressChanged += Worker_ProgressChanged;
+        //        worker.RunWorkerCompleted += Worker_RunWorkerCompleted;
+        //        worker.RunWorkerAsync();
+
+        //        SpectraVM.Logs.Clear();
+        //        App.GlobalConsole.WriteOutput("Starting to parse " + fileBrowser.FileNames.Length + " files...\n", Colors.Gold);
+
+        //        var timeArray = new List<Point>();
+
+        //        foreach (var file in fileBrowser.FileNames)
+        //        {
+        //            var temp = new SpectraLog(file);
+
+        //            if (temp.ParseFile()) // if log was parsed without errors
+        //            {
+        //                timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 3));
+        //                SpectraVM.Logs.Add(temp);
+        //            }
+        //        }
+
+        //        SpectraVM.Logs.Sort((x, y) => ((SpectraLog)x).DateTimeCreated.CompareTo(((SpectraLog)y).DateTimeCreated));
+        //        TimelineVM.SpectraTimes = timeArray; // might need passed out
+
+        //        App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
+
+        //        TimeChartVisible = Visibility.Visible;
+        //        SpectraChartVisible = Visibility.Visible;
+        //    }
+        //}
+
         private void LoadSpectraFile()
         {
             if (fileBrowser.ShowDialog() == true)
             {
-                SpectraVM.Logs.Clear();
-                var timeArray = new List<Point>();
-
-                App.GlobalConsole.WriteOutput("Starting to parse " + fileBrowser.FileNames.Length + " files...\n", Colors.Gold);
-
-                foreach (var file in fileBrowser.FileNames)
+                if (fileBrowser.FileNames.Length > 1)
                 {
-                    var temp = new SpectraLog(file);
+                    SpectraVM.Logs.Clear();
+                    var timeArray = new List<Point>();
 
-                    if (temp.ParseFile()) // if log was parsed without errors
+                    App.GlobalConsole.WriteOutput("Starting to parse " + fileBrowser.FileNames.Length + " files...\n", Colors.Gold);
+
+                    foreach (var file in fileBrowser.FileNames)
                     {
-                        timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 3));
-                        SpectraVM.Logs.Add(temp);
+                        var temp = new SpectraLog(file);
+
+                        if (temp.ParseFile()) // if log was parsed without errors
+                        {
+                            timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 3));
+                            SpectraVM.Logs.Add(temp);
+                        }
                     }
+
+                    SpectraVM.Logs.Sort((x, y) => ((SpectraLog)x).DateTimeCreated.CompareTo(((SpectraLog)y).DateTimeCreated));
+                    App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
+
+                    TimelineVM.SpectraTimes = timeArray;
+                    TimeChartVisible = Visibility.Visible;
+                    SpectraChartVisible = Visibility.Visible;
                 }
-
-                SpectraVM.Logs.Sort((x, y) => ((SpectraLog)x).DateTimeCreated.CompareTo(((SpectraLog)y).DateTimeCreated));
-                App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
-
-                TimelineVM.SpectraTimes = timeArray;
-                TimeChartVisible = Visibility.Visible;
-                SpectraChartVisible = Visibility.Visible;
+                else
+                {
+                    MessageBox.Show("Please import more than one file");
+                }
             }
         }
 
@@ -239,28 +295,35 @@ namespace LogViewer.ViewModels
         {
             if (fileBrowser.ShowDialog() == true)
             {
-                MicroVM.Logs.Clear();
-                var timeArray = new List<Point>();
-
-                App.GlobalConsole.WriteOutput("Starting to parse " + fileBrowser.FileNames.Length + " files...\n", Colors.Gold);
-
-                foreach (var file in fileBrowser.FileNames)
+                if (fileBrowser.FileNames.Length > 1)
                 {
-                    var temp = new MicroLog(file);
+                    MicroVM.Logs.Clear();
+                    var timeArray = new List<Point>();
 
-                    if (temp.ParseFile()) // if log was parsed without errors
+                    App.GlobalConsole.WriteOutput("Starting to parse " + fileBrowser.FileNames.Length + " files...\n", Colors.Gold);
+
+                    foreach (var file in fileBrowser.FileNames)
                     {
-                        timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 2));
-                        MicroVM.Logs.Add(temp);
+                        var temp = new MicroLog(file);
+
+                        if (temp.ParseFile()) // if log was parsed without errors
+                        {
+                            timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 2));
+                            MicroVM.Logs.Add(temp);
+                        }
                     }
+
+                    MicroVM.Logs.Sort((x, y) => ((MicroLog)x).DateTimeCreated.CompareTo(((MicroLog)y).DateTimeCreated));
+                    App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
+
+                    TimelineVM.MicroTimes = timeArray;
+                    TimeChartVisible = Visibility.Visible;
+                    MicroChartVisible = Visibility.Visible;
                 }
-
-                MicroVM.Logs.Sort((x, y) => ((MicroLog)x).DateTimeCreated.CompareTo(((MicroLog)y).DateTimeCreated));
-                App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
-
-                TimelineVM.MicroTimes = timeArray;
-                TimeChartVisible = Visibility.Visible;
-                MicroChartVisible = Visibility.Visible;
+                else
+                {
+                    MessageBox.Show("Please import more than one file");
+                }
             }
         }
 
@@ -268,29 +331,36 @@ namespace LogViewer.ViewModels
         {
             if (fileBrowser.ShowDialog() == true)
             {
-                DataVM.Logs.Clear();
-                var timeArray = new List<Point>();
-                DataLog temp;
-
-                App.GlobalConsole.WriteOutput("Starting to parse " + fileBrowser.FileNames.Length + " files...\n", Colors.Gold);
-
-                foreach (var file in fileBrowser.FileNames)
+                if (fileBrowser.FileNames.Length > 1)
                 {
-                    temp = new DataLog(file);
+                    DataVM.Logs.Clear();
+                    var timeArray = new List<Point>();
+                    DataLog temp;
 
-                    if (temp.ParseFile()) // if log was parsed without errors
+                    App.GlobalConsole.WriteOutput("Starting to parse " + fileBrowser.FileNames.Length + " files...\n", Colors.Gold);
+
+                    foreach (var file in fileBrowser.FileNames)
                     {
-                        timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 1));
-                        DataVM.Logs.Add(temp);
+                        temp = new DataLog(file);
+
+                        if (temp.ParseFile()) // if log was parsed without errors
+                        {
+                            timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 1));
+                            DataVM.Logs.Add(temp);
+                        }
                     }
+
+                    DataVM.Logs.Sort((x, y) => ((DataLog)x).DateTimeCreated.CompareTo(((DataLog)y).DateTimeCreated));
+                    App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
+
+                    TimelineVM.DataTimes = timeArray;
+                    TimeChartVisible = Visibility.Visible;
+                    DataChartVisible = Visibility.Visible;
                 }
-
-                DataVM.Logs.Sort((x, y) => ((DataLog)x).DateTimeCreated.CompareTo(((DataLog)y).DateTimeCreated));
-                App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
-
-                TimelineVM.DataTimes = timeArray;
-                TimeChartVisible = Visibility.Visible;
-                DataChartVisible = Visibility.Visible;
+                else
+                {
+                    MessageBox.Show("Please import more than one file");
+                }
             }
         }
 
@@ -298,28 +368,35 @@ namespace LogViewer.ViewModels
         {
             if (fileBrowser.ShowDialog() == true)
             {
-                UltraVM.Logs.Clear();
-                var timeArray = new List<Point>();
-
-                App.GlobalConsole.WriteOutput("Starting to parse " + fileBrowser.FileNames.Length + " files...\n", Colors.Gold);
-
-                foreach (var file in fileBrowser.FileNames)
+                if (fileBrowser.FileNames.Length > 1)
                 {
-                    var temp = new UltraLog(file);
+                    UltraVM.Logs.Clear();
+                    var timeArray = new List<Point>();
 
-                    if (temp.ParseFile()) // if log was parsed without errors
+                    App.GlobalConsole.WriteOutput("Starting to parse " + fileBrowser.FileNames.Length + " files...\n", Colors.Gold);
+
+                    foreach (var file in fileBrowser.FileNames)
                     {
-                        timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 0));
-                        UltraVM.Logs.Add(temp);
+                        var temp = new UltraLog(file);
+
+                        if (temp.ParseFile()) // if log was parsed without errors
+                        {
+                            timeArray.Add(new Point(temp.DateTimeCreated.Ticks, 0));
+                            UltraVM.Logs.Add(temp);
+                        }
                     }
+
+                    UltraVM.Logs.Sort((x, y) => ((UltraLog)x).DateTimeCreated.CompareTo(((UltraLog)y).DateTimeCreated));
+                    App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
+
+                    TimelineVM.UltraTimes = timeArray;
+                    TimeChartVisible = Visibility.Visible;
+                    UltraChartVisible = Visibility.Visible;
                 }
-
-                UltraVM.Logs.Sort((x, y) => ((UltraLog)x).DateTimeCreated.CompareTo(((UltraLog)y).DateTimeCreated));
-                App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
-
-                TimelineVM.UltraTimes = timeArray;
-                TimeChartVisible = Visibility.Visible;
-                UltraChartVisible = Visibility.Visible;
+                else
+                {
+                    MessageBox.Show("Please import more than one file");
+                }
             }
         }
     }

@@ -6,7 +6,7 @@ using System.Windows.Controls;
 using LiveCharts.Dtos;
 using LogViewer.ViewModels;
 
-namespace LogViewer.Views
+namespace LogViewer.Views.Controls
 {
     /// <summary>
     /// Interaction logic for CustomChart.xaml

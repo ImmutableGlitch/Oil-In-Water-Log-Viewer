@@ -7,6 +7,7 @@
         xmlns:METRO="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
         xmlns:M="clr-namespace:LogViewer.Models"
         xmlns:V="clr-namespace:LogViewer.Views"
+        xmlns:VC="clr-namespace:LogViewer.Views.Controls"
         xmlns:VM="clr-namespace:LogViewer.ViewModels"
         xmlns:H="clr-namespace:LogViewer.Helper"
                    
@@ -36,31 +37,19 @@
         <METRO:FlyoutsControl Name="flyoutsControl">
 
             <METRO:Flyout Header="Spectra Logs" Position="Right" Theme="Dark" IsOpen="{Binding SpectraVM.SpectraFlyoutVisible}">
-                <Grid Width="400" Margin="10">
-                    <StackPanel>
-                        <TextBlock Text="SpectraFlyout" />
-                    </StackPanel>
-                </Grid>
+                <VC:CustomFlyoutView DataContext="{Binding SpectraVM}"/>
             </METRO:Flyout>
 
             <METRO:Flyout Header="Microscopy Logs" Position="Right" Theme="Dark" IsOpen="{Binding MicroVM.MicroFlyoutVisible}">
-                <Grid Width="400" Margin="10">
-                    <StackPanel>
-                        <TextBlock Text="MicroFlyout" />
-                    </StackPanel>
-                </Grid>
+                <VC:CustomFlyoutView DataContext="{Binding MicroVM}"/>
             </METRO:Flyout>
 
             <METRO:Flyout Header="Data Logs" Position="Right" Theme="Dark" IsOpen="{Binding DataVM.DataFlyoutVisible}">
-                <V:DataFlyoutView />
+                <VC:CustomFlyoutView DataContext="{Binding DataVM}"/>
             </METRO:Flyout>
 
             <METRO:Flyout Header="Ultrasonic Logs" Position="Right" Theme="Dark" IsOpen="{Binding UltraVM.UltraFlyoutVisible}">
-                <Grid Width="400" Margin="10">
-                    <StackPanel>
-                        <TextBlock Text="UltraFlyout" />
-                    </StackPanel>
-                </Grid>
+                <VC:CustomFlyoutView DataContext="{Binding UltraVM}"/>
             </METRO:Flyout>
 
             <METRO:Flyout Header="Console" Position="Bottom" Theme="Dark" IsOpen="{Binding ConsoleFlyoutVisible}">

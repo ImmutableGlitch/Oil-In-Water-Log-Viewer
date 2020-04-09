@@ -19,7 +19,7 @@ namespace LogViewer.Helper
         // Convert Boolean to Visibility
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var input = (Boolean)value;
+            var input = (bool)value;
 
             // return Visible if input is true, otherwise return Hidden
             return input == true ? Visibility.Visible : Visibility.Hidden;

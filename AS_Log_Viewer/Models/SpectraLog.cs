@@ -16,7 +16,7 @@ namespace LogViewer.Models
         #region Public Fields
 
         public string FilePath;
-        public DateTime DateTimeCreated;
+        public override DateTime DateTimeCreated { get; set; }
 
         public double Concentration = 0;
         public string ConcentrationUnits = "PPM";

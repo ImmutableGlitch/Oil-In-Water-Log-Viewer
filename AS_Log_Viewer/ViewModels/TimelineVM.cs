@@ -6,6 +6,7 @@ using LiveCharts.Helpers;
 using LiveCharts.Wpf;
 using LogViewer.Helper;
 using LogViewer.Views;
+using LogViewer.Views.Controls;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -36,8 +37,7 @@ namespace LogViewer.ViewModels
             get { return _sectionMin; }
             set
             {
-                // if range is more than 30 minutes using latest value
-                if (_sectionMax - value > _minRange)
+                if (_sectionMax > value)
                 {
                     // Called only when section for min range is dragged
                     _sectionMin = value;
@@ -57,8 +57,7 @@ namespace LogViewer.ViewModels
             get { return _sectionMax; }
             set
             {
-                // if range is more than 30 minutes using latest value
-                if (value - _sectionMin > _minRange)
+                if (value > _sectionMin)
                 {
                     // Called only when section for max range is dragged
                     _sectionMax = value;
@@ -229,8 +228,6 @@ namespace LogViewer.ViewModels
         double _sectionMiddle;
         double _sectionMiddleWidth;
 
-        double _minRange = TimeSpan.FromMinutes(30).Ticks;
-
         GScatterSeries _spectraSeries;
         GScatterSeries _microSeries;
         GScatterSeries _dataSeries;
@@ -246,12 +243,6 @@ namespace LogViewer.ViewModels
         public TimelineVM(MainWindowVM parentVM)
         {
             _parentVM = parentVM;
-            SeriesCollection = new SeriesCollection
-            {
-                Configuration = Mappers.Xy<Point>()
-                        .X(value => value.X)
-                        .Y(value => value.Y)
-            };
 
             Tooltip = new TooltipOverTime();
             ((TooltipOverTime)(Tooltip)).SelectionMode = TooltipSelectionMode.OnlySender;
@@ -260,10 +251,6 @@ namespace LogViewer.ViewModels
             TitleY = "";
 
             LabelsY = new List<string> { "Ultrasonic", "Data", "Microscopy", "Spectra" };
-
-            LegendLoc = LegendLocation.None;
-            ZoomingMode = ZoomingOptions.X;
-            PanningMode = PanningOptions.X;
 
             UsingTimeAxis = true;
 
@@ -332,14 +319,24 @@ namespace LogViewer.ViewModels
             _parentVM.OnPlotRangeChanged();
         }
 
+        #region Unused Methods
+
         public override void ShowFlyout()
         {
-            throw new NotImplementedException();
         }
 
         public override void OnPlotRangeChanged(object source, EventArgs e)
         {
-            throw new NotImplementedException();
         }
+
+        public override void RefreshChartData()
+        {
+        }
+
+        public override void ValidateFeatures()
+        {
+        }
+
+        #endregion
     }
 }

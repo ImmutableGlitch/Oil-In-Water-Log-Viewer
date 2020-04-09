@@ -1,9 +1,12 @@
 ﻿using LiveCharts;
+using LiveCharts.Configurations;
 using LiveCharts.Wpf;
 using LogViewer.Helper;
 using LogViewer.Models;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
@@ -21,9 +24,37 @@ namespace LogViewer.ViewModels
 
         public List<BaseLog> Logs { get; set; }
 
+        internal List<BaseLog> PlottableLogs = new List<BaseLog>();
+
+        public ObservableCollection<LogFeature> LogFeatures { get; set; }
+
         public string[] SampleRates
         {
             get { return new string[4] { "Full", "High", "Medium", "Low" }; }
+        }
+
+        public int SelectedSampleRate
+        {
+            get { return _selectedSampleRate; }
+            set
+            {
+                _selectedSampleRate = value;
+                RaisePropertyChanged("SelectedSampleRate");
+                RefreshChartData();
+            }
+        }
+
+        public List<string> DisplayModes { get { return _displayModes; } }
+        public string SelectedDisplayMode
+        {
+            get { return _selectedDisplayMode; }
+            set
+            {
+                _selectedDisplayMode = value;
+                RaisePropertyChanged("SelectedDisplayMode");
+                ValidateFeatures();
+                RefreshChartData();
+            }
         }
 
         public CartesianChart ChartReference { get; set; }
@@ -224,12 +255,17 @@ namespace LogViewer.ViewModels
         private static List<SolidColorBrush>.Enumerator StrokeColourEnumerator = StrokeColours.GetEnumerator();
 
         protected MainWindowVM _parentVM;
-        SeriesCollection _seriesCollection;
+        SeriesCollection _seriesCollection = new SeriesCollection
+        {
+            Configuration = Mappers.Xy<Point>()
+                        .X(value => value.X)
+                        .Y(value => value.Y)
+        };
         Func<double, string> _formatter;
         UserControl _tooltip;
-        ZoomingOptions _zoomingMode;
-        PanningOptions _panningMode;
-        LegendLocation _legendLoc;
+        ZoomingOptions _zoomingMode = ZoomingOptions.X;
+        PanningOptions _panningMode = PanningOptions.X;
+        LegendLocation _legendLoc = LegendLocation.None;
         IList<string> _labelsX;
         IList<string> _labelsY;
         string _titleX;
@@ -245,9 +281,12 @@ namespace LogViewer.ViewModels
         double _unitsX;
         double _stepX;
         bool _usingTimeAxis;
+        internal int _selectedSampleRate = 10; // 10 = Medium (See SampleRateConverter.cs)
+        internal List<string> _displayModes = new List<string>() { "Over Time", "Stacked" };
+        internal string _selectedDisplayMode;
         #endregion
 
-        public SolidColorBrush ChangeStrokeColour(bool updateColour)
+        public SolidColorBrush CustomStrokeColour(bool updateColour)
         {
             if (updateColour)
             {
@@ -265,9 +304,29 @@ namespace LogViewer.ViewModels
 
         public abstract void OnPlotRangeChanged(object source, EventArgs e);
 
+        public abstract void RefreshChartData();
+
         public abstract void ResetZoom();
 
         public abstract void ShowFlyout();
+
+        internal void DeterminePlottableLogs()
+        {
+            // TODO: implement a binary search to find all logs within plottable date range
+            PlottableLogs.Clear();
+            foreach (var log in Logs)
+            {
+                if (log.DateTimeCreated.Ticks >= _parentVM.MinPlotDate)
+                {
+                    if (log.DateTimeCreated.Ticks <= _parentVM.MaxPlotDate)
+                        PlottableLogs.Add(log);
+                    else 
+                        // This List is sorted, so if current log is greater than MaxPlotDate then search is complete
+                        break;
+                }
+            }
+        }
+        public abstract void ValidateFeatures();
 
         public void ZoomIn() { }
 

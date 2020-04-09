@@ -121,8 +121,8 @@
     <Compile Include="Views\Controls\TooltipStacked.xaml.cs">
       <DependentUpon>TooltipStacked.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Flyouts\DataFlyoutView.xaml.cs">
-      <DependentUpon>DataFlyoutView.xaml</DependentUpon>
+    <Compile Include="Views\Controls\CustomFlyoutView.xaml.cs">
+      <DependentUpon>CustomFlyoutView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\ChartView.xaml.cs">
       <DependentUpon>ChartView.xaml</DependentUpon>
@@ -190,7 +190,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Flyouts\DataFlyoutView.xaml">
+    <Page Include="Views\Controls\CustomFlyoutView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

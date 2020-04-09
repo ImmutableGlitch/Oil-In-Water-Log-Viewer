@@ -16,7 +16,7 @@ namespace LogViewer.Models
         #region Public Fields
 
         public string   FilePath;
-        public DateTime DateTimeCreated;
+        public override DateTime DateTimeCreated { get; set; }
         public int      NumberOfDataPoints;
 
         public List<dynamic> Time               = new List<dynamic>();
@@ -24,8 +24,8 @@ namespace LogViewer.Models
         public List<dynamic> Flu                = new List<dynamic>();
         public List<dynamic> Temperature        = new List<dynamic>();
         public List<dynamic> AverageMeasurement = new List<dynamic>();
-        public List<string>  State              = new List<string>();
-        public List<string>  Comments           = new List<string>();
+        public List<dynamic> State              = new List<dynamic>();
+        public List<dynamic> Comment           = new List<dynamic>();
 
         #endregion
 
@@ -77,7 +77,7 @@ namespace LogViewer.Models
                             AverageMeasurement.Add(data);
 
                             State.Add(splitData[6]);
-                            Comments.Add(splitData[7]); // Grabs first comment only
+                            Comment.Add(splitData[7]); // Grabs first comment only
                         }
                     }
                     catch (Exception)
