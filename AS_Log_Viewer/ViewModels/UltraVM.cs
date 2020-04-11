@@ -35,6 +35,10 @@ namespace LogViewer.ViewModels
         
         private bool _ultraFlyoutVisible = false;
 
+        private LiveCharts.Wpf.Axis additionalAxis;
+
+        private bool AxisAdded = false;
+
         #endregion
 
         public UltraVM(MainWindowVM parentVM)
@@ -47,14 +51,41 @@ namespace LogViewer.ViewModels
             {
                 new LogFeature("Power", true),
                 new LogFeature("Temperature ºC", false),
-                new LogFeature("Frequency Setting", false)
+                new LogFeature("Frequency Setting", true)
             };
+
+            CreateAdditionalAxis();
 
             SelectedDisplayMode = DisplayModes[0]; // Over Time
         }
 
+        /// <summary>
+        /// Additional Y Axis used to plot and scale Frequency Setting values
+        /// </summary>
+        private void CreateAdditionalAxis()
+        {
+            additionalAxis = new LiveCharts.Wpf.Axis
+            {
+                Title = "Frequency Setting",
+                Foreground = new SolidColorBrush(Color.FromRgb(86, 91, 114)),
+                IsMerged = true,
+                MinValue = 0
+            };
+
+            additionalAxis.Separator.Stroke = new SolidColorBrush(Color.FromRgb(86, 91, 114));
+            additionalAxis.Separator.StrokeThickness = 1;
+            additionalAxis.Separator.StrokeDashArray = new DoubleCollection { 2 };
+            additionalAxis.Separator.IsEnabled = false;
+        }
+
         public override void OnPlotRangeChanged(object source, EventArgs e)
         {
+            if (!AxisAdded)
+            {
+                ChartReference.AxisY.Add(additionalAxis);
+                AxisAdded = true;
+            }
+
             DeterminePlottableLogs();
             RefreshChartData();
         }
@@ -65,95 +96,83 @@ namespace LogViewer.ViewModels
 
             // Arrays, for loop and AddRange used here for best performance
             int numLogs = PlottableLogs.Count;
-            //if (numLogs > 0)
-            //{
-            //    GLineSeries[] lines = new GLineSeries[numLogs];
-            //    PointCollection collection;
-            //    int axisToUse = 0;
+            if (numLogs > 0)
+            {
+                PointCollection collection = new PointCollection();
 
-            //    // For every log
-            //    for (int i = 0; i < numLogs; i++)
-            //    {
-            //        var log = PlottableLogs[i] as DataLog;
-            //        collection = new PointCollection(log.NumberOfDataPoints);
+                if (SelectedDisplayMode == DisplayModes[0]) // Over Time
+                {
+                    int featureY = 0;
+                    string title = "";
+                    int axisToUse = 0;
 
-            //        List<dynamic> featureX = log.Time;
-            //        List<dynamic> featureY = new List<dynamic>();
+                    var fillColour = CustomStrokeColour(false).CloneCurrentValue();
+                    fillColour.Opacity = 0.1;
 
-            //        switch (featureName)
-            //        {
-            //            case "PPM":
-            //                featureY = log.PPM;
-            //                axisToUse = 0;
-            //                break;
-            //            case "Flu":
-            //                featureY = log.Flu;
-            //                axisToUse = 1;
-            //                break;
-            //            case "Temperature ºC":
-            //                featureY = log.Temperature;
-            //                axisToUse = 0;
-            //                break;
-            //            case "State":
-            //                featureY = log.State;
-            //                axisToUse = 0;
-            //                break;
-            //            case "Comment":
-            //                featureY = log.Comment;
-            //                axisToUse = 0;
-            //                break;
-            //            default:
-            //                break;
-            //        }
+                    // For every log
+                    for (int i = 0; i < numLogs; i++)
+                    {
+                        var log = PlottableLogs[i] as UltraLog;
 
-            //        SolidColorBrush fillColour;
+                        switch (featureName)
+                        {
+                            case "Temperature ºC":
+                                featureY = log.Temperature;
+                                title = "Temperature Over Time";
+                                break;
+                            case "Frequency Setting":
+                                featureY = log.Frequency;
+                                title = "Frequency Setting Over Time";
+                                axisToUse = 1;
+                                break;
+                        }
 
-            //        if (SelectedDisplayMode == DisplayModes[0]) // Over Time
-            //        {
-            //            fillColour = CustomStrokeColour(false).CloneCurrentValue();
-            //            fillColour.Opacity = 0.1;
+                        collection.Add(new Point(log.DateTimeCreated.Ticks, featureY));
+                    }
 
-            //            // Create an X,Y collection from data in current log
-            //            for (int j = 0; j < log.NumberOfDataPoints; j += _selectedSampleRate)
-            //            {
-            //                collection.Add(new Point((double)featureX[j], (double)featureY[j]));
-            //            }
-            //        }
-            //        else // Stacked
-            //        {
-            //            fillColour = Brushes.Transparent;
+                    GLineSeries line = new GLineSeries
+                    {
+                        Title = title,
+                        Values = collection.AsGearedValues(),
+                        StrokeThickness = 1,
+                        LineSmoothness = 0,
+                        Stroke = CustomStrokeColour(false),
+                        Fill = fillColour,
+                        PointGeometry = null,
+                        DataLabels = false,
+                        ScalesYAt = axisToUse
+                    };
 
-            //            // Change line colour every two Datalogs(24 hours)
-            //            if (i % 2 == 0) CustomStrokeColour(true);
+                    SeriesCollection.Add(line);
+                }
+                else // Stacked
+                {
+                    GLineSeries[] lines = new GLineSeries[numLogs];
 
-            //            // Create an X,Y collection from data in current log
-            //            for (int j = 0; j < log.NumberOfDataPoints; j += _selectedSampleRate)
-            //            {
-            //                var originalTime = new TimeSpan(featureX[j]);
+                    // For every log
+                    for (int i = 0; i < numLogs; i++)
+                    {
+                        var log = PlottableLogs[i] as UltraLog;
+                        collection = log.Series_Frequency_Power;
 
-            //                var stackedTime = new DateTime(2020, 1, 1,
-            //                    originalTime.Hours, originalTime.Minutes, originalTime.Seconds);
+                        // Create line series using the X,Y collection
+                        lines[i] = new GLineSeries
+                        {
+                            Title = log.DateTimeCreated.ToString() + " Power",
+                            Values = collection.AsGearedValues(),
+                            StrokeThickness = 1,
+                            Stroke = CustomStrokeColour(true),
+                            Fill = Brushes.Transparent,
+                            PointGeometry = null,
+                            DataLabels = false
+                        };
+                    }
 
-            //                collection.Add(new Point(stackedTime.Ticks, (double)featureY[j]));
-            //            }
-            //        }
-            //        // Create line series using the X,Y collection
-            //        lines[i] = new GLineSeries
-            //        {
-            //            Title = log.DateTimeCreated.ToString() + " " + featureName,
-            //            Values = collection.AsGearedValues(),
-            //            StrokeThickness = 1,
-            //            Stroke = CustomStrokeColour(false),
-            //            Fill = fillColour,
-            //            PointGeometry = null,
-            //            DataLabels = false,
-            //            ScalesYAt = axisToUse
-            //        };
-            //    }
+                    SeriesCollection.AddRange(lines);
+                }
 
-            //    SeriesCollection.AddRange(lines); // Add all lines to chart
-            //    App.GlobalConsole.WriteOutput(numLogs + " Ultrasonic Logs Plotted...\n", Colors.Gold);
-            //}
+                App.GlobalConsole.WriteOutput(numLogs + " Ultrasonic Logs Plotted...\n", Colors.Gold);
+            }
         }
 
         public override void RefreshChartData()
@@ -171,18 +190,6 @@ namespace LogViewer.ViewModels
 
                     Tooltip = new TooltipOverTime();
                     ((TooltipOverTime)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
-
-                    MinRangeX = TimeSpan.FromMinutes(5).Ticks; // Max zoom to show 5 minute range
-                    MaxRangeX = Auto;
-                    MinRangeY = Auto;
-                    MaxRangeY = Auto;
-
-                    // Plot each selected feature
-                    foreach (var feature in LogFeatures)
-                    {
-                        if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
-                    }
-
                     break;
 
                 case "Stacked":
@@ -198,19 +205,13 @@ namespace LogViewer.ViewModels
                     StepX     = Auto;
                     UnitsX    = Auto;
                     Formatter = null;
-
-                    MinRangeX = Auto;
-                    MaxRangeX = Auto;
-                    MinRangeY = Auto;
-                    MaxRangeY = Auto;
-
-                    // Plot each selected feature
-                    foreach (var feature in LogFeatures)
-                    {
-                        if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
-                    }
-
                     break;
+            }
+
+            // Plot each selected feature
+            foreach (var feature in LogFeatures)
+            {
+                if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
             }
 
             ResetZoom();
@@ -218,10 +219,10 @@ namespace LogViewer.ViewModels
 
         public override void ResetZoom()
         {
-            //if (UsingTimeAxis) SetMonthView(); // Setting large range before zoom reset will improve performance
-
             MinX = Auto;
             MaxX = Auto;
+
+            if (UsingTimeAxis) MaxRangeX = _parentVM.MaxPlotDate - _parentVM.MinPlotDate;
 
             MinY = 0;
             MaxY = Auto;
@@ -232,14 +233,14 @@ namespace LogViewer.ViewModels
             UltraFlyoutVisible = !UltraFlyoutVisible;
         }
 
+        /// <summary>
+        /// This will enable/disable certain features after changing Display Mode.
+        /// </summary>
         public override void ValidateFeatures()
         {
-            //LogFeatures = new ObservableCollection<LogFeature>
-            //{
-            //    new LogFeature("Power", true),
-            //    new LogFeature("Temperature ºC", false),
-            //    new LogFeature("Frequency Setting", false)
-            //};
+            //    new LogFeature("Power"
+            //    new LogFeature("Temperature ºC"
+            //    new LogFeature("Frequency Setting"
 
             switch (SelectedDisplayMode)
             {

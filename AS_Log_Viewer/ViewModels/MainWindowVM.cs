@@ -35,6 +35,8 @@ namespace LogViewer.ViewModels
 
         #region Public Properties
 
+        #region View Models
+
         public SpectraVM SpectraVM
         {
             get { return _spectraVM; }
@@ -83,6 +85,10 @@ namespace LogViewer.ViewModels
                 RaisePropertyChanged("TimelineVM");
             }
         }
+
+        #endregion
+
+        #region Console and Chart visibility
 
         public Visibility SpectraChartVisible
         {
@@ -134,6 +140,56 @@ namespace LogViewer.ViewModels
             }
         }
 
+        public bool WindowCmdSpectraEnabled
+        {
+            get { return _windowCmdSpectraEnabled; }
+            set
+            {
+                _windowCmdSpectraEnabled = value;
+                RaisePropertyChanged("WindowCmdSpectraEnabled");
+            }
+        }
+
+        public bool WindowCmdMicroEnabled
+        {
+            get { return _windowCmdMicroEnabled; }
+            set
+            {
+                _windowCmdMicroEnabled = value;
+                RaisePropertyChanged("WindowCmdMicroEnabled");
+            }
+        }
+
+        public bool WindowCmdDataEnabled
+        {
+            get { return _windowCmdDataEnabled; }
+            set
+            {
+                _windowCmdDataEnabled = value;
+                RaisePropertyChanged("WindowCmdDataEnabled");
+            }
+        }
+
+        public bool WindowCmdUltraEnabled
+        {
+            get { return _windowCmdUltraEnabled; }
+            set
+            {
+                _windowCmdUltraEnabled = value;
+                RaisePropertyChanged("WindowCmdUltraEnabled");
+            }
+        }
+
+        public bool WindowCmdTimelineEnabled
+        {
+            get { return _windowCmdTimelineEnabled; }
+            set
+            {
+                _windowCmdTimelineEnabled = value;
+                RaisePropertyChanged("WindowCmdTimelineEnabled");
+            }
+        }
+
         public bool ConsoleFlyoutVisible
         {
             get { return _consoleFlyoutVisible; }
@@ -143,6 +199,8 @@ namespace LogViewer.ViewModels
                 RaisePropertyChanged("ConsoleFlyoutVisible");
             }
         }
+
+        #endregion
 
         public double MinPlotDate
         {
@@ -180,6 +238,12 @@ namespace LogViewer.ViewModels
         Visibility _ultraChartVisible   = Visibility.Collapsed;
         Visibility _timeChartVisible    = Visibility.Collapsed;
 
+        bool _windowCmdSpectraEnabled  = false;
+        bool _windowCmdMicroEnabled    = false;
+        bool _windowCmdDataEnabled     = false;
+        bool _windowCmdUltraEnabled    = false;
+        bool _windowCmdTimelineEnabled = false;
+
         bool _consoleFlyoutVisible = false;
 
         double _minPlotDate;
@@ -201,6 +265,8 @@ namespace LogViewer.ViewModels
             DataVM     = new DataVM(this);     PlotRangeChanged += DataVM.OnPlotRangeChanged;
             UltraVM    = new UltraVM(this);    PlotRangeChanged += UltraVM.OnPlotRangeChanged;
         }
+
+        #region BackgroundWorker methods
 
         private void Worker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
@@ -255,6 +321,8 @@ namespace LogViewer.ViewModels
         //    }
         //}
 
+        #endregion
+
         private void LoadSpectraFile()
         {
             if (fileBrowser.ShowDialog() == true)
@@ -281,7 +349,11 @@ namespace LogViewer.ViewModels
                     App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
 
                     TimelineVM.SpectraTimes = timeArray;
-                    TimeChartVisible = Visibility.Visible;
+
+                    WindowCmdTimelineEnabled = true;
+                    WindowCmdSpectraEnabled  = true;
+
+                    TimeChartVisible    = Visibility.Visible;
                     SpectraChartVisible = Visibility.Visible;
                 }
                 else
@@ -317,7 +389,11 @@ namespace LogViewer.ViewModels
                     App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
 
                     TimelineVM.MicroTimes = timeArray;
-                    TimeChartVisible = Visibility.Visible;
+
+                    WindowCmdTimelineEnabled = true;
+                    WindowCmdMicroEnabled    = true;
+
+                    TimeChartVisible  = Visibility.Visible;
                     MicroChartVisible = Visibility.Visible;
                 }
                 else
@@ -354,6 +430,10 @@ namespace LogViewer.ViewModels
                     App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
 
                     TimelineVM.DataTimes = timeArray;
+
+                    WindowCmdTimelineEnabled = true;
+                    WindowCmdDataEnabled     = true;
+
                     TimeChartVisible = Visibility.Visible;
                     DataChartVisible = Visibility.Visible;
                 }
@@ -390,7 +470,11 @@ namespace LogViewer.ViewModels
                     App.GlobalConsole.WriteOutput("Parsing completed.\n", Colors.Gold);
 
                     TimelineVM.UltraTimes = timeArray;
-                    TimeChartVisible = Visibility.Visible;
+
+                    WindowCmdTimelineEnabled = true;
+                    WindowCmdUltraEnabled    = true;
+
+                    TimeChartVisible  = Visibility.Visible;
                     UltraChartVisible = Visibility.Visible;
                 }
                 else

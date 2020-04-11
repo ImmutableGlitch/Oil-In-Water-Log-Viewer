@@ -19,7 +19,7 @@ namespace LogViewer.Models
         public int Frequency { get; private set; }
         public int Sensitivity { get; private set; }
         public int Offset { get; private set; }
-        public PointCollection DataPoints { get; private set; }
+        public PointCollection Series_Frequency_Power { get; private set; }
         #endregion
 
         public UltraLog(string filePath)
@@ -30,7 +30,7 @@ namespace LogViewer.Models
             Frequency = 0;
             Sensitivity = 0;
             Offset = 0;
-            DataPoints = new PointCollection();
+            Series_Frequency_Power = new PointCollection();
         }
 
         public override bool ParseFile()
@@ -50,7 +50,7 @@ namespace LogViewer.Models
                     for (int i = 1; i < count - 3; i++)
                     {
                         var splitData = rawDataLines[i].Split(',');
-                        DataPoints.Add(Point.Parse(splitData[0] + "," + splitData[1])); // frequency,power
+                        Series_Frequency_Power.Add(Point.Parse(splitData[0] + "," + splitData[1])); // frequency,power
                     }
 
                 }

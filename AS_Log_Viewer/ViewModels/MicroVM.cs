@@ -64,100 +64,6 @@ namespace LogViewer.ViewModels
 
         private void PlotLogFeature(string featureName)
         {
-            CustomStrokeColour(true); // Give all lines the same colour
-
-            // Arrays, for loop and AddRange used here for best performance
-            int numLogs = PlottableLogs.Count;
-            //if (numLogs > 0)
-            //{
-            //    GLineSeries[] lines = new GLineSeries[numLogs];
-            //    PointCollection collection;
-            //    int axisToUse = 0;
-
-            //    // For every log
-            //    for (int i = 0; i < numLogs; i++)
-            //    {
-            //        var log = PlottableLogs[i] as DataLog;
-            //        collection = new PointCollection(log.NumberOfDataPoints);
-
-            //        List<dynamic> featureX = log.Time;
-            //        List<dynamic> featureY = new List<dynamic>();
-
-            //        switch (featureName)
-            //        {
-            //            case "PPM":
-            //                featureY = log.PPM;
-            //                axisToUse = 0;
-            //                break;
-            //            case "Flu":
-            //                featureY = log.Flu;
-            //                axisToUse = 1;
-            //                break;
-            //            case "Temperature ºC":
-            //                featureY = log.Temperature;
-            //                axisToUse = 0;
-            //                break;
-            //            case "State":
-            //                featureY = log.State;
-            //                axisToUse = 0;
-            //                break;
-            //            case "Comment":
-            //                featureY = log.Comment;
-            //                axisToUse = 0;
-            //                break;
-            //            default:
-            //                break;
-            //        }
-
-            //        SolidColorBrush fillColour;
-
-            //        if (SelectedDisplayMode == DisplayModes[0]) // Over Time
-            //        {
-            //            fillColour = CustomStrokeColour(false).CloneCurrentValue();
-            //            fillColour.Opacity = 0.1;
-
-            //            // Create an X,Y collection from data in current log
-            //            for (int j = 0; j < log.NumberOfDataPoints; j += _selectedSampleRate)
-            //            {
-            //                collection.Add(new Point((double)featureX[j], (double)featureY[j]));
-            //            }
-            //        }
-            //        else // Stacked
-            //        {
-            //            fillColour = Brushes.Transparent;
-
-            //            // Change line colour every two Datalogs(24 hours)
-            //            if (i % 2 == 0) CustomStrokeColour(true);
-
-            //            // Create an X,Y collection from data in current log
-            //            for (int j = 0; j < log.NumberOfDataPoints; j += _selectedSampleRate)
-            //            {
-            //                var originalTime = new TimeSpan(featureX[j]);
-
-            //                var stackedTime = new DateTime(2020, 1, 1,
-            //                    originalTime.Hours, originalTime.Minutes, originalTime.Seconds);
-
-            //                collection.Add(new Point(stackedTime.Ticks, (double)featureY[j]));
-            //            }
-            //        }
-
-            //        // Create line series using the X,Y collection
-            //        lines[i] = new GLineSeries
-            //        {
-            //            Title = log.DateTimeCreated.ToString() + " " + featureName,
-            //            Values = collection.AsGearedValues(),
-            //            StrokeThickness = 1,
-            //            Stroke = CustomStrokeColour(false),
-            //            Fill = fillColour,
-            //            PointGeometry = null,
-            //            DataLabels = false,
-            //            ScalesYAt = axisToUse
-            //        };
-            //    }
-
-            //    SeriesCollection.AddRange(lines); // Add all lines to chart
-                //App.GlobalConsole.WriteOutput(numLogs + " Microscopy Logs Plotted...\n", Colors.Gold);
-            //}
         }
 
         public override void RefreshChartData()
@@ -175,18 +81,6 @@ namespace LogViewer.ViewModels
 
                     Tooltip = new TooltipOverTime();
                     ((TooltipOverTime)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
-
-                    MinRangeX = TimeSpan.FromMinutes(5).Ticks; // Max zoom to show 5 minute range
-                    MaxRangeX = Auto;
-                    MinRangeY = Auto;
-                    MaxRangeY = Auto;
-
-                    // Plot each selected feature
-                    foreach (var feature in LogFeatures)
-                    {
-                        if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
-                    }
-
                     break;
 
                 case "Stacked":
@@ -198,22 +92,16 @@ namespace LogViewer.ViewModels
 
                     Tooltip = new TooltipStacked();
                     ((TooltipStacked)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
-
-                    MinRangeX = TimeSpan.FromHours(1).Ticks; // Max zoom to show 1 hour range
-                    MaxRangeX = Auto;
-                    MinRangeY = Auto;
-                    MaxRangeY = Auto;
-
-                    // Plot each selected feature
-                    foreach (var feature in LogFeatures)
-                    {
-                        if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
-                    }
-
                     break;
 
                 case "Pie Chart":
                     break;
+            }
+
+            // Plot each selected feature
+            foreach (var feature in LogFeatures)
+            {
+                if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
             }
 
             ResetZoom();
@@ -221,10 +109,10 @@ namespace LogViewer.ViewModels
 
         public override void ResetZoom()
         {
-            //if (UsingTimeAxis) SetMonthView(); // Setting large range before zoom reset will improve performance
-
             MinX = Auto;
             MaxX = Auto;
+
+            if (UsingTimeAxis) MaxRangeX = _parentVM.MaxPlotDate - _parentVM.MinPlotDate;
 
             MinY = 0;
             MaxY = Auto;

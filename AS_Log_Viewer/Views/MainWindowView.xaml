@@ -22,13 +22,13 @@
     <!--Commands in title bar to toggle visibility of charts/views-->
     <METRO:MetroWindow.RightWindowCommands>
         <METRO:WindowCommands>
-            <Button Content="Console Window"    Click="ToggleConsoleView" />
-            <Button Content="File Browser"      Click="ToggleFileBrowseView" />
-            <Button Content="Timeline"          Click="ToggleTimelineView"/>
-            <Button Content="Spectra Chart"     Click="ToggleSpectraView"/>
-            <Button Content="Micro Chart"       Click="ToggleMicroView"/>
-            <Button Content="Data Chart"        Click="ToggleDataView"/>
-            <Button Content="Ultra Chart"       Click="ToggleUltraView"/>
+            <Button Content="Console Window" Click="ToggleConsoleView" />
+            <Button Content="File Browser"   Click="ToggleFileBrowseView" />
+            <Button Content="Timeline"       Click="ToggleTimelineView"   IsEnabled="{Binding WindowCmdTimelineEnabled}" />
+            <Button Content="Spectra Chart"  Click="ToggleSpectraView"    IsEnabled="{Binding WindowCmdSpectraEnabled}" />
+            <Button Content="Micro Chart"    Click="ToggleMicroView"      IsEnabled="{Binding WindowCmdMicroEnabled}" />
+            <Button Content="Data Chart"     Click="ToggleDataView"       IsEnabled="{Binding WindowCmdDataEnabled}" />
+            <Button Content="Ultra Chart"    Click="ToggleUltraView"      IsEnabled="{Binding WindowCmdUltraEnabled}" />
         </METRO:WindowCommands>
     </METRO:MetroWindow.RightWindowCommands>
 

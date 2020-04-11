@@ -104,8 +104,10 @@ namespace LogViewer.ViewModels
             int numLogs = PlottableLogs.Count;
             if (numLogs > 0)
             {
-                GLineSeries[] lines = new GLineSeries[numLogs];
+                List<dynamic> featureY = new List<dynamic>();
                 PointCollection collection;
+                GLineSeries[] lines = new GLineSeries[numLogs];
+                SolidColorBrush fillColour = new SolidColorBrush();
                 int axisToUse = 0;
 
                 // For every log
@@ -114,14 +116,10 @@ namespace LogViewer.ViewModels
                     var log = PlottableLogs[i] as DataLog;
                     collection = new PointCollection(log.NumberOfDataPoints);
 
-                    List<dynamic> featureX = log.Time;
-                    List<dynamic> featureY = new List<dynamic>();
-
                     switch (featureName)
                     {
                         case "PPM":
                             featureY = log.PPM;
-                            axisToUse = 0;
                             break;
                         case "Flu":
                             featureY = log.Flu;
@@ -129,21 +127,14 @@ namespace LogViewer.ViewModels
                             break;
                         case "Temperature ºC":
                             featureY = log.Temperature;
-                            axisToUse = 0;
                             break;
                         case "State":
                             featureY = log.State;
-                            axisToUse = 0;
                             break;
                         case "Comment":
                             featureY = log.Comment;
-                            axisToUse = 0; 
-                            break;
-                        default:
                             break;
                     }
-
-                    SolidColorBrush fillColour;
 
                     if (SelectedDisplayMode == DisplayModes[0]) // Over Time
                     {
@@ -153,10 +144,10 @@ namespace LogViewer.ViewModels
                         // Create an X,Y collection from data in current log
                         for (int j = 0; j < log.NumberOfDataPoints; j += _selectedSampleRate)
                         {
-                            collection.Add(new Point((double)featureX[j], (double)featureY[j]));
+                            collection.Add(new Point((double)log.Time[j], (double)featureY[j]));
                         }
                     }
-                    else // Stacked
+                    else if (SelectedDisplayMode == DisplayModes[1])// Stacked
                     {
                         fillColour = Brushes.Transparent;
 
@@ -166,13 +157,17 @@ namespace LogViewer.ViewModels
                         // Create an X,Y collection from data in current log
                         for (int j = 0; j < log.NumberOfDataPoints; j += _selectedSampleRate)
                         {
-                            var originalTime = new TimeSpan(featureX[j]);
+                            var originalTime = new TimeSpan(log.Time[j]);
 
                             var stackedTime = new DateTime(2020, 1, 1,
                                 originalTime.Hours, originalTime.Minutes, originalTime.Seconds);
 
                             collection.Add(new Point(stackedTime.Ticks, (double)featureY[j]));
                         }
+                    }
+                    else
+                    {
+                        //TODO: Config Mode
                     }
 
                     // Create line series using the X,Y collection
@@ -209,18 +204,6 @@ namespace LogViewer.ViewModels
 
                     Tooltip = new TooltipOverTime();
                     ((TooltipOverTime)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
-
-                    MinRangeX = TimeSpan.FromMinutes(5).Ticks; // Max zoom to show 5 minute range
-                    MaxRangeX = Auto;
-                    MinRangeY = Auto;
-                    MaxRangeY = Auto;
-
-                    // Plot each selected feature
-                    foreach (var feature in LogFeatures)
-                    {
-                        if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
-                    }
-
                     break;
 
                 case "Stacked":
@@ -232,19 +215,13 @@ namespace LogViewer.ViewModels
 
                     Tooltip = new TooltipStacked();
                     ((TooltipStacked)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
-
-                    MinRangeX = TimeSpan.FromHours(1).Ticks; // Max zoom to show 1 hour range
-                    MaxRangeX = Auto;
-                    MinRangeY = Auto;
-                    MaxRangeY = Auto;
-
-                    // Plot each selected feature
-                    foreach (var feature in LogFeatures)
-                    {
-                        if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
-                    }
-
                     break;
+            }
+
+            // Plot each selected feature
+            foreach (var feature in LogFeatures)
+            {
+                if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature(feature.FeatureName);
             }
 
             ResetZoom(); // TODO: is this resetZoom needed?
@@ -252,11 +229,10 @@ namespace LogViewer.ViewModels
 
         public override void ResetZoom()
         {
-            // Always using Time axis
-            SetMonthView(); // TODO: Check if this is needed
-
             MinX = Auto;
             MaxX = Auto;
+
+            if(UsingTimeAxis) MaxRangeX = _parentVM.MaxPlotDate - _parentVM.MinPlotDate;
 
             MinY = 0;
             MaxY = Auto;
@@ -266,7 +242,6 @@ namespace LogViewer.ViewModels
                 ChartReference.AxisY[1].MinValue = 0;
                 ChartReference.AxisY[1].MaxValue = Auto;
             }
-
         }
 
         public override void ShowFlyout()
@@ -279,14 +254,11 @@ namespace LogViewer.ViewModels
         /// </summary>
         public override void ValidateFeatures()
         {
-            //LogFeatures = new ObservableCollection<LogFeature>
-            //{
-            //    new LogFeature("PPM", true),
-            //    new LogFeature("Flu", false),
-            //    new LogFeature("Temperature ºC", false),
-            //    new LogFeature("State", false),
-            //    new LogFeature("Comment", false)
-            //};
+            //    new LogFeature("PPM"
+            //    new LogFeature("Flu"
+            //    new LogFeature("Temperature ºC"
+            //    new LogFeature("State"
+            //    new LogFeature("Comment"
 
             switch (SelectedDisplayMode)
             {

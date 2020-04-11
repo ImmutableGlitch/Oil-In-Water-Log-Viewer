@@ -239,7 +239,7 @@ namespace LogViewer.ViewModels
 
         #endregion
 
-        #region Private Fields
+        #region Private and Internal Fields
         
         private static readonly List<SolidColorBrush> StrokeColours = new List<SolidColorBrush>
         {
@@ -286,6 +286,20 @@ namespace LogViewer.ViewModels
         internal string _selectedDisplayMode;
         #endregion
 
+        #region Abstract Methods
+
+        public abstract void OnPlotRangeChanged(object source, EventArgs e);
+
+        public abstract void RefreshChartData();
+
+        public abstract void ResetZoom();
+
+        public abstract void ShowFlyout();
+
+        public abstract void ValidateFeatures();
+
+        #endregion
+
         public SolidColorBrush CustomStrokeColour(bool updateColour)
         {
             if (updateColour)
@@ -301,14 +315,6 @@ namespace LogViewer.ViewModels
 
             return StrokeColourEnumerator.Current;
         }
-
-        public abstract void OnPlotRangeChanged(object source, EventArgs e);
-
-        public abstract void RefreshChartData();
-
-        public abstract void ResetZoom();
-
-        public abstract void ShowFlyout();
 
         internal void DeterminePlottableLogs()
         {
@@ -326,63 +332,54 @@ namespace LogViewer.ViewModels
                 }
             }
         }
-        public abstract void ValidateFeatures();
 
-        public void ZoomIn() { }
-
-        public void ZoomOut() { }
+        #region Axis_Separator Methods
 
         /// <summary>
-        /// Called when Chart is Updated
+        /// Adjusts the X axis separators and labels using the time range between each end of the axis.
+        /// Called when Chart is Updated. 
         /// </summary>
         public void CalculateSeparatorX()
         {
             if (UsingTimeAxis)
             {
-                var delta = ChartReference.AxisX[0].ActualMaxValue - ChartReference.AxisX[0].ActualMinValue; // determine range of axis
-                //Console.Write("Delta is {0}, and the view is ", delta);
-                //App.GlobalConsole.WriteOutput("Delta is " + delta + ", and the view is ", Colors.AliceBlue);
+                // determine range of X axis
+                var delta = ChartReference.AxisX[0].ActualMaxValue - ChartReference.AxisX[0].ActualMinValue;
 
-                // A negative delta means there is no data plotted as Min and Max are set to Double.NaN
-                // If this is the case, the largest range should be used as default since it performs best
-                if (delta > 1)
+                if (delta > 1) // Delta should be positive if data has been plotted
                 {
+                    //Console.Write("Separator change for chart {0} = ", ChartReference.DataContext);
+
                     if (delta < TimeSpan.FromHours(3).Ticks) // If X axis range is showing less than 3 hours, draw the separator on each minute
                     {
-                        //App.GlobalConsole.WriteOutput("Minute\n", Colors.AliceBlue);
-                        //Console.WriteLine("Minute");
+                        //Console.WriteLine("SetMinuteView()");
                         SetMinuteView();
                     }
                     else if (delta < TimeSpan.FromDays(1).Ticks) // If X axis range is showing between 3-24 hours, draw the separator on each hour
                     {
-                        //App.GlobalConsole.WriteOutput("Hour\n", Colors.AliceBlue);
-                        //Console.WriteLine("Hour");
+                        //Console.WriteLine("SetHourView()");
                         SetHourView();
                     }
                     else if (delta < TimeSpan.FromDays(15).Ticks) // If X axis range is showing between 1-15 days, draw the separator on each day
                     {
-                        //App.GlobalConsole.WriteOutput("Day\n", Colors.AliceBlue);
-                        //Console.WriteLine("Day");
+                        //Console.WriteLine("SetDayView()");
                         SetDayView();
                     }
                     else if (delta < TimeSpan.FromDays(60).Ticks) // If X axis range is showing between 15-60 days, draw the separator on each fortnight
                     {
-                        //App.GlobalConsole.WriteOutput("Fortnight\n", Colors.AliceBlue);
-                        //Console.WriteLine("Fortnight");
+                        //Console.WriteLine("SetFortnightView()");
                         SetFortnightView();
                     }
-                    else // If X axis range is showing more than 60 days, draw the separator on each month
+                    else if (delta < TimeSpan.FromDays(300).Ticks) // If X axis range is showing more than 60 days, draw the separator on each month
                     {
-                        //App.GlobalConsole.WriteOutput("Monthly\n", Colors.AliceBlue);
-                        //Console.WriteLine("Monthly");
+                        //Console.WriteLine("SetMonthView()");
                         SetMonthView();
                     }
-                }
-                else
-                {
-                    //App.GlobalConsole.WriteOutput("Defaulted range\n", Colors.AliceBlue);
-                    //Console.WriteLine("Defaulted range");
-                    SetMonthView();
+                    else
+                    {
+                        //Console.WriteLine("SetYearView()");
+                        SetYearView();
+                    }
                 }
             }
         }
@@ -435,8 +432,6 @@ namespace LogViewer.ViewModels
 
             StepX = TimeSpan.FromDays(30).Ticks;
             UnitsX = TimeSpan.FromDays(30).Ticks;
-
-            MaxRangeX = TimeSpan.FromDays(365).Ticks; // Show no more than a year when fully zoomed out
         }
 
         public void SetYearView()
@@ -448,5 +443,7 @@ namespace LogViewer.ViewModels
             StepX = TimeSpan.FromDays(365).Ticks;
             UnitsX = TimeSpan.FromDays(365).Ticks;
         }
+
+        #endregion
     }
 }

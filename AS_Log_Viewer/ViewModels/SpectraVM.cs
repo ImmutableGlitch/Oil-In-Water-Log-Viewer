@@ -67,7 +67,6 @@ namespace LogViewer.ViewModels
             int numLogs = PlottableLogs.Count;
             if (numLogs > 0)
             {
-                
                 PointCollection collection = new PointCollection();
 
                 if (SelectedDisplayMode == DisplayModes[0]) // Over Time
@@ -92,7 +91,6 @@ namespace LogViewer.ViewModels
                         PointGeometry = null,
                         DataLabels = false
                     };
-
 
                     SeriesCollection.Add(line);
                 }
@@ -142,25 +140,11 @@ namespace LogViewer.ViewModels
                     Tooltip = new TooltipOverTime();
                     ((TooltipOverTime)Tooltip).SelectionMode = TooltipSelectionMode.OnlySender;
 
-                    //    case "Over Time":
-                    //        MinX      = Auto;
-                    //        MaxX      = Auto;
-                    //        MinRangeX = TimeSpan.FromMinutes(15).Ticks;
-                    //        MaxRangeX = Auto;
-                    //        MinY      = 0;
-                    //        MaxY      = Auto;
-                    MinRangeX = TimeSpan.FromMinutes(1).Ticks; // Max zoom to show 1 minute range
+                    // Set ranges to Auto when not in stacked mode
+                    MinRangeX = Auto;
                     MaxRangeX = Auto;
                     MinRangeY = Auto;
                     MaxRangeY = Auto;
-
-
-                    // Plot each selected feature
-                    foreach (var feature in LogFeatures)
-                    {
-                        if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature();
-                    }
-
                     break;
 
                 case "Stacked":
@@ -177,24 +161,19 @@ namespace LogViewer.ViewModels
                     UnitsX    = Auto;
                     Formatter = null;
 
-                    //    case "Stacked":
+                    // TODO: Stacked mode ranges?
                     //        MinX      = 370;
                     //        MaxX      = 1050;
                     //        MaxRangeX = Auto;
                     //        MinY      = 0;
                     //        MaxY      = Auto;
-                    MinRangeX = Auto;
-                    MaxRangeX = Auto;
-                    MinRangeY = Auto;
-                    MaxRangeY = Auto;
-
-                    // Plot each selected feature
-                    foreach (var feature in LogFeatures)
-                    {
-                        if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature();
-                    }
-
                     break;
+            }
+
+            // Plot each selected feature
+            foreach (var feature in LogFeatures)
+            {
+                if (feature.FeatureEnabled && feature.FeatureSelected) PlotLogFeature();
             }
 
             ResetZoom();
@@ -202,10 +181,10 @@ namespace LogViewer.ViewModels
 
         public override void ResetZoom()
         {
-            //if (UsingTimeAxis) SetMonthView();
-
             MinX = Auto;
             MaxX = Auto;
+
+            if (UsingTimeAxis) MaxRangeX = _parentVM.MaxPlotDate - _parentVM.MinPlotDate;
 
             MinY = 0;
             MaxY = Auto;
@@ -218,11 +197,8 @@ namespace LogViewer.ViewModels
 
         public override void ValidateFeatures()
         {
-            //LogFeatures = new ObservableCollection<LogFeature>
-            //{
-            //    new LogFeature("PPM", true),
-            //    new LogFeature("Flu", false)
-            //};
+            //    new LogFeature("PPM"
+            //    new LogFeature("Flu"
 
             switch (SelectedDisplayMode)
             {
