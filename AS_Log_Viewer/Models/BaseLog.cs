@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace LogViewer.Models
 {
+    /// <summary>
+    /// Abstract Class used to parse analyser log files into memory
+    /// </summary>
     public abstract class BaseLog
     {
 
@@ -16,6 +19,10 @@ namespace LogViewer.Models
 
         }
 
+        /// <summary>
+        /// Attempts to parse a log file.
+        /// </summary>
+        /// <returns>Returns true if parsing was successful</returns>
         abstract public bool ParseFile();
     }
 }

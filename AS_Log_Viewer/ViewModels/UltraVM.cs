@@ -135,11 +135,9 @@ namespace LogViewer.ViewModels
                         Title = title,
                         Values = collection.AsGearedValues(),
                         StrokeThickness = 1,
-                        LineSmoothness = 0,
                         Stroke = CustomStrokeColour(false),
                         Fill = fillColour,
                         PointGeometry = null,
-                        DataLabels = false,
                         ScalesYAt = axisToUse
                     };
 
@@ -163,8 +161,7 @@ namespace LogViewer.ViewModels
                             StrokeThickness = 1,
                             Stroke = CustomStrokeColour(true),
                             Fill = Brushes.Transparent,
-                            PointGeometry = null,
-                            DataLabels = false
+                            PointGeometry = null
                         };
                     }
 

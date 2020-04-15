@@ -4,9 +4,17 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             xmlns:g="clr-namespace:LiveCharts.Geared;assembly=LiveCharts.Geared"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" DataContextChanged="UserControl_DataContextChanged">
-    
+
+    <UserControl.Resources>
+        <Style TargetType="{x:Type g:GLineSeries}">
+            <Setter Property="LineSmoothness" Value="{Binding LineSmoothnessValue}" />
+            <Setter Property="DataLabels" Value="{Binding DataLabelsEnabled}" />
+            <Setter Property="Foreground" Value="#FFFFFF14" />
+        </Style>
+    </UserControl.Resources>
     <Grid>
         <lvc:CartesianChart x:Name="Chart" Grid.Row="0"
                             DisableAnimations="True"
@@ -20,7 +28,7 @@
                             Zoom="{Binding ZoomingMode}"
                             Pan="{Binding PanningMode}"
                             ZoomingSpeed="0.95">
-
+            
             <lvc:CartesianChart.AxisX>
                 <lvc:Axis Name="X"
                           Title="{Binding TitleX}"

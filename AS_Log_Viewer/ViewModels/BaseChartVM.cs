@@ -57,6 +57,26 @@ namespace LogViewer.ViewModels
             }
         }
 
+        public double LineSmoothnessValue
+        {
+            get { return _lineSmoothnessValue; }
+            set
+            {
+                _lineSmoothnessValue = value;
+                RaisePropertyChanged("LineSmoothnessValue");
+            }
+        }
+
+        public bool DataLabelsEnabled
+        {
+            get { return _dataLabelsEnabled; }
+            set
+            {
+                _dataLabelsEnabled = value;
+                RaisePropertyChanged("DataLabelsEnabled");
+            }
+        }
+
         public CartesianChart ChartReference { get; set; }
 
         public SeriesCollection SeriesCollection
@@ -284,6 +304,8 @@ namespace LogViewer.ViewModels
         internal int _selectedSampleRate = 10; // 10 = Medium (See SampleRateConverter.cs)
         internal List<string> _displayModes = new List<string>() { "Over Time", "Stacked" };
         internal string _selectedDisplayMode;
+        internal double _lineSmoothnessValue = 0;
+        internal bool _dataLabelsEnabled = false;
         #endregion
 
         #region Abstract Methods
@@ -348,36 +370,36 @@ namespace LogViewer.ViewModels
 
                 if (delta > 1) // Delta should be positive if data has been plotted
                 {
-                    //Console.Write("Separator change for chart {0} = ", ChartReference.DataContext);
+                    Console.Write("Separator change for chart {0} = ", ChartReference.DataContext);
 
                     if (delta < TimeSpan.FromHours(3).Ticks) // If X axis range is showing less than 3 hours, draw the separator on each minute
                     {
-                        //Console.WriteLine("SetMinuteView()");
+                        Console.WriteLine("SetMinuteView()");
                         SetMinuteView();
                     }
                     else if (delta < TimeSpan.FromDays(1).Ticks) // If X axis range is showing between 3-24 hours, draw the separator on each hour
                     {
-                        //Console.WriteLine("SetHourView()");
+                        Console.WriteLine("SetHourView()");
                         SetHourView();
                     }
                     else if (delta < TimeSpan.FromDays(15).Ticks) // If X axis range is showing between 1-15 days, draw the separator on each day
                     {
-                        //Console.WriteLine("SetDayView()");
+                        Console.WriteLine("SetDayView()");
                         SetDayView();
                     }
                     else if (delta < TimeSpan.FromDays(60).Ticks) // If X axis range is showing between 15-60 days, draw the separator on each fortnight
                     {
-                        //Console.WriteLine("SetFortnightView()");
+                        Console.WriteLine("SetFortnightView()");
                         SetFortnightView();
                     }
                     else if (delta < TimeSpan.FromDays(300).Ticks) // If X axis range is showing more than 60 days, draw the separator on each month
                     {
-                        //Console.WriteLine("SetMonthView()");
+                        Console.WriteLine("SetMonthView()");
                         SetMonthView();
                     }
                     else
                     {
-                        //Console.WriteLine("SetYearView()");
+                        Console.WriteLine("SetYearView()");
                         SetYearView();
                     }
                 }

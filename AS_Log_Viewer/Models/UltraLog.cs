@@ -33,6 +33,9 @@ namespace LogViewer.Models
             Series_Frequency_Power = new PointCollection();
         }
 
+        // TODO: Create unit tests for log parsing
+        // AT Aborted example = E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\US_Logs\SN01019-08_Jul_19-08_55_47_Mon_LINE_1_FOR_HOMOGENISATION.csv
+
         public override bool ParseFile()
         {
             try

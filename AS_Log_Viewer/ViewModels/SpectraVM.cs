@@ -75,7 +75,7 @@ namespace LogViewer.ViewModels
                     for (int i = 0; i < numLogs; i++)
                     {
                         var log = PlottableLogs[i] as SpectraLog;
-                        collection.Add(new Point(log.DateTimeCreated.Ticks, log.Concentration));
+                        collection.Add(new Point(log.DateTimeCreated.Ticks, log.Reading));
                     }
 
                     var fillColour = CustomStrokeColour(false).CloneCurrentValue();
@@ -88,8 +88,7 @@ namespace LogViewer.ViewModels
                         StrokeThickness = 1,
                         Stroke = CustomStrokeColour(false),
                         Fill = fillColour,
-                        PointGeometry = null,
-                        DataLabels = false
+                        PointGeometry = null
                     };
 
                     SeriesCollection.Add(line);
@@ -113,7 +112,7 @@ namespace LogViewer.ViewModels
                             Stroke = CustomStrokeColour(true),
                             Fill = Brushes.Transparent,
                             PointGeometry = null,
-                            DataLabels = false
+                            DataLabels = false // Too many data points to show labels
                         };
                     }
 

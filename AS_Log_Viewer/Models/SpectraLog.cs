@@ -9,7 +9,7 @@ using System.Collections.Generic;
 namespace LogViewer.Models
 {
     /// <summary>
-    /// Parses file to expose data
+    /// Class used to parse analyser log files into memory
     /// </summary>
     public class SpectraLog : BaseLog
     {
@@ -17,9 +17,8 @@ namespace LogViewer.Models
 
         public string FilePath;
         public override DateTime DateTimeCreated { get; set; }
-
-        public double Concentration = 0;
-        public string ConcentrationUnits = "PPM";
+        public double Reading = 0;
+        public string Units = "PPM";
         public PointCollection Series_Wavelength_Reading = new PointCollection();
 
         #endregion
@@ -33,53 +32,82 @@ namespace LogViewer.Models
         {
             try
             {
-                var rawDataLines = File.ReadAllLines(FilePath); // read all lines ignoring the last empty line
-
-                try
-                {
-                    var dateFound = Regex.Split(FilePath, @"(\d\d_\w\w\w_\d\d)")[1];
-                    var timeFound = Regex.Split(FilePath, @"(\d\d_\d\d_\d\d)")[1];
-                    DateTimeCreated = DateTime.ParseExact(dateFound + timeFound, "dd_MMM_yyHH_mm_ss", CultureInfo.InvariantCulture);
-                }
-                catch (FormatException)
-                {
-                    Console.WriteLine("Invalid Date/Time for file: {0}", FilePath);
-                    App.GlobalConsole.WriteOutput("Invalid Date/Time for file: " + FilePath + "\n", Colors.Red);
-
-                    return false;
-                }
-
-                // Continue if above parsed without errors
-                try
-                {
-                    var SecondLine = rawDataLines[1].Split(',');
-                    Concentration = double.Parse(SecondLine[4].Substring(8)); // Use 5th item, ignore 8 chars
-                    ConcentrationUnits = SecondLine[5].Substring(6).ToUpper(); // Use 6th item, ignore 6 chars
-
-                    // Extract wavelength and reading which is line 6 onwards
-                    for (int i = 5; i < rawDataLines.Length; i += 30)
+                if (CheckFileName())
+                { 
+                    var AllLines = File.ReadAllLines(FilePath); // read all lines ignoring the last empty line
+                    if (AllLines.Length == 2053)
                     {
-                        Series_Wavelength_Reading.Add(Point.Parse(rawDataLines[i]));
+                        if (ParseDateTimeCreated())
+                        {
+                            var SecondLine = AllLines[1].Split(',');
+                            if (ParseReadingAndUnits(SecondLine))
+                            {
+                                // Extract wavelength and reading which is line 6 onwards
+                                for (int i = 5; i < AllLines.Length; i++)
+                                {
+                                    Series_Wavelength_Reading.Add(Point.Parse(AllLines[i]));
+                                }
+
+                                return true; // Parsing was successful
+                            }
+                        }
                     }
                 }
-                catch (Exception)
-                {
-                    Console.WriteLine("Unable to parse data points: {0}", FilePath);
-                    App.GlobalConsole.WriteOutput("Unable to parse data points: " + FilePath + "\n", Colors.Red);
-
-                    return false;
-                }
-
+                return false;
             }
             catch (IOException)
             {
                 Console.WriteLine("Unable to parse file as it appears to be open: {0}", FilePath);
                 App.GlobalConsole.WriteOutput("Unable to parse file as it appears to be open: " + FilePath + "\n", Colors.Red);
-
                 return false;
             }
+        }
 
-            return true;
+        private bool ParseReadingAndUnits(string[] line)
+        {
+            try
+            {
+                Reading = double.Parse(line[4].Substring(8)); // Use 5th item, ignore 8 chars
+                Units = line[5].Substring(6).ToUpper(); // Use 6th item, ignore 6 chars
+                return true;
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Unable to parse data points: {0}", FilePath);
+                App.GlobalConsole.WriteOutput("Unable to parse data points: " + FilePath + "\n", Colors.Red);
+                return false;
+            }
+        }
+
+        private bool ParseDateTimeCreated()
+        {
+            try
+            {
+                var dateFound = Regex.Split(FilePath, @"(\d\d_\w\w\w_\d\d)")[1];
+                var timeFound = Regex.Split(FilePath, @"(\d\d_\d\d_\d\d)")[1];
+                DateTimeCreated = DateTime.ParseExact(dateFound + timeFound, "dd_MMM_yyHH_mm_ss", CultureInfo.InvariantCulture);
+                return true;
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Invalid Date/Time for file: {0}", FilePath);
+                App.GlobalConsole.WriteOutput("Invalid Date/Time for file: " + FilePath + "\n", Colors.Red);
+                return false;
+            }
+        }
+
+        private bool CheckFileName()
+        {
+            int index = FilePath.LastIndexOf(@"\");
+
+            if (FilePath.Substring(index).Contains("_OIW_Spectra_DATA_"))
+                return true;
+            else
+            {
+                Console.WriteLine("This file does not appear to be a Spectra Log: {0}", FilePath);
+                App.GlobalConsole.WriteOutput("This file does not appear to be a Spectra Log: " + FilePath + "\n", Colors.Red);
+                return false;
+            }
         }
     }
 }

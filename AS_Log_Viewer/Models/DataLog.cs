@@ -56,12 +56,17 @@ namespace LogViewer.Models
                 {
                     try
                     {
-                        for (int i = measurementIndex; i < count; i += 60) // Takes every 60th item which should mean every minute
+                        // TODO: Provide sample rate option before loading data logs
+                        // A measurement is saved each second. Sampling each minute instead would minimise processing 
+                        // and memory resources while retaining enough data to detect trend deviations.
+                        
+                        // Sample the the log every 10 seconds
+                        for (int i = measurementIndex; i < count; i+=10)
                         {
                             NumberOfDataPoints++;
                             var splitData = rawDataLines[i].Split(',');
 
-                            Time.Add(DateTime.ParseExact(dateFound + splitData[0], "dd_MMM_yyH':'mm':'ss", CultureInfo.InvariantCulture).Ticks);
+                            Time.Add(DateTime.ParseExact(dateFound + splitData[0], "dd_MMM_yyHH':'mm':'ss", CultureInfo.InvariantCulture).Ticks);
 
                             double.TryParse(splitData[1], out double data);
                             PPM.Add(data);

@@ -179,7 +179,7 @@ namespace LogViewer.ViewModels
                         Stroke = CustomStrokeColour(false),
                         Fill = fillColour,
                         PointGeometry = null,
-                        DataLabels = false,
+                        DataLabels = false, // Too many data points to show labels
                         ScalesYAt = axisToUse
                     };
                 }
