@@ -8,6 +8,9 @@ using System.Windows.Media;
 
 namespace LogViewer.Models
 {
+    /// <summary>
+    /// Parses microscopy log files into memory
+    /// </summary>
     public class MicroLog : BaseLog
     {
         #region Fields
@@ -153,39 +156,7 @@ namespace LogViewer.Models
         {
             try
             {
-                //var rawDataLines = File.ReadAllLines(FilePath); // read all lines ignoring the last empty line
-                //int count = rawDataLines.Length;
-
-                //var dateFound = Regex.Split(FilePath, @"(\d\d_\w\w\w_\d\d)")[1];
-                //var timeFound = Regex.Split(FilePath, @"(\d\d_\d\d_\d\d)")[1];
-                //DateTimeCreated = DateTime.ParseExact(dateFound + timeFound, "dd_MMM_yyHH_mm_ss", CultureInfo.InvariantCulture);
-
-                //if (count < 3) return; // AutoTune aborted produces a file with only 2 lines
-                //try
-                //{
-                //    for (int i = 1; i < count - 3; i++)
-                //    {
-                //        var splitData = rawDataLines[i].Split(',');
-                //        DataPoints.Add(Point.Parse(splitData[0] + "," + splitData[1])); // frequency,power
-                //    }
-
-                //}
-                //catch (FormatException)
-                //{
-                //    Console.WriteLine("Unable to parse data points: {0}", FilePath);
-                //}
-                //finally
-                //{
-                //    var numbersFound = Regex.Split(rawDataLines[count - 3], @"(\d+)");
-
-                //    Temperature = int.Parse(numbersFound[1]);
-                //    Frequency = int.Parse(numbersFound[3]);
-
-                //    numbersFound = Regex.Split(rawDataLines[count - 1], @"(\d+)");
-
-                //    Sensitivity = int.Parse(numbersFound[1]);
-                //    Offset = int.Parse(numbersFound[3]);
-                //}
+               // TODO
             }
             catch (IOException)
             {

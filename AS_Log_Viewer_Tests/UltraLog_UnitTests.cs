@@ -82,7 +82,8 @@ namespace AS_Log_Viewer_Tests
             UltraLog testObj = new UltraLog(@"\SN01019-04_Jul_19-23_00_43_Thu_LINE_1_FOR_HOMOGENISATION.csv");
             PrivateObject privateObj = new PrivateObject(testObj);
 
-            string filename = @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\US_Logs\SN01019-04_Jul_19-23_00_43_Thu_LINE_1_FOR_HOMOGENISATION.csv";
+            string filename = @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\"+
+                              @"US_Logs\SN01019-04_Jul_19-23_00_43_Thu_LINE_1_FOR_HOMOGENISATION.csv";
             string[] lines = File.ReadAllLines(filename);
             object[] args = { lines };
 
@@ -121,7 +122,8 @@ namespace AS_Log_Viewer_Tests
             UltraLog testObj = new UltraLog(@"\SN01019-04_Jul_19-23_00_43_Thu_LINE_1_FOR_HOMOGENISATION.csv");
             PrivateObject privateObj = new PrivateObject(testObj);
 
-            string filename = @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\US_Logs\SN01019-04_Jul_19-23_00_43_Thu_LINE_1_FOR_HOMOGENISATION.csv";
+            string filename = @"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\"
+                             +@"US_Logs\SN01019-04_Jul_19-23_00_43_Thu_LINE_1_FOR_HOMOGENISATION.csv";
             string[] lines = File.ReadAllLines(filename);
             object[] args = { lines };
 
@@ -158,7 +160,8 @@ namespace AS_Log_Viewer_Tests
         public void ParseFile_ValidFile_ReturnsTrue()
         {
             //Arrange
-            UltraLog testObj = new UltraLog(@"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\US_Logs\SN01019-04_Jul_19-23_00_43_Thu_LINE_1_FOR_HOMOGENISATION.csv");
+            UltraLog testObj = new UltraLog(@"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\"
+                                           +@"2019-07-(Jul)\US_Logs\SN01019-04_Jul_19-23_00_43_Thu_LINE_1_FOR_HOMOGENISATION.csv");
 
             //Act
             bool result = Convert.ToBoolean(testObj.ParseFile());
@@ -171,7 +174,8 @@ namespace AS_Log_Viewer_Tests
         public void ParseFile_AbortedFile_ReturnsFalse()
         {
             //Arrange
-            UltraLog testObj = new UltraLog(@"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\US_Logs\SN01019-08_Jul_19-08_55_47_Mon_LINE_1_FOR_HOMOGENISATION.csv");
+            UltraLog testObj = new UltraLog(@"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\"
+                                           +@"2019-07-(Jul)\US_Logs\SN01019-08_Jul_19-08_55_47_Mon_LINE_1_FOR_HOMOGENISATION.csv");
 
             //Act
             bool result = Convert.ToBoolean(testObj.ParseFile());
@@ -184,7 +188,8 @@ namespace AS_Log_Viewer_Tests
         public void ParseFile_InvalidFile_ReturnsFalse()
         {
             //Arrange
-            UltraLog testObj = new UltraLog(@"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\US_Logs\SN01019-04_July_19-23_00_43_Thu_LINE_1_FOR_HOMOGENISATION.csv");
+            UltraLog testObj = new UltraLog(@"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\"
+                                           +@"2019-07-(Jul)\US_Logs\SN01019-04_July_19-23_00_43_Thu_LINE_1_FOR_HOMOGENISATION.csv");
 
             //Act
             bool result = Convert.ToBoolean(testObj.ParseFile());

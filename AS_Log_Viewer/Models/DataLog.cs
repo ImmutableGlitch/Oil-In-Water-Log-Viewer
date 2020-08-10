@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 namespace LogViewer.Models
 {
     /// <summary>
-    /// Parses file to expose data
+    /// Parses data log files into memory
     /// </summary>
     public class DataLog : BaseLog
     {
@@ -25,7 +25,7 @@ namespace LogViewer.Models
         public List<dynamic> Temperature        = new List<dynamic>();
         public List<dynamic> AverageMeasurement = new List<dynamic>();
         public List<dynamic> State              = new List<dynamic>();
-        public List<dynamic> Comment           = new List<dynamic>();
+        public List<dynamic> Comment            = new List<dynamic>();
 
         #endregion
 

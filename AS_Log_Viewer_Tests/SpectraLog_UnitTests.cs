@@ -121,7 +121,8 @@ namespace AS_Log_Viewer_Tests
         public void ParseFile_ValidFile_ReturnsTrue()
         {
             //Arrange
-            SpectraLog testObj = new SpectraLog(@"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\Spec_Logs\SN01019-07_Jul_19-12_18_35_Sun_OIW_Spectra_DATA_492ppm.csv");
+            SpectraLog testObj = new SpectraLog(@"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\"+
+                                                @"Spec_Logs\SN01019-07_Jul_19-12_18_35_Sun_OIW_Spectra_DATA_492ppm.csv");
 
             //Act
             bool result = Convert.ToBoolean(testObj.ParseFile());
@@ -134,7 +135,8 @@ namespace AS_Log_Viewer_Tests
         public void ParseFile_InvalidFile_ReturnsFalse()
         {
             //Arrange
-            SpectraLog testObj = new SpectraLog(@"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\Spec_Logs\SN01019-07_July_19-12_18_35_Sun_OIW_Spectra_DATA_492ppm.csv");
+            SpectraLog testObj = new SpectraLog(@"E:\Hobbies\Uni\Year Four\CSC3032_Project\Other files\LOG_FILES\2019-07-(Jul)\"+
+                                                @"Spec_Logs\SN01019-07_July_19-12_18_35_Sun_OIW_Spectra_DATA_492ppm.csv");
 
             //Act
             bool result = Convert.ToBoolean(testObj.ParseFile());
