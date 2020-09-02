@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="LogViewer.ViewModels.MainWindowVM" Collapsed="true">
+    <Position X="1.75" Y="2" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Properties" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>gUAFMgAkgWAyRAEJxAAChCEABjRIAAgKARgTAgIAEAA=</HashCode>
+      <FileName>ViewModels\MainWindowVM.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LogViewer.ViewModels.SpectraVM" Collapsed="true">
+    <Position X="1" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAEAAAAAAAEAAAAAEAAABAAAAAAACAAACECAAAA=</HashCode>
+      <FileName>ViewModels\SpectraVM.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LogViewer.ViewModels.MicroVM" Collapsed="true">
+    <Position X="2.75" Y="3.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAAEAAAAAAAEAAAAAEABABAAAAAAgAAAACECAAAA=</HashCode>
+      <FileName>ViewModels\MicroVM.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LogViewer.ViewModels.DataVM" Collapsed="true">
+    <Position X="4.5" Y="3.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>ABABAAEAAAAAAAEAAAAAEAAABAgABAAAAAABCECAAAA=</HashCode>
+      <FileName>ViewModels\DataVM.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LogViewer.ViewModels.UltraVM" Collapsed="true">
+    <Position X="6.25" Y="3.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>ABABAAEAAAAAQAEAAAAAEAAABAAAAAAAAAABCECACAA=</HashCode>
+      <FileName>ViewModels\UltraVM.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LogViewer.ViewModels.TimelineVM" Collapsed="true">
+    <Position X="8" Y="3.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAIAAAGAQBAgCFFABgAAEAACRAATowAEACCQCQAAAAE=</HashCode>
+      <FileName>ViewModels\TimelineVM.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LogViewer.ViewModels.BaseChartVM" Collapsed="true">
+    <Position X="4.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>MEQFoFHyEDyJAUkAAhuIOIACLAEFAFIAELiAqGAAASA=</HashCode>
+      <FileName>ViewModels\BaseChartVM.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LogViewer.Helper.Bindable" Collapsed="true">
+    <Position X="3" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Helper\Bindable.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

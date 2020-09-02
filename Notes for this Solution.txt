@@ -3,14 +3,10 @@ Project: 		   	AS_Log_Viewer
 Assembly name: 	   	AS_Log_Viewer
 Default namespace: 	LogViewer
 
-
+XAML namespace usage:
 xmlns:METRO="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
 xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
 xmlns:M="clr-namespace:LogViewer.Models"
 xmlns:V="clr-namespace:LogViewer.Views"
 xmlns:VM="clr-namespace:LogViewer.ViewModels"
 xmlns:H="clr-namespace:LogViewer.Helper"
-
-
-Post build event:
-xcopy "$(TargetDir)*" "E:\Data\NetworkSharedFolder\Programs\LogViewerRelease\" /s /i /y
